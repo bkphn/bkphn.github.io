@@ -209,8 +209,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .game-card:hover .game-title, .game-card:focus-visible .game-title { color:var(--accent-color); }
 @media(max-width:900px) { .games-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:740px) {
-  .site-header { align-items:flex-start;flex-direction:column;gap:15px;padding:20px 24px; }
-  .menu { justify-content:flex-start;gap:10px 24px; }
+  .site-header { align-items:center;flex-direction:column;gap:15px;padding:20px 24px; }
+  .menu { justify-content:center;gap:10px 24px; }
   .menu a { font-size:1.12rem; }
   .site-page, .page { padding:32px 24px 62px; }
   .page-heading,.heading { align-items:flex-start;flex-direction:column;gap:18px; }
