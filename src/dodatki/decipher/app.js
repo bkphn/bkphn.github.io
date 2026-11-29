@@ -9,7 +9,8 @@
   const notice = document.getElementById('notice');
   const state = {
     screen: 'menu', data: null, quiz: null,
-    selectedIds: new Set(), pendingTimer: null, storageOk: true
+    selectedIds: new Set(), pendingTimer: null, storageOk: true,
+    catalogAlphabet: '', catalogQuery: ''
   };
 
   const initialStore = () => ({ games: [], errors: {} });
@@ -68,7 +69,7 @@
     clearNotice();
     view.innerHTML = html;
     nav.hidden = name === 'error';
-    for (const [id, selected] of [['nav-menu', name === 'menu'], ['nav-stats', name === 'stats']]) {
+    for (const [id, selected] of [['nav-menu', name === 'menu'], ['nav-stats', name === 'stats'], ['nav-catalog', name === 'catalog']]) {
       if (selected) byId(id).setAttribute('aria-current', 'page');
       else byId(id).removeAttribute('aria-current');
     }
@@ -243,8 +244,63 @@
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć do menu</button></div>
     `);
   }
+  function renderCatalog() {
+    cancelPending();
+    const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+    screen('catalog', `
+      <h2>Encyklopedia znaków</h2>
+      <p class="decipher-lead">Przeglądaj znaki dostępne w Decipher i poznawaj ich nazwy przed rozpoczęciem quizu.</p>
+      <div class="catalog-controls">
+        <label for="catalog-alphabet">System pisma
+          <select id="catalog-alphabet">
+            <option value="" ${state.catalogAlphabet === '' ? 'selected' : ''}>Wszystkie systemy pisma</option>
+            ${options}
+          </select>
+        </label>
+        <label for="catalog-search">Szukaj znaku lub nazwy
+          <input type="search" id="catalog-search" placeholder="np. Sigma, Ω, Thorn" value="${esc(state.catalogQuery)}" autocomplete="off">
+        </label>
+      </div>
+      <p class="catalog-count" id="catalog-count" role="status" aria-atomic="true"></p>
+      <div id="catalog-results" aria-live="off"></div>
+      <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć do menu</button></div>
+    `);
+    updateCatalog();
+  }
+  function updateCatalog() {
+    const normalize = value => String(value).normalize('NFC').toLowerCase();
+    const query = normalize(state.catalogQuery.trim());
+    const groups = new Map(state.data.alphabets
+      .filter(a => !state.catalogAlphabet || String(a.id) === state.catalogAlphabet)
+      .map(a => [a.id, {alphabet:a, letters:[]}]));
+    let total = 0;
+    for (const letter of state.data.letters) {
+      const group = groups.get(letter.alphabetId);
+      if (!group || (query && !normalize(letter.name).includes(query) && !normalize(letter.glyph).includes(query))) continue;
+      group.letters.push(letter);
+      total++;
+    }
+    byId('catalog-count').textContent = `Wyświetlono: ${total} z ${state.data.letters.length} znaków`;
+    byId('catalog-results').innerHTML = total ? [...groups.values()].filter(g => g.letters.length).map(({alphabet, letters}) => `
+      <section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}">
+        <h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3>
+        <ul class="catalog-grid">
+          ${letters.map(letter => `<li class="catalog-card"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span></li>`).join('')}
+        </ul>
+      </section>`).join('') : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
+  }
+  view.addEventListener('input', e => {
+    if (e.target.id === 'catalog-search') {
+      state.catalogQuery = e.target.value;
+      updateCatalog();
+    }
+  });
   view.addEventListener('change', e => {
-    if (e.target.matches('[data-alpha]')) {
+    if (e.target.id === 'catalog-alphabet') {
+      state.catalogAlphabet = e.target.value;
+      updateCatalog();
+    } else if (e.target.matches('[data-alpha]')) {
+
       const id = Number(e.target.dataset.alpha);
       if (e.target.checked) state.selectedIds.add(id);
       else state.selectedIds.delete(id);
@@ -274,6 +330,7 @@
   });
   byId('nav-menu').addEventListener('click',renderMenu);
   byId('nav-stats').addEventListener('click',renderStats);
+  byId('nav-catalog').addEventListener('click',renderCatalog);
 
   Promise.all([
     fetch('data/alphabets.json').then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),

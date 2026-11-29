@@ -26,6 +26,7 @@
   <nav class="decipher-subnav" id="app-nav" aria-label="Nawigacja aplikacji" hidden>
     <button type="button" class="subnav-button" id="nav-menu">Menu gry</button>
     <button type="button" class="subnav-button" id="nav-stats">Statystyki</button>
+    <button type="button" class="subnav-button" id="nav-catalog">Encyklopedia</button>
   </nav>
   <div id="view" class="decipher-surface surface-card" aria-live="polite">
     <p class="loading-message">Wczytywanie alfabetów…</p>

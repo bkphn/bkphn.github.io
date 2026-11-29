@@ -68,3 +68,17 @@
 @media (max-width:750px) { .decipher-heading{align-items:flex-start;flex-direction:column;}  .decipher-subnav{justify-content:flex-start;} .mode-grid,.stats-grid{grid-template-columns:1fr;} .quiz-glyph{min-height:128px;} }
 @media (max-width:520px) { .decipher-page{padding:27px 16px 70px;} .decipher-surface{padding:20px 16px;} .choices-grid{gap:9px;} .choice{font-size:1.08rem;min-height:74px;}  .selected-count{width:100%;} .alphabet-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .select-tile{padding:12px 10px;font-size:.98rem;} }
 @media (prefers-reduced-motion:reduce) { .decipher-page * { transition:none!important; } }
+
+.catalog-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+.catalog-controls label { display:grid; gap:7px; color:var(--d-muted); font-size:1rem; min-width:0; }
+.catalog-controls input,.catalog-controls select { width:100%; min-width:0; min-height:44px; padding:9px 12px; border:1px solid var(--d-line); border-radius:5px; background:#fff; color:var(--d-ink); font:inherit; font-size:1.04rem; }
+.catalog-controls input:focus-visible,.catalog-controls select:focus-visible { outline:2px solid var(--d-accent); outline-offset:2px; }
+.catalog-count { color:var(--d-muted); font-size:.96rem; margin:0 0 24px; }
+.catalog-section + .catalog-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--d-line); }
+.catalog-section h3 { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; color:var(--d-accent); font-size:1.35rem; margin:0 0 14px; }
+.catalog-section h3 span { color:var(--d-muted); font-size:.94rem; font-weight:400; }
+.catalog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:10px; list-style:none; margin:0; padding:0; }
+.catalog-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:108px; min-width:0; padding:12px 8px; border:1px solid var(--d-line); border-radius:5px; background:#f9fbfb; text-align:center; }
+.catalog-glyph { font-family:"Times New Roman",Times,"Noto Sans","Segoe UI Symbol",serif; font-size:1.8rem; line-height:1.45; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
+.catalog-name { font-size:.98rem; line-height:1.3; color:var(--d-ink); overflow-wrap:anywhere; max-width:100%; }
+@media (max-width:520px) { .catalog-controls{grid-template-columns:1fr;} .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));} .catalog-card{min-height:96px;} .catalog-glyph{font-size:1.55rem;} }
