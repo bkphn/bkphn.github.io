@@ -24,7 +24,7 @@
     </div>
   </div>
   <nav class="decipher-subnav" id="app-nav" aria-label="Nawigacja aplikacji" hidden>
-    <button type="button" class="subnav-button" id="nav-menu">Menu gry</button>
+    <button type="button" class="subnav-button" id="nav-menu">Menu</button>
     <button type="button" class="subnav-button" id="nav-stats">Statystyki</button>
     <button type="button" class="subnav-button" id="nav-catalog">Encyklopedia</button>
   </nav>
