@@ -6,7 +6,6 @@ rm -rf -- dist
 mkdir -p dist
 cp -a src/. dist/
 rm -rf -- dist/dodatki/lancuchy
-rm -f -- dist/papers/2027optimizing.pdf dist/papers/2027quantitative.pdf
 while IFS= read -r -d '' file; do
     php -d display_errors=stderr -d error_reporting=32767 "$file" > "${file%.php}.html"
     test -s "${file%.php}.html"
