@@ -1,7 +1,4 @@
 /dist/
-/src/dodatki/lancuchy/
-/src/papers/2027optimizing.pdf
-/src/papers/2027quantitative.pdf
 .env
 .env.*
 .idea/
