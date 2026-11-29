@@ -1,0 +1,249 @@
+.turing-page { --tm-deep:var(--accent-color); --tm-ink:var(--text-color); --tm-muted:var(--muted-color); --tm-stroke:var(--border-color); --tm-soft:var(--surface-soft); }
+
+
+.turing-notation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+  padding-bottom: 3px;
+}
+.turing-notation span { color: var(--tm-muted); font-size: .92rem; }
+.turing-notation strong { font-size: 1.12rem; font-weight: 400; white-space: nowrap; }
+
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  padding: clamp(22px, 3.8vw, 43px);
+  background: #fff;
+  border: 1px solid #d4dcdf;
+  border-radius: 6px;
+  box-shadow: 0 6px 22px rgba(34, 65, 76, .045);
+}
+#top-section, #bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#bottom-section {
+  margin-top: 29px;
+  padding-top: 29px;
+  border-top: 1px solid #e3e9eb;
+}
+
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0 0 30px;
+  width: 100%;
+}
+.turing-page input[type="text"],
+.turing-page input[type="number"] {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 43px;
+  padding: 8px 12px;
+  border: 1px solid #bdcbd0;
+  border-radius: 3px;
+  background: #fcfdfd;
+  color: var(--tm-ink);
+  font: 1.05rem "Latin Modern", Georgia, serif;
+}
+.turing-page .tape-input {
+  width: min(390px, 100%);
+  flex: 1 1 285px;
+  letter-spacing: .018em;
+}
+.turing-page .small-input { width: 76px; }
+.turing-page #alphabet { width: 135px !important; }
+
+
+.turing-page button.btn-action.active,
+.turing-page #btn-start {
+  background: var(--tm-deep);
+  color: #fff;
+  border-color: var(--tm-deep);
+}
+.turing-page #btn-start:hover,
+.turing-page button.btn-action.active:hover { background: #163e4f; }
+.turing-page input:focus-visible,
+.turing-page button:focus-visible {
+  outline: 2px solid #35677a;
+  outline-offset: 2px;
+}
+
+
+.turing-section-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 16px;
+  margin-bottom: 11px;
+}
+.turing-section-caption > span {
+  color: #244d5f;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.turing-section-caption small { font-size: .92rem; color: var(--tm-muted); }
+
+
+.tape-display-container {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 22px 16px 21px;
+  overflow-x: auto;
+  border: 1px solid #cdd9de;
+  border-radius: 4px;
+  background: #f0f5f7;
+  color: #244d60;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 28px;
+  letter-spacing: 3px;
+  text-align: left;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+.tape-display-container::-webkit-scrollbar { display: none; }
+#tape-string, #head-pointer {
+  display: block;
+  width: max-content;
+  white-space: pre;
+}
+#head-pointer {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  color: #1c4656;
+}
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 30px;
+  margin-top: 19px;
+  padding: 0;
+  color: #485860;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.status-row div { display: flex; align-items: baseline; gap: 8px; }
+.status-row span {
+  font-size: 1.25rem;
+  color: var(--tm-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.edit-controls { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0 0 18px; }
+.edit-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 25px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.edit-controls-group label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #3c525d;
+  font-size: 1.03rem;
+  font-weight: 700;
+  text-transform: none;
+}
+.info-text {
+  margin-left: auto;
+  text-align: left;
+  color: var(--tm-muted);
+  opacity: 1;
+  font-size: .87rem;
+  font-weight: 400;
+  line-height: 1.37;
+  text-transform: none;
+}
+.turing-table-caption { margin: 4px 0 12px; }
+#table-container { width: 100%; min-width: 0; overflow-x: auto; padding-bottom: 2px; }
+#table-container table { border-collapse: collapse; margin: 0 auto; background: #fff; }
+#table-container th, #table-container td {
+  padding: 0;
+  height: 46px;
+  width: 100px;
+  border: 1px solid #dbe2e5;
+  text-align: center;
+}
+#table-container th {
+  background: #eff4f6;
+  color: #244d60;
+  font-size: .97rem;
+  font-weight: 700;
+}
+#table-container td { background: #fff; }
+#table-container td.state-index { background: #f5f8f9; color: var(--tm-deep); font-weight: 700; }
+.turing-page #table-container input.cell-input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tm-ink);
+  text-align: center;
+  font: 1rem "Latin Modern", Georgia, serif;
+}
+.turing-page #table-container input.cell-input:hover { background: #f7fafb; }
+.turing-page #table-container input.cell-input:focus { outline-offset: -2px; background: #edf4f6; }
+.turing-page #table-container input.cell-input.active-transition {
+  color: #173e51;
+  background: #cbdfe7 !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #8aadb9;
+}
+@media (max-width: 800px) {
+  .turing-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .turing-notation { align-items: flex-start; }
+  .info-text { flex-basis: 100%; text-align: center; margin: 0; }
+}
+@media (max-width: 650px) {
+  .turing-page { padding: 30px 18px 60px; }
+  #game-container { padding: 23px 18px; }
+  .controls-row { gap: 9px; }
+  .turing-page .tape-input { flex-basis: 100%; }
+  .turing-page button.btn-action { flex: 1 1 75px; padding: 8px; }
+  .turing-section-caption small { flex-basis: 100%; }
+  #bottom-section { margin-top: 26px; padding-top: 26px; }
+  .edit-controls-group { justify-content: flex-start; }
+  .edit-controls-group label { flex: 1 1 185px; justify-content: space-between; }
+  .info-text { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turing-page button.btn-action { transition: none; }
+  .tape-display-container { scroll-behavior: auto; }
+}

@@ -1,0 +1,289 @@
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'decipher-web-v2';
+  const LEGACY_STORAGE_KEY = 'decipher-web-v1';
+  const view = document.getElementById('view');
+  const nav = document.getElementById('app-nav');
+  const notice = document.getElementById('notice');
+  const state = {
+    screen: 'menu', data: null, quiz: null,
+    selectedIds: new Set(), pendingTimer: null, storageOk: true
+  };
+
+  const initialStore = () => ({ games: [], errors: {} });
+  let store = initialStore();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && Array.isArray(saved.games) && saved.errors && typeof saved.errors === 'object' && !Array.isArray(saved.errors)) {
+      store = { games: saved.games, errors: saved.errors };
+    } else {
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || 'null');
+      if (legacy && Array.isArray(legacy.games) && legacy.errors && typeof legacy.errors === 'object' && !Array.isArray(legacy.errors)) {
+        const errors = {};
+        for (const perProfile of Object.values(legacy.errors)) {
+          if (!perProfile || typeof perProfile !== 'object' || Array.isArray(perProfile)) continue;
+          for (const [id, count] of Object.entries(perProfile)) {
+            const n = Number(count);
+            if (Number.isFinite(n) && n > 0) errors[id] = (errors[id] || 0) + n;
+          }
+        }
+        store = {
+          games: legacy.games.filter(g => g && typeof g === 'object').map(({profileId, ...game}) => game),
+          errors
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      }
+    }
+  } catch (err) {
+    state.storageOk = false;
+  }
+
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+  const byId = id => document.getElementById(id);
+  const shuffle = array => {
+    const copy = array.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  const alphabetMap = () => new Map(state.data.alphabets.map(a => [a.id, a.name]));
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); return true; }
+    catch (e) { state.storageOk = false; showNotice('Brak możliwości zapisu danych. Sprawdź ustawienia pamięci przeglądarki.'); return false; }
+  }
+  function showNotice(msg) { notice.textContent = msg; notice.hidden = false; }
+  function clearNotice() { notice.textContent = ''; notice.hidden = true; }
+  function cancelPending() {
+    if (state.pendingTimer !== null) { clearTimeout(state.pendingTimer); state.pendingTimer = null; }
+  }
+  function screen(name, html) {
+    state.screen = name;
+    clearNotice();
+    view.innerHTML = html;
+    nav.hidden = name === 'error';
+    for (const [id, selected] of [['nav-menu', name === 'menu'], ['nav-stats', name === 'stats']]) {
+      if (selected) byId(id).setAttribute('aria-current', 'page');
+      else byId(id).removeAttribute('aria-current');
+    }
+  }
+  function renderMenu() {
+    cancelPending();
+    screen('menu', `
+      <h2>Wybierz tryb nauki</h2>
+      <p class="decipher-lead">Rozpoznawaj pochodzenie znaków lub sprawdzaj nazwy poszczególnych liter.</p>
+      <div class="mode-grid">
+        <button type="button" class="mode-card" data-action="mode-script">
+          <span class="mode-index">01 / SYSTEM PISMA</span>
+          <strong>Rozpoznaj alfabet</strong>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Pytania obejmują cały katalog.</span>
+        </button>
+        <button type="button" class="mode-card" data-action="mode-letter">
+          <span class="mode-index">02 / ZNAKI I LITERY</span>
+          <strong>Rozpoznaj literę</strong>
+          <span class="mode-description">Wybierz interesujące Cię alfabety, a następnie rozpoznawaj nazwy wyświetlanych znaków.</span>
+        </button>
+      </div>
+      <p class="decipher-footnote">W każdym trybie zaczynasz z trzema życiami. Prawidłowa odpowiedź daje jeden punkt.</p>
+    `);
+  }
+  function renderAlphabetSelection() {
+    cancelPending();
+    const selections = state.data.alphabets.map(a => `<label class="select-tile">
+      <input type="checkbox" data-alpha="${a.id}" ${state.selectedIds.has(a.id)?'checked':''}>
+      <span>${esc(a.name)}</span>
+    </label>`).join('');
+    screen('alphabets', `
+      <h2>Wybierz alfabety</h2>
+      <p class="decipher-lead">Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce.</p>
+      <div class="alphabet-actions">
+        <button class="decipher-btn tertiary" data-action="select-all" type="button">Zaznacz wszystkie</button>
+        <button class="decipher-btn tertiary" data-action="select-none" type="button">Odznacz wszystkie</button>
+        <span class="selected-count" id="selected-count"></span>
+      </div>
+      <div class="alphabet-grid">${selections}</div>
+      <div class="decipher-toolbar"><button type="button" class="decipher-btn" data-action="start-letter">Rozpocznij quiz</button>
+      <button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć</button></div>
+    `);
+    updateSelectionCount();
+  }
+  function updateSelectionCount() {
+    const counter = byId('selected-count');
+    if (counter) counter.textContent = `Wybrano: ${state.selectedIds.size} z ${state.data.alphabets.length}`;
+  }
+  function startQuiz(mode, selectedIds = []) {
+    cancelPending();
+    const chosen = mode === 'Script' ? state.data.letters : state.data.letters.filter(l => selectedIds.includes(l.alphabetId));
+    if (!chosen.length) { showNotice('Wybierz przynajmniej jeden alfabet z przypisanymi znakami.'); return; }
+    state.quiz = {mode, selectedIds: selectedIds.slice(), letters:chosen, score:0, lives:3, round:0, current:null, correct:'', answers:[], lock:false};
+    nextQuestion();
+  }
+  function nextQuestion() {
+    const q = state.quiz;
+    if (!q || q.lives <= 0) return;
+    q.current = q.letters[Math.floor(Math.random() * q.letters.length)];
+    q.round++;
+    const map = alphabetMap();
+    q.correct = q.mode === 'Script' ? map.get(q.current.alphabetId) : q.current.name;
+    const allAnswers = q.mode === 'Script' ? state.data.alphabets.map(a=>a.name) : [...new Set(q.letters.map(l=>l.name))];
+    q.answers = shuffle([q.correct, ...shuffle(allAnswers.filter(x=>x!==q.correct)).slice(0,3)]);
+    q.lock = false;
+    renderQuestion();
+  }
+  function renderQuestion() {
+    const q = state.quiz;
+    if (!q) return;
+    screen('quiz', `
+      <div class="quiz-stats">
+        <div>Punkty: <strong id="quiz-score">${q.score}</strong></div>
+        <div>Życia: <span class="quiz-hearts" id="quiz-lives" aria-label="${q.lives} życia">${'♥'.repeat(q.lives)}${'♡'.repeat(3-q.lives)}</span></div>
+      </div>
+      <div class="quiz-prompt">
+        <p class="quiz-instruction">${q.mode==='Script'?'Z którego alfabetu pochodzi ten znak?':'Jak nazywa się ten znak?'}</p>
+        <div class="quiz-glyph" id="quiz-glyph">${esc(q.current.glyph)}</div>
+      </div>
+      <div class="choices-grid" role="group" aria-label="Możliwe odpowiedzi">
+        ${q.answers.map((a,i)=>`<button class="choice" type="button" data-action="answer" data-answer="${i}">${esc(a)}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+      <p class="decipher-footnote">Każda poprawna odpowiedź: +1 punkt. Błąd: utrata jednego życia.</p>
+    `);
+  }
+  function answerQuestion(index) {
+    const q = state.quiz;
+    if (!q || q.lock || index < 0 || index >= q.answers.length) return;
+    q.lock = true;
+    const answer = q.answers[index];
+    const success = answer === q.correct;
+    if (success) q.score++;
+    else {
+      q.lives--;
+      const k = q.current.id;
+      const errors = store.errors;
+      errors[k] = (Number(errors[k]) || 0) + 1;
+      persist();
+    }
+    byId('quiz-score').textContent = String(q.score);
+    const lives = byId('quiz-lives');
+    lives.textContent = '♥'.repeat(q.lives) + '♡'.repeat(3-q.lives);
+    lives.setAttribute('aria-label', `${q.lives} życia`);
+    document.querySelectorAll('.choice').forEach(btn => {
+      btn.disabled = true;
+      const option = q.answers[Number(btn.dataset.answer)];
+      if (option === q.correct) btn.classList.add('correct');
+      else if (option === answer && !success) btn.classList.add('wrong');
+    });
+    const feedback = byId('quiz-feedback');
+    feedback.classList.add(success?'positive':'negative');
+    feedback.textContent = success ? 'Dobra odpowiedź!' : `Poprawna odpowiedź: ${q.correct}`;
+    state.pendingTimer = setTimeout(() => {
+      state.pendingTimer = null;
+      if (state.screen !== 'quiz' || state.quiz !== q) return;
+      if (q.lives > 0) nextQuestion();
+      else finishQuiz();
+    },1000);
+  }
+  function finishQuiz() {
+    const q = state.quiz;
+    if (!q) return;
+    const keyIds = q.mode === 'Script' ? [-1] : q.selectedIds;
+    store.games.push({score:q.score, alphabetIds:keyIds, playedAt:new Date().toISOString()});
+    persist();
+    const map = alphabetMap();
+    const nameFromIds = ids => ids.includes(-1) ? 'Script' : ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>a.localeCompare(b)).join(' + ');
+    const key = nameFromIds(keyIds);
+    const best = Math.max(q.score, ...store.games.filter(g=>nameFromIds(g.alphabetIds||[])===key).map(g=>Number(g.score)||0));
+    screen('score', `
+      <h2>Koniec rozgrywki</h2>
+      <p class="decipher-lead">Wszystkie trzy życia zostały wykorzystane. Oto Twój wynik.</p>
+      <div class="score-display">
+        <div class="score-tile"><small>Twój wynik</small><div class="score-number">${q.score}</div></div>
+        <div class="score-tile"><small>Najlepszy wynik</small><div class="score-number">${best}</div></div>
+      </div>
+      <p class="decipher-footnote" style="text-align:center">${esc(key)}</p>
+      <div class="decipher-toolbar" style="justify-content:center">
+        <button type="button" class="decipher-btn" data-action="play-again">Zagraj ponownie</button>
+        <button type="button" class="decipher-btn secondary" data-action="back-menu">Menu główne</button>
+      </div>
+    `);
+  }
+  function renderStats() {
+    cancelPending();
+    const map = alphabetMap();
+    const bestByName = new Map();
+    for (const g of store.games) {
+      if (!Array.isArray(g.alphabetIds) || g.alphabetIds.length!==1 || g.alphabetIds[0]===-1) continue;
+      const name = map.get(g.alphabetIds[0]);
+      if (name) bestByName.set(name,Math.max(bestByName.get(name) ?? -Infinity, Number(g.score)||0));
+    }
+    const best = [...bestByName].sort((a,b)=>b[1]-a[1]).slice(0,13);
+    const errors = store.errors;
+    const lettersById = new Map(state.data.letters.map(l=>[l.id,l]));
+    const weak = Object.entries(errors).map(([id,count])=>({letter:lettersById.get(Number(id)),count:Number(count)}))
+      .filter(x=>x.letter && x.count>0).sort((a,b)=>b.count-a.count).slice(0,13);
+    screen('stats', `
+      <h2>Twoje statystyki</h2>
+      <p class="decipher-lead">Najlepsze wyniki w pojedynczych alfabetach i znaki, przy których najczęściej pojawiały się błędy.</p>
+      <div class="stats-grid">
+        <section aria-label="Najlepsze wyniki">
+          <h3>Najlepsze alfabety</h3>
+          ${best.length?`<table class="stats-table"><thead><tr><th>Alfabet</th><th>Punkty</th></tr></thead><tbody>${best.map(([name,score])=>`<tr><td>${esc(name)}</td><td><strong>${score}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">Brak ukończonych quizów w pojedynczych alfabetach.</p>'}
+        </section>
+        <section aria-label="Najczęstsze błędy">
+          <h3>Najtrudniejsze znaki</h3>
+          ${weak.length?`<table class="stats-table"><thead><tr><th>Znak / nazwa</th><th>Błędy</th></tr></thead><tbody>${weak.map(({letter,count})=>`<tr><td><span class="stats-glyph">${esc(letter.glyph)}</span> <span style="color:var(--d-muted)">· ${esc(letter.name)}</span></td><td><strong>${count}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">Brak zapisanych błędnych odpowiedzi.</p>'}
+        </section>
+      </div>
+      <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć do menu</button></div>
+    `);
+  }
+  view.addEventListener('change', e => {
+    if (e.target.matches('[data-alpha]')) {
+      const id = Number(e.target.dataset.alpha);
+      if (e.target.checked) state.selectedIds.add(id);
+      else state.selectedIds.delete(id);
+      updateSelectionCount();
+    }
+  });
+  view.addEventListener('click', e => {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    if (action==='mode-script') startQuiz('Script');
+    else if (action==='mode-letter') renderAlphabetSelection();
+    else if (action==='select-all' || action==='select-none') {
+      state.selectedIds = action==='select-all' ? new Set(state.data.alphabets.map(a=>a.id)) : new Set();
+      view.querySelectorAll('[data-alpha]').forEach(el => { el.checked = state.selectedIds.has(Number(el.dataset.alpha)); });
+      updateSelectionCount();
+    }
+    else if (action==='start-letter') {
+      if (!state.selectedIds.size) { showNotice('Wybierz co najmniej jeden alfabet.'); return; }
+      startQuiz('Letter',[...state.selectedIds]);
+    }
+    else if (action==='answer') answerQuestion(Number(target.dataset.answer));
+    else if (action==='play-again') {
+      if (state.quiz) startQuiz(state.quiz.mode, state.quiz.selectedIds);
+    }
+    else if (action==='back-menu') renderMenu();
+  });
+  byId('nav-menu').addEventListener('click',renderMenu);
+  byId('nav-stats').addEventListener('click',renderStats);
+
+  Promise.all([
+    fetch('data/alphabets.json').then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
+    fetch('data/letters.json').then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();})
+  ]).then(([alphabets,letters])=>{
+    if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('Niepełny zestaw danych');
+    state.data={alphabets,letters};
+    renderMenu();
+    if (!state.storageOk) showNotice('Tryb prywatny lub ustawienia przeglądarki mogą uniemożliwić zapis wyników.');
+  }).catch(error=>{
+    screen('error',`<h2>Nie udało się wczytać danych</h2><p class="decipher-lead">Sprawdź, czy katalog <code>data/</code> zawiera pliki <code>alphabets.json</code> i <code>letters.json</code> oraz czy otwierasz stronę przez serwer HTTP/PHP.</p><p class="decipher-empty">${esc(error.message)}</p>`);
+  });
+})();
