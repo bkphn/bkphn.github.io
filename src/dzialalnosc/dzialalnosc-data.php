@@ -16,7 +16,7 @@ return [
         'role' => 'Współorganizator',
         'date' => '20–24 sierpnia 2026',
         'place' => 'Gliwice',
-        'description' => 'Współorganizacja konferencji oraz odpowiedzialność za jej stronę internetową.',
+        'description' => 'Współorganizacja konferencji oraz odpowiedzialność za stronę internetową.',
         'url' => 'https://smp.polsl.pl/',
         'url_label' => 'WWW',
     ],
