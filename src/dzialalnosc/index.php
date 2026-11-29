@@ -65,7 +65,7 @@ krsort($groups, SORT_NUMERIC);
     <main class="activities-page publications-page site-page">
         <div class="page-heading">
             <div>
-                <p class="page-eyebrow">DZIAŁALNOŚĆ AKADEMICKA</p>
+                <p class="page-eyebrow">DZIAŁALNOŚĆ NAUKOWA</p>
                 <h1>Działalność naukowa</h1>
                 <p class="page-intro">Konferencje, postery, wystąpienia i pozostała działalność naukowa oraz popularnonaukowa.</p>
             </div>
