@@ -178,28 +178,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .game-card:nth-child(10n+5) .game-cover {
-  background: linear-gradient(135deg, #eceffd, #dfe5fb);
+  background: linear-gradient(135deg, #edebf1, #e2dee8);
 }
 
 .game-card:nth-child(10n+6) .game-cover {
-  background: linear-gradient(135deg, #f4f0e8, #ebe3d3);
+  background: linear-gradient(135deg, #f1f0eb, #e8e6de);
 }
 
 .game-card:nth-child(10n+7) .game-cover {
-  background: linear-gradient(135deg, #eaf4ef, #dceadf);
+  background: linear-gradient(135deg, #ebf1ef, #dee8e6);
 }
 
 .game-card:nth-child(10n+8) .game-cover {
-  background: linear-gradient(135deg, #f4ecef, #ead9df);
+  background: linear-gradient(135deg, #f1ebee, #e8dee4);
 }
 
 .game-card:nth-child(10n+9) .game-cover {
-  background: linear-gradient(135deg, #eef2f8, #dce4ef);
+  background: linear-gradient(135deg, #ebecf1, #dee1e8);
 }
 
 .game-card:nth-child(10n+10) .game-cover {
-  background: linear-gradient(135deg, #f3f1ea, #e7e2d5);
+  background: linear-gradient(135deg, #f1edeb, #e8e2de);
 }
+
 .cover-monogram { color:#6c8591;font-size:clamp(2.7rem,5vw,4.4rem);font-weight:400;line-height:1;user-select:none; }
 .game-title { display:block; margin-top:13px; font-size:1.3rem; font-weight:700;line-height:1.35; text-align:center; }
 .game-description { display:block; margin:6px auto 0; font-size:1rem;line-height:1.4;color:var(--muted-color);text-align:center; }
