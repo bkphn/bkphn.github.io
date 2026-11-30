@@ -1,3 +1,4 @@
+
 (() => {
   'use strict';
 
@@ -297,7 +298,7 @@
       <section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}">
         <h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3>
         <ul class="catalog-grid">
-          ${letters.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}${letter.deciphered === false ? '<span class="catalog-code">Brak odczytania w katalogu</span>' : ''}</button></li>`).join('')}
+          ${letters.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join('')}
         </ul>
       </section>`).join('') : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
   }
@@ -315,12 +316,6 @@
       <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small>${extra}</button>`;
   }
   const relationTypes = {derivation:'Pochodzenie historyczne', borrowing:'Zapożyczenie', graphic_modification:'Modyfikacja graficzna', historical_variant:'Wariant historyczny', ligature_component:'Składnik ligatury', doubling:'Podwojenie', cursive_simplification:'Uproszczenie kursywne', graphic_extraction:'Wyodrębnienie fragmentu znaku'};
-  function sourceLinks(keys) {
-    return keys.map(key => {
-      const source = state.relations.sources[key];
-      return `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a> — ${esc(source.locator)}</li>`;
-    }).join('');
-  }
   function initializeRelations(r) {
     if (!r || r.schemaVersion !== 3 || !Array.isArray(r.edges) || !r.similar || !r.sources || !Array.isArray(r.scriptRelations) || !Array.isArray(r.historicalStages)) throw new Error('Wymagany format genealogii v3.');
     const adjacency = new Map(), incoming = new Map(), outgoing = new Map(), pairs = new Set();
@@ -345,14 +340,41 @@
   function genealogy(letter) {
     if (!state.relations) return '';
     const {incoming,outgoing} = state.relations;
-    const parents = incoming.get(letter.id) || [];
-    const children = outgoing.get(letter.id) || [];
-    if (!parents.length && !children.length) return '';
-    const edges = [...parents,...children].sort((a,b)=>a.source-b.source || a.target-b.target);
-    const rows = [];
-    if (parents.length) rows.push(parents.map(e=>e.source));
-    rows.push([letter.id]);
-    if (children.length) rows.push(children.map(e=>e.target));
+    const selectedEdges = new Set();
+    const ranks = new Map([[letter.id,0]]);
+    function traverse(map, endpoint, direction) {
+      const visited = new Map();
+      function visit(id) {
+        if (visited.has(id)) return visited.get(id);
+        let distance = 0;
+        for (const e of map.get(id) || []) {
+          selectedEdges.add(e);
+          distance = Math.max(distance, visit(e[endpoint])+1);
+        }
+        visited.set(id,distance);
+        return distance;
+      }
+      visit(letter.id);
+      const distances = new Map([[letter.id,0]]);
+      const ordered = [...visited.keys()].sort((a,b)=>visited.get(b)-visited.get(a));
+      for (const id of ordered) {
+        for (const e of map.get(id) || []) {
+          const next = e[endpoint];
+          distances.set(next, Math.max(distances.get(next) || 0, distances.get(id)+1));
+        }
+      }
+      for (const [id,distance] of distances) ranks.set(id,direction*distance);
+    }
+    traverse(incoming,'source',-1);
+    traverse(outgoing,'target',1);
+    if (!selectedEdges.size) return '';
+    const edges = [...selectedEdges].sort((a,b)=>a.source-b.source || a.target-b.target);
+    const levels = new Map();
+    for (const [id,rank] of ranks) {
+      if (!levels.has(rank)) levels.set(rank,[]);
+      levels.get(rank).push(id);
+    }
+    const rows = [...levels].sort((a,b)=>a[0]-b[0]).map(([,row])=>row);
     const order = rows.flat();
     const positions = new Map(), nodeWidth=156, nodeHeight=116, stepX=180, stepY=182;
     const width=Math.max(300,...rows.map(row=>row.length*stepX+24)), height=rows.length*stepY-30;
@@ -368,8 +390,7 @@
       return `<path class="dag-edge${e.direct?'':' indirect'}" d="M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}" marker-end="url(#dag-arrow)"/>`;
     }).join('');
     const nodes = order.map(id=>{const p=positions.get(id);return `<div class="dag-node" style="left:${p.x}px;top:${p.y}px;width:${nodeWidth}px;height:${nodeHeight}px">${profileNode(profileLetter(id),letter.id)}</div>`;}).join('');
-    const detail = edges.map(e=>{ const a=profileLetter(e.source), b=profileLetter(e.target); return `<li><strong><span dir="auto">${esc(a.glyph)}</span> (${esc(a.name)}, ${esc(alphabetMap().get(a.alphabetId))}) → <span dir="auto">${esc(b.glyph)}</span> (${esc(b.name)}, ${esc(alphabetMap().get(b.alphabetId))})</strong><p>${esc(relationTypes[e.type])} · ${e.direct?'Bezpośredni model lub składnik':'Relacja pośrednia / etapy historyczne pominięte'}. ${esc(e.note)}</p><ul>${sourceLinks(e.sources)}</ul></li>`; }).join('');
-    return `<div class="profile-dag-scroll" tabindex="0" aria-label="Przewijany graf genealogiczny"><div class="profile-dag" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs><marker id="dag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71838b"/></marker></defs>${paths}</svg>${nodes}</div></div><details class="genealogy-details"><summary>Relacje i źródła (${edges.length})</summary><ol>${detail}</ol></details>`;
+    return `<div class="profile-dag-scroll" tabindex="0" aria-label="Przewijany graf genealogiczny"><div class="profile-dag" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs><marker id="dag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71838b"/></marker></defs>${paths}</svg>${nodes}</div></div>`;
   }
   function similarSigns(letter) {
     if (!state.relations) return '';
@@ -388,8 +409,8 @@
       <div class="profile-hero">
         <div class="profile-glyph catalog-glyph" dir="auto">${esc(letter.glyph)}</div>
         <div class="profile-info"><p class="profile-eyebrow">PROFIL ZNAKU</p><h2 id="profile-heading" tabindex="-1" dir="auto">${esc(letter.name)}</h2>
-          <dl><dt>System pisma / zapisu</dt><dd>${esc(alphabet)}</dd><dt>Unicode</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
-          ${letter.catalogCode ? `<dt>Kod katalogowy</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>Transliteracja</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}${letter.deciphered === false ? '<dt>Odczytanie</dt><dd>Brak odczytania w katalogu</dd>' : ''}</dl>
+          <dl><dt>System pisma / zapisu</dt><dd><button type="button" class="profile-alphabet-link" data-action="catalog-alphabet" data-alpha-id="${esc(letter.alphabetId)}">${esc(alphabet)}</button></dd><dt>Unicode</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
+          ${letter.catalogCode ? `<dt>Kod katalogowy</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>Transliteracja</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}</dl>
           ${letter.alphabetId === 24 ? '<p class="decipher-footnote">Kody Unicode dotyczą symboli składających się na zapis Morse’a, nie pojedynczej litery Morse’a.</p>' : ''}
         </div>
       </div>
@@ -444,6 +465,15 @@
     if (!target) return;
     const action = target.dataset.action;
     if (action==='open-profile') openProfile(Number(target.dataset.letter));
+    else if (action==='catalog-alphabet') {
+      state.catalogAlphabet = target.dataset.alphaId;
+      state.catalogQuery = '';
+      state.catalogScroll = 0;
+      state.catalogLetter = null;
+      renderCatalog();
+      byId('catalog-alphabet').focus({preventScroll:true});
+      window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
+    }
     else if (action==='back-catalog') backToCatalog();
     else if (action==='back-profile') { if (state.profileTrail.length) renderProfile(state.profileTrail.pop()); }
     else if (action==='mode-script') startQuiz('Script');

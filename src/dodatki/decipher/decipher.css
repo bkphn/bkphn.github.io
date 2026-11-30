@@ -169,3 +169,6 @@
 .genealogy-details li { margin:8px 0; }
 .genealogy-details p { margin:4px 0; }
 .genealogy-details a { color:var(--d-accent); text-decoration:underline; }
+
+.profile-alphabet-link { font:inherit; color:var(--d-accent); background:none; border:0; padding:0; text-align:left; text-decoration:underline; cursor:pointer; }
+.profile-alphabet-link:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
