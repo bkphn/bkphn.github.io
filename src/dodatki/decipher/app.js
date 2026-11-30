@@ -83,7 +83,7 @@
         <button type="button" class="mode-card" data-action="mode-script">
           <span class="mode-index">01 / SYSTEM PISMA</span>
           <strong>Rozpoznaj alfabet</strong>
-          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Pytania obejmują systemy pisma (bez IPA, które jest zapisem fonetycznym).</span>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Każdy system pisma ma jednakową szansę wylosowania (bez IPA, które jest zapisem fonetycznym).</span>
         </button>
         <button type="button" class="mode-card" data-action="mode-letter">
           <span class="mode-index">02 / ZNAKI I LITERY</span>
@@ -102,7 +102,7 @@
     </label>`).join('');
     screen('alphabets', `
       <h2>Wybierz alfabety</h2>
-      <p class="decipher-lead">Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce.</p>
+      <p class="decipher-lead">Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce. Każdy wybrany alfabet ma jednakową szansę wylosowania.</p>
       <div class="alphabet-actions">
         <button class="decipher-btn tertiary" data-action="select-all" type="button">Zaznacz wszystkie</button>
         <button class="decipher-btn tertiary" data-action="select-none" type="button">Odznacz wszystkie</button>
@@ -123,13 +123,19 @@
     const scripts = new Set(state.data.alphabets.filter(a => a.name !== 'IPA').map(a => a.id));
     const chosen = mode === 'Script' ? state.data.letters.filter(l => scripts.has(l.alphabetId)) : state.data.letters.filter(l => selectedIds.includes(l.alphabetId));
     if (!chosen.length) { showNotice('Wybierz przynajmniej jeden alfabet z przypisanymi znakami.'); return; }
-    state.quiz = {mode, selectedIds: selectedIds.slice(), letters:chosen, score:0, lives:3, round:0, current:null, correct:'', answers:[], lock:false};
+    const byAlphabet = new Map();
+    for (const letter of chosen) {
+      if (!byAlphabet.has(letter.alphabetId)) byAlphabet.set(letter.alphabetId, []);
+      byAlphabet.get(letter.alphabetId).push(letter);
+    }
+    state.quiz = {mode, selectedIds: selectedIds.slice(), letters:chosen, pools:[...byAlphabet.values()], score:0, lives:3, round:0, current:null, correct:'', answers:[], lock:false};
     nextQuestion();
   }
   function nextQuestion() {
     const q = state.quiz;
     if (!q || q.lives <= 0) return;
-    q.current = q.letters[Math.floor(Math.random() * q.letters.length)];
+    const pool = q.pools[Math.floor(Math.random() * q.pools.length)];
+    q.current = pool[Math.floor(Math.random() * pool.length)];
     q.round++;
     const map = alphabetMap();
     q.correct = q.mode === 'Script' ? map.get(q.current.alphabetId) : q.current.name;
@@ -259,8 +265,8 @@
             ${options}
           </select>
         </label>
-        <label for="catalog-search">Szukaj znaku lub nazwy
-          <input type="search" id="catalog-search" placeholder="np. Sigma, Ω, Thorn" value="${esc(state.catalogQuery)}" autocomplete="off">
+        <label for="catalog-search">Szukaj znaku, nazwy lub kodu
+          <input type="search" id="catalog-search" placeholder="np. Sigma, Ω, G017" value="${esc(state.catalogQuery)}" autocomplete="off">
         </label>
       </div>
       <p class="catalog-count" id="catalog-count" role="status" aria-atomic="true"></p>
@@ -270,7 +276,7 @@
     updateCatalog();
   }
   function updateCatalog() {
-    const normalize = value => String(value).normalize('NFC').toLowerCase();
+    const normalize = value => String(value ?? '').normalize('NFC').toLowerCase();
     const query = normalize(state.catalogQuery.trim());
     const groups = new Map(state.data.alphabets
       .filter(a => !state.catalogAlphabet || String(a.id) === state.catalogAlphabet)
@@ -278,7 +284,7 @@
     let total = 0;
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
-      if (!group || (query && !normalize(letter.name).includes(query) && !normalize(letter.glyph).includes(query))) continue;
+      if (!group || (query && ![letter.name, letter.glyph, letter.catalogCode, letter.transliteration].some(value => normalize(value).includes(query)))) continue;
       group.letters.push(letter);
       total++;
     }
@@ -287,7 +293,7 @@
       <section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}">
         <h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3>
         <ul class="catalog-grid">
-          ${letters.map(letter => `<li class="catalog-card"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span></li>`).join('')}
+          ${letters.map(letter => `<li class="catalog-card"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}${letter.deciphered === false ? '<span class="catalog-code">Brak odczytania w katalogu</span>' : ''}</li>`).join('')}
         </ul>
       </section>`).join('') : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
   }

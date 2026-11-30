@@ -96,3 +96,6 @@
 .quiz-glyph, .catalog-glyph, .stats-glyph {
   font-family: "Times New Roman", Times, "Noto Serif", "Noto Sans", "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Noto Sans Phoenician", "Noto Sans Thai", "Noto Sans Gothic", "Noto Sans Linear B", "Noto Sans Canadian Aboriginal", "Segoe UI Symbol", serif;
 }
+
+.catalog-reading { font-size:1.04rem; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
+.catalog-code { font-size:.82rem; color:var(--d-muted); overflow-wrap:anywhere; max-width:100%; }
