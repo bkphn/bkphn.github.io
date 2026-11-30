@@ -20,12 +20,20 @@
     "name": "Cherokee"
   },
   {
+    "id": 28,
+    "name": "Cuneiform"
+  },
+  {
     "id": 2,
     "name": "Cyrillic"
   },
   {
     "id": 11,
     "name": "Dewanagari"
+  },
+  {
+    "id": 27,
+    "name": "Egyptian Hieroglyphs"
   },
   {
     "id": 26,
@@ -42,6 +50,10 @@
   {
     "id": 7,
     "name": "Glagolitic"
+  },
+  {
+    "id": 32,
+    "name": "Gothic"
   },
   {
     "id": 4,
@@ -64,12 +76,20 @@
     "name": "Inuktitut"
   },
   {
+    "id": 29,
+    "name": "IPA"
+  },
+  {
     "id": 15,
     "name": "Katakana"
   },
   {
     "id": 1,
     "name": "Latin"
+  },
+  {
+    "id": 33,
+    "name": "Linear B"
   },
   {
     "id": 24,
@@ -84,12 +104,20 @@
     "name": "Old Church Slavonic"
   },
   {
+    "id": 30,
+    "name": "Phoenician"
+  },
+  {
     "id": 9,
     "name": "Runes"
   },
   {
     "id": 25,
     "name": "Syriac"
+  },
+  {
+    "id": 31,
+    "name": "Thai"
   },
   {
     "id": 21,
