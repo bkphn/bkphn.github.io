@@ -86,7 +86,7 @@
         <button type="button" class="mode-card" data-action="mode-script">
           <span class="mode-index">01 / SYSTEM PISMA</span>
           <strong>Rozpoznaj alfabet</strong>
-          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Każdy system pisma ma jednakową szansę wylosowania (bez IPA, które jest zapisem fonetycznym).</span>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi.</span>
         </button>
         <button type="button" class="mode-card" data-action="mode-letter">
           <span class="mode-index">02 / ZNAKI I LITERY</span>
