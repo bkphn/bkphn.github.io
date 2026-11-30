@@ -10,7 +10,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '', catalogQuery: ''
+    catalogAlphabet: '', catalogQuery: '', catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null
   };
 
   const initialStore = () => ({ games: [], errors: {} });
@@ -69,7 +69,7 @@
     clearNotice();
     view.innerHTML = html;
     nav.hidden = name === 'error';
-    for (const [id, selected] of [['nav-menu', name === 'menu'], ['nav-stats', name === 'stats'], ['nav-catalog', name === 'catalog']]) {
+    for (const [id, selected] of [['nav-menu', name === 'menu'], ['nav-stats', name === 'stats'], ['nav-catalog', name === 'catalog' || name === 'profile']]) {
       if (selected) byId(id).setAttribute('aria-current', 'page');
       else byId(id).removeAttribute('aria-current');
     }
@@ -254,10 +254,11 @@
   }
   function renderCatalog() {
     cancelPending();
+    state.profileTrail = [];
     const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
     screen('catalog', `
       <h2>Encyklopedia znaków</h2>
-      <p class="decipher-lead">Przeglądaj znaki dostępne w Decipher i poznawaj ich nazwy przed rozpoczęciem quizu.</p>
+      <p class="decipher-lead">Przeglądaj znaki dostępne w Decipher. Kliknij znak, aby otworzyć jego profil.</p>
       <div class="catalog-controls">
         <label for="catalog-alphabet">System pisma
           <select id="catalog-alphabet">
@@ -284,7 +285,7 @@
     let total = 0;
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
-      if (!group || (query && ![letter.name, letter.glyph, letter.catalogCode, letter.transliteration].some(value => normalize(value).includes(query)))) continue;
+      if (!group || (query && ![letter.name, letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
       group.letters.push(letter);
       total++;
     }
@@ -293,9 +294,93 @@
       <section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}">
         <h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3>
         <ul class="catalog-grid">
-          ${letters.map(letter => `<li class="catalog-card"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}${letter.deciphered === false ? '<span class="catalog-code">Brak odczytania w katalogu</span>' : ''}</li>`).join('')}
+          ${letters.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}${letter.deciphered === false ? '<span class="catalog-code">Brak odczytania w katalogu</span>' : ''}</button></li>`).join('')}
         </ul>
       </section>`).join('') : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
+  }
+  const glyphVariants = letter => letter.glyph.split(',').map(v => v.trim()).filter(Boolean);
+  const unicodeCode = ch => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}`;
+  const profileLetter = id => state.data.letters.find(l => l.id === id);
+  const profileFocus = () => {
+    const heading = byId('profile-heading');
+    if (heading) heading.focus({preventScroll:true});
+    window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
+  };
+  function profileNode(letter, selected, extra = '') {
+    const name = alphabetMap().get(letter.alphabetId) || '';
+    return `<button type="button" class="profile-node${letter.id === selected ? ' current' : ''}" data-action="open-profile" data-letter="${esc(letter.id)}" ${letter.id === selected ? 'aria-current="true"' : ''}>
+      <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small>${extra}</button>`;
+  }
+  function genealogy(letter) {
+    if (!state.relations) return '<p class="decipher-empty">Dane o powiązaniach są obecnie niedostępne.</p>';
+    const edges = state.relations.edges.filter(([a,b]) => profileLetter(a) && profileLetter(b));
+    if (!edges.some(e => e.includes(letter.id))) return '<p class="decipher-empty">Brak udokumentowanych powiązań tego znaku w aktualnej bazie Decipher.</p>';
+    let root = letter.id;
+    const seen = new Set([root]);
+    while (true) {
+      const p = edges.find(e => e[1] === root);
+      if (!p || seen.has(p[0])) break;
+      root = p[0]; seen.add(root);
+    }
+    function branch(id, path = new Set()) {
+      if (path.has(id)) return '';
+      const next = new Set([...path,id]);
+      const children = edges.filter(e => e[0] === id).map(e => branch(e[1],next)).filter(Boolean);
+      return `<li>${profileNode(profileLetter(id),letter.id)}${children.length ? `<ul>${children.join('')}</ul>` : ''}</li>`;
+    }
+    return `<div class="profile-tree"><ul>${branch(root)}</ul></div>
+      <p class="decipher-footnote">Uproszczone drzewo wybranych powiązań historycznych. Greckie znaki reprezentują także dawne warianty pisma; etapy pośrednie mogą być pominięte. W wywodzi się z podwojonego V/U. <a href="https://kaese.name/Typography/Alphabet_evolution_comments.html" target="_blank" rel="noopener noreferrer">Tabela ewolucji alfabetu</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/" target="_blank" rel="noopener noreferrer">Unicode, rozdział 7</a>.</p>`;
+  }
+  function similarSigns(letter) {
+    if (!state.relations) return '<p class="decipher-empty">Dane o podobieństwie są obecnie niedostępne.</p>';
+    if (letter.alphabetId === 24) return '<p class="decipher-empty">Kod Morse’a nie jest objęty porównaniem glifów.</p>';
+    const matches = (state.relations.similar[String(letter.id)] || []).filter(m => profileLetter(m.id));
+    return `${matches.length ? `<div class="profile-similar">${matches.map(m => profileNode(profileLetter(m.id),letter.id,`<small class="profile-pairs" dir="auto">${m.pairs.map(([a,b]) => `${esc(a)} ↔ ${esc(b)}`).join(' · ')}</small>`)).join('')}</div>` : '<p class="decipher-empty">Nie znaleziono podobnych znaków według zastosowanej metody.</p>'}
+      <p class="decipher-footnote">Porównanie wariantów znaków według mechanizmu confusables (ICU 76, Unicode 16.0). Wynik zależy od kroju pisma i nie oznacza wspólnego pochodzenia. <a href="https://www.unicode.org/reports/tr39/#Confusable_Detection" target="_blank" rel="noopener noreferrer">Unicode UTS #39</a>.</p>`;
+  }
+  function renderProfile(id) {
+    const letter = profileLetter(id);
+    if (!letter) return;
+    cancelPending();
+    const alphabet = alphabetMap().get(letter.alphabetId) || '';
+    const variants = glyphVariants(letter);
+    screen('profile', `
+      <div class="profile-nav"><button type="button" class="decipher-btn secondary" data-action="back-catalog">← Encyklopedia</button>${state.profileTrail.length ? '<button type="button" class="decipher-btn tertiary" data-action="back-profile">Poprzedni znak</button>' : ''}</div>
+      <div class="profile-hero">
+        <div class="profile-glyph catalog-glyph" dir="auto">${esc(letter.glyph)}</div>
+        <div class="profile-info"><p class="profile-eyebrow">PROFIL ZNAKU</p><h2 id="profile-heading" tabindex="-1" dir="auto">${esc(letter.name)}</h2>
+          <dl><dt>System pisma / zapisu</dt><dd>${esc(alphabet)}</dd><dt>Unicode</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
+          ${letter.catalogCode ? `<dt>Kod katalogowy</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>Transliteracja</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}${letter.deciphered === false ? '<dt>Odczytanie</dt><dd>Brak odczytania w katalogu</dd>' : ''}</dl>
+          ${letter.alphabetId === 24 ? '<p class="decipher-footnote">Kody Unicode dotyczą symboli składających się na zapis Morse’a, nie pojedynczej litery Morse’a.</p>' : ''}
+        </div>
+      </div>
+      <section class="profile-section"><h3>Genealogia znaku</h3>${genealogy(letter)}</section>
+      <section class="profile-section"><h3>Znaki podobne wizualnie</h3>${similarSigns(letter)}</section>
+      <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">Wróć do encyklopedii</button></div>
+    `);
+    state.currentProfile = id;
+    profileFocus();
+  }
+  function openProfile(id) {
+    if (!profileLetter(id)) return;
+    if (state.screen === 'catalog') {
+      state.catalogScroll = window.scrollY;
+      state.catalogLetter = id;
+      state.profileTrail = [];
+    } else if (state.screen === 'profile') {
+      if (state.currentProfile === id) return;
+      state.profileTrail.push(state.currentProfile);
+    }
+    renderProfile(id);
+  }
+  function backToCatalog() {
+    const scroll = state.catalogScroll, id = state.catalogLetter;
+    renderCatalog();
+    requestAnimationFrame(() => {
+      const button = view.querySelector(`.catalog-link[data-letter="${id}"]`);
+      if (button) button.focus({preventScroll:true});
+      window.scrollTo(0,scroll);
+    });
   }
   view.addEventListener('input', e => {
     if (e.target.id === 'catalog-search') {
@@ -319,7 +404,10 @@
     const target = e.target.closest('[data-action]');
     if (!target) return;
     const action = target.dataset.action;
-    if (action==='mode-script') startQuiz('Script');
+    if (action==='open-profile') openProfile(Number(target.dataset.letter));
+    else if (action==='back-catalog') backToCatalog();
+    else if (action==='back-profile') { if (state.profileTrail.length) renderProfile(state.profileTrail.pop()); }
+    else if (action==='mode-script') startQuiz('Script');
     else if (action==='mode-letter') renderAlphabetSelection();
     else if (action==='select-all' || action==='select-none') {
       state.selectedIds = action==='select-all' ? new Set(state.data.alphabets.map(a=>a.id)) : new Set();
@@ -342,10 +430,12 @@
 
   Promise.all([
     fetch('data/alphabets.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
-    fetch('data/letters.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();})
-  ]).then(([alphabets,letters])=>{
+    fetch('data/letters.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();}),
+    fetch('data/letter-relations.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Relacje: '+r.status);return r.json();}).catch(()=>null)
+  ]).then(([alphabets,letters,relations])=>{
     if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('Niepełny zestaw danych');
     state.data={alphabets,letters};
+    state.relations=relations && Array.isArray(relations.edges) && relations.similar ? relations : null;
     renderMenu();
     if (!state.storageOk) showNotice('Tryb prywatny lub ustawienia przeglądarki mogą uniemożliwić zapis wyników.');
   }).catch(error=>{

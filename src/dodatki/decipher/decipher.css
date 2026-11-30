@@ -99,3 +99,39 @@
 
 .catalog-reading { font-size:1.04rem; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
 .catalog-code { font-size:.82rem; color:var(--d-muted); overflow-wrap:anywhere; max-width:100%; }
+
+.catalog-link { width:100%; height:100%; font:inherit; cursor:pointer; transition:border-color .15s,background .15s; }
+.catalog-link:hover,.profile-node:hover { border-color:#7fa2ad; background:#edf3f4; }
+.catalog-link:focus-visible,.profile-node:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
+.profile-nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.profile-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:28px; align-items:center; }
+.profile-glyph { display:flex; align-items:center; justify-content:center; text-align:center; background:var(--d-soft); border:1px solid var(--d-line); border-radius:8px; padding:24px 12px; min-height:200px; font-size:clamp(2.4rem,7vw,5rem); }
+.profile-info { min-width:0; }
+.profile-eyebrow { font-size:.8rem; letter-spacing:.12em; color:var(--d-muted); margin:0 0 8px; }
+.profile-info dl { margin:18px 0 0; display:grid; grid-template-columns:minmax(100px,auto) minmax(0,1fr); gap:12px 18px; align-items:start; }
+.profile-info dt { color:var(--d-muted); }
+.profile-info dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+.profile-unicode { display:grid; gap:5px; }
+.profile-unicode div { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.profile-unicode .catalog-glyph { font-size:1.15rem; }
+.profile-unicode code { font-size:.9rem; overflow-wrap:anywhere; }
+.profile-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--d-line); }
+.profile-section h3 { margin:0 0 16px; font-size:1.35rem; color:var(--d-accent); }
+.profile-node { display:flex; flex-direction:column; gap:5px; align-items:center; text-align:center; justify-content:center; font:inherit; background:#f9fbfb; border:1px solid var(--d-line); border-radius:6px; color:var(--d-ink); padding:10px; min-width:0; overflow-wrap:anywhere; cursor:pointer; }
+.profile-node.current { border:2px solid var(--d-accent); background:#eaf2f4; }
+.profile-node strong { font-weight:400; }
+.profile-node small { color:var(--d-muted); font-size:.83rem; }
+.profile-node .catalog-glyph { font-size:1.6rem; }
+.profile-similar { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:10px; }
+.profile-tree { overflow-x:auto; padding:8px 4px; }
+.profile-tree ul { display:flex; justify-content:center; align-items:flex-start; gap:14px; padding:0; margin:0; list-style:none; }
+.profile-tree > ul { width:max-content; min-width:100%; }
+.profile-tree li { position:relative; display:flex; flex-direction:column; align-items:center; }
+.profile-tree li > ul { position:relative; padding-top:24px; }
+.profile-tree li > ul::before { content:""; position:absolute; left:50%; top:0; height:12px; border-left:1px solid #9aadb4; }
+.profile-tree li > ul > li::before { content:""; position:absolute; top:-12px; left:50%; height:12px; border-left:1px solid #9aadb4; }
+.profile-tree li > ul > li::after { content:""; position:absolute; top:-12px; left:-7px; right:-7px; border-top:1px solid #9aadb4; }
+.profile-tree li > ul > li:first-child::after { left:50%; }
+.profile-tree li > ul > li:last-child::after { right:50%; }
+.profile-tree .profile-node { width:125px; }
+@media (max-width:620px) { .profile-hero { grid-template-columns:1fr; gap:18px; } .profile-glyph { min-height:128px; } .profile-tree > ul { min-width:0; width:100%; } .profile-tree ul { display:block; } .profile-tree li { display:block; } .profile-tree li > ul { padding:8px 0 0 16px; margin-left:12px; border-left:1px solid #9aadb4; } .profile-tree li > ul > li { margin-bottom:8px; } .profile-tree li > ul::before,.profile-tree li > ul > li::after { display:none; } .profile-tree li > ul > li::before { left:-16px; top:24px; width:16px; height:0; border-top:1px solid #9aadb4; border-left:0; } .profile-tree .profile-node { width:100%; flex-direction:row; flex-wrap:wrap; gap:8px; justify-content:flex-start; } .profile-similar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
