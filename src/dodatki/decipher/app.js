@@ -310,32 +310,31 @@
     if (heading) heading.focus({preventScroll:true});
     window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
   };
-  function profileNode(letter, selected, extra = '') {
+  function profileNode(letter, selected) {
     const name = alphabetMap().get(letter.alphabetId) || '';
     return `<button type="button" class="profile-node${letter.id === selected ? ' current' : ''}" data-action="open-profile" data-letter="${esc(letter.id)}" ${letter.id === selected ? 'aria-current="true"' : ''}>
-      <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small>${extra}</button>`;
+      <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small></button>`;
   }
-  const relationTypes = {derivation:'Pochodzenie historyczne', borrowing:'Zapożyczenie', graphic_modification:'Modyfikacja graficzna', historical_variant:'Wariant historyczny', ligature_component:'Składnik ligatury', doubling:'Podwojenie', cursive_simplification:'Uproszczenie kursywne', graphic_extraction:'Wyodrębnienie fragmentu znaku'};
   function initializeRelations(r) {
-    if (!r || r.schemaVersion !== 3 || !Array.isArray(r.edges) || !r.similar || !r.sources || !Array.isArray(r.scriptRelations) || !Array.isArray(r.historicalStages)) throw new Error('Wymagany format genealogii v3.');
-    const adjacency = new Map(), incoming = new Map(), outgoing = new Map(), pairs = new Set();
+    if (!r || r.schemaVersion !== 4 || !Array.isArray(r.edges) || !r.similar || typeof r.similar !== 'object' || Array.isArray(r.similar)) throw new Error('Wymagany format genealogii v4.');
+    const incoming = new Map(), outgoing = new Map(), pairs = new Set(), vertices = new Set();
     const add = (map, id, edge) => { if (!map.has(id)) map.set(id, []); map.get(id).push(edge); };
-    const validSources = keys => Array.isArray(keys) && keys.length && keys.every(k => Object.hasOwn(r.sources,k) && /^https:\/\//.test(r.sources[k].url) && r.sources[k].locator);
     for (const e of r.edges) {
       const key = `${e.source}:${e.target}`;
-      if (!profileLetter(e.source) || !profileLetter(e.target) || e.source === e.target || pairs.has(key) || !Object.hasOwn(relationTypes,e.type) || typeof e.direct !== 'boolean' || !validSources(e.sources)) throw new Error('Nieprawidłowa krawędź: ' + key);
-      pairs.add(key); add(adjacency,e.source,e); add(adjacency,e.target,e); add(incoming,e.target,e); add(outgoing,e.source,e);
+      if (!profileLetter(e.source) || !profileLetter(e.target) || e.source === e.target || pairs.has(key) || typeof e.direct !== 'boolean') throw new Error('Nieprawidłowa krawędź: ' + key);
+      pairs.add(key); vertices.add(e.source); vertices.add(e.target); add(incoming,e.target,e); add(outgoing,e.source,e);
     }
-    const degrees = new Map([...adjacency.keys()].map(id => [id, (incoming.get(id) || []).length]));
+    const degrees = new Map([...vertices].map(id => [id, (incoming.get(id) || []).length]));
     const queue = [...degrees].filter(([,n]) => n === 0).map(([id]) => id);
     for (let i=0;i<queue.length;i++) for (const e of outgoing.get(queue[i]) || []) {
       degrees.set(e.target,degrees.get(e.target)-1);
       if (degrees.get(e.target) === 0) queue.push(e.target);
     }
     if (queue.length !== degrees.size) throw new Error('Genealogia zawiera cykl.');
-    for (const e of r.scriptRelations) if (!alphabetMap().has(e.source) || !alphabetMap().has(e.target) || !validSources(e.sources)) throw new Error('Nieprawidłowa relacja systemów pisma.');
-    for (const h of r.historicalStages) if (!Array.isArray(h.alphabetIds) || !h.alphabetIds.every(id=>alphabetMap().has(id)) || !validSources(h.sources)) throw new Error('Nieprawidłowy etap historyczny.');
-    return {...r, adjacency, incoming, outgoing};
+    for (const [id,matches] of Object.entries(r.similar)) {
+      if (!profileLetter(Number(id)) || !Array.isArray(matches) || matches.some(other => !profileLetter(other) || other === Number(id)) || new Set(matches).size !== matches.length) throw new Error('Nieprawidłowe podobieństwa: ' + id);
+    }
+    return {similar:r.similar, incoming, outgoing};
   }
   function genealogy(letter) {
     if (!state.relations) return '';
@@ -395,8 +394,8 @@
   function similarSigns(letter) {
     if (!state.relations) return '';
     if (letter.alphabetId === 24) return '';
-    const matches = (state.relations.similar[String(letter.id)] || []).filter(m => profileLetter(m.id));
-    return matches.length ? `<div class="profile-similar">${matches.map(m => profileNode(profileLetter(m.id),letter.id)).join('')}</div>` : '';
+    const matches = (state.relations.similar[String(letter.id)] || []).filter(id => profileLetter(id));
+    return matches.length ? `<div class="profile-similar">${matches.map(id => profileNode(profileLetter(id),letter.id)).join('')}</div>` : '';
   }
   function renderProfile(id) {
     const letter = profileLetter(id);
