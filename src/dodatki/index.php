@@ -27,7 +27,7 @@
       </a>
 
       <a class="game-card" href="/dodatki/shuffle/">
-        <span class="game-cover"><span class="cover-monogram" aria-hidden="true">ab</span></span>
+        <span class="game-cover"><span class="cover-monogram" aria-hidden="true">ш</span></span>
         <span class="game-title">Przetasowane kwadraty</span>
         <span class="game-description">Analiza słów i podciągów</span>
       </a>
