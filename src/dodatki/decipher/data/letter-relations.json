@@ -216,6 +216,81 @@
       "title": "Unicode 17.0, Cyrillic Extended-B NamesList",
       "url": "https://www.unicode.org/Public/17.0.0/charts/nameslist/n_A640.html",
       "locator": "Letters for Old Cyrillic, U+A640–U+A66E."
+    },
+    "ipa-names": {
+      "title": "Unicode NamesList: IPA Extensions",
+      "url": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/0250/",
+      "locator": "U+0250–U+02AF; introductory list and names of modified Latin symbols"
+    },
+    "latin-b-names": {
+      "title": "Unicode NamesList: Latin Extended-B",
+      "url": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/0180/",
+      "locator": "U+018E, U+01B2, U+01B8–U+01B9, U+01DD; character names"
+    },
+    "armenian-ligature": {
+      "title": "Unicode CLDR: Character Fallback Substitutions",
+      "url": "https://unicode.org/cldr/charts/49/supplemental/character_fallback_substitutions.html",
+      "locator": "U+0587 → U+0565 U+0582 (NFKC)"
+    },
+    "indic-conjuncts": {
+      "title": "Unicode Standard 16.0, chapter 12",
+      "url": "https://unicode.org/versions/Unicode16.0.0/core-spec/chapter-12/",
+      "locator": "§12.1, Conjunct Formations in Devanagari, Table 12-5; Nukta and other signs"
+    },
+    "insular": {
+      "title": "University of Zurich, Ad fontes: Insular Scripts",
+      "url": "https://www.adfontes.uzh.ch/en/tutorium/schriften-lesen/schriftgeschichte/insulare-schriften",
+      "locator": "Insular minuscule; round-backed d and flat-topped g; creation of eth"
+    },
+    "yogh": {
+      "title": "University of Edinburgh, LAEME Introduction, chapter 3",
+      "url": "https://www.lel.ed.ac.uk/ihd/laeme2/laeme_intro_ch3.html",
+      "locator": "Discussion of insular g and yogh in the Ormulum and early Middle English"
+    },
+    "braille-loc": {
+      "title": "Library of Congress, About Braille",
+      "url": "https://www.loc.gov/nls/services-and-resources/informational-publications/about-braille/",
+      "locator": "The Braille Alphabet; formation of k–t and u–z, except w"
+    },
+    "braille-1829": {
+      "title": "National Federation of the Blind, introduction to the 1829 Braille book",
+      "url": "https://www.duxburysystems.org/downloads/library/history/lb_1829/nfb_intro.htm",
+      "locator": "First through fourth series; w as j with dot 6"
+    },
+    "inuktitut-tusaalanga": {
+      "title": "Inuktut Tusaalanga, Syllabics (qaniujaaqpait)",
+      "url": "https://tusaalanga.ca/node/2506",
+      "locator": "Syllabic table; Vowel Characters; Quirky Characters (rotation, length, nng)"
+    },
+    "inuktitut-nwt": {
+      "title": "Government of the Northwest Territories: Indigenous Languages Alphabets",
+      "url": "https://www.ece.gov.nt.ca/en/services/indigenous-language-resources/indigenous-languages-alphabets",
+      "locator": "Inuktitut, Qaniujaaqpait Syllabics table"
+    },
+    "u20": {
+      "title": "Unicode Standard 17.0, chapter 20",
+      "url": "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-20/",
+      "locator": "§20.2 Canadian Aboriginal Syllabics"
+    },
+    "cyrillic-extended-current": {
+      "title": "Unicode NamesList: Cyrillic Extended-B",
+      "url": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/a640/",
+      "locator": "U+A640–U+A65D; reversed dze, iotified yat, closed little yus, blended yus, iotified closed little yus"
+    },
+    "serbian-ligatures": {
+      "title": "Serbian Cyrillic alphabet, history of Karadžić reform",
+      "url": "https://en.wikipedia.org/wiki/Serbian_Cyrillic_alphabet",
+      "locator": "History, reform of Vuk Karadžić; formation of Љ and Њ from Л/Н and Ь"
+    },
+    "glagolitic-cyrillic": {
+      "title": "Early Cyrillic alphabet, comparative table",
+      "url": "https://en.wikipedia.org/wiki/Early_Cyrillic_alphabet",
+      "locator": "Alphabet table, Ч and Ш: Glagolitic cherv and sha"
+    },
+    "serbian-academic": {
+      "title": "Željko Marković, Slovenska pisma i glasovi (University of Novi Sad)",
+      "url": "https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-387-3.pdf",
+      "locator": "p. 83: Vuk Karadžić reform, Љ and Њ ligatures, Latin origin of Ј"
     }
   },
   "edges": [
@@ -7152,6 +7227,2956 @@
         "u8"
       ],
       "note": "Wspólny znak katalogowy AB w Linear A i Linear B; wartość fonetyczna Linear A nie jest tu ustalana."
+    },
+    {
+      "source": 3,
+      "target": 1347,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 4,
+      "target": 1249,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 5,
+      "target": 1254,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 6,
+      "target": 33,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "insular",
+        "unicode-data"
+      ],
+      "note": "Eth powstało przez przekreślenie insularnej formy d; pośrednia forma nie występuje jako osobny rekord."
+    },
+    {
+      "source": 6,
+      "target": 1251,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 7,
+      "target": 35,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "ipa-names"
+      ],
+      "note": "Schwa ma postać obróconego małego e; relacja graficzna, nie utożsamienie z odrębnym znakiem Ǝ/ǝ."
+    },
+    {
+      "source": 7,
+      "target": 36,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "latin-b-names"
+      ],
+      "note": "Odwrócona forma E, określona w Unicode jako REVERSED E / TURNED E. Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 7,
+      "target": 1335,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 8,
+      "target": 1276,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 9,
+      "target": 53,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "yogh",
+        "insular",
+        "latin-b-names"
+      ],
+      "note": "Yogh wywodzi się z insularnego g, historycznej formy łacińskiego G."
+    },
+    {
+      "source": 9,
+      "target": 1257,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER SCRIPT G; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 10,
+      "target": 40,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "ipa-names"
+      ],
+      "note": "Odwrócona graficznie forma H. Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 10,
+      "target": 1294,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 11,
+      "target": 1327,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 12,
+      "target": 99,
+      "type": "borrowing",
+      "direct": true,
+      "sources": [
+        "serbian-academic",
+        "serbian-ligatures"
+      ],
+      "note": "Karadžić przejął literę J z alfabetu łacińskiego do serbskiej cyrylicy."
+    },
+    {
+      "source": 12,
+      "target": 1301,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 13,
+      "target": 1256,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 14,
+      "target": 1303,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 15,
+      "target": 48,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "ipa-names"
+      ],
+      "note": "Odwrócona graficznie forma M. Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 15,
+      "target": 1261,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 16,
+      "target": 1263,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 17,
+      "target": 1340,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 18,
+      "target": 1248,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 19,
+      "target": 1258,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 20,
+      "target": 1269,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 21,
+      "target": 1280,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 22,
+      "target": 1250,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 23,
+      "target": 1332,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 24,
+      "target": 31,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "ipa-names"
+      ],
+      "note": "Odwrócona graficznie forma V (turned V). Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 24,
+      "target": 51,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "ipa-names"
+      ],
+      "note": "Forma V z hakiem. Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 24,
+      "target": 1277,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 25,
+      "target": 1318,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 26,
+      "target": 1288,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 27,
+      "target": 1328,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 28,
+      "target": 1281,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 55,
+      "target": 56,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "unicode-data",
+        "latin-b-names"
+      ],
+      "note": "Odwrócona graficznie postać ezh. Relacja budowy znaku, nie datowanie jego powstania."
+    },
+    {
+      "source": 59,
+      "target": 119,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 62,
+      "target": 94,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "u7"
+      ],
+      "note": "Ghe z wygięciem ku górze. Związek graficzny, bez twierdzenia o bezpośrednim następstwie chronologicznym."
+    },
+    {
+      "source": 70,
+      "target": 119,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 70,
+      "target": 120,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 70,
+      "target": 1979,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 70,
+      "target": 1983,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 73,
+      "target": 100,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "serbian-academic",
+        "serbian-ligatures",
+        "u7"
+      ],
+      "note": "Składnik ligatury wprowadzonej w reformie serbskiej pisowni."
+    },
+    {
+      "source": 75,
+      "target": 101,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "serbian-academic",
+        "serbian-ligatures",
+        "u7"
+      ],
+      "note": "Składnik ligatury wprowadzonej w reformie serbskiej pisowni."
+    },
+    {
+      "source": 76,
+      "target": 107,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "u7"
+      ],
+      "note": "O z poprzeczną kreską. Związek graficzny, bez twierdzenia o bezpośrednim następstwie chronologicznym."
+    },
+    {
+      "source": 76,
+      "target": 132,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current"
+      ],
+      "note": "Historycznie poświadczona postać graficzna Double O; nie ustalono bezpośredniej chronologii."
+    },
+    {
+      "source": 76,
+      "target": 133,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current"
+      ],
+      "note": "Historycznie poświadczona postać graficzna Crossed O; nie ustalono bezpośredniej chronologii."
+    },
+    {
+      "source": 84,
+      "target": 117,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "cyrillic-extended-current"
+      ],
+      "note": "Odwrócona forma tse. Związek graficzny, bez twierdzenia o bezpośrednim następstwie chronologicznym."
+    },
+    {
+      "source": 88,
+      "target": 1978,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 90,
+      "target": 100,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "serbian-academic",
+        "serbian-ligatures",
+        "u7"
+      ],
+      "note": "Składnik ligatury wprowadzonej w reformie serbskiej pisowni."
+    },
+    {
+      "source": 90,
+      "target": 101,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "serbian-academic",
+        "serbian-ligatures",
+        "u7"
+      ],
+      "note": "Składnik ligatury wprowadzonej w reformie serbskiej pisowni."
+    },
+    {
+      "source": 96,
+      "target": 120,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik graficzny ligatury І–Є; rekord Є reprezentuje kształt historycznej szerokiej postaci e, nie nowożytny etap pochodzenia."
+    },
+    {
+      "source": 97,
+      "target": 1976,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "cyrillic-extended-current"
+      ],
+      "note": "Odwrócona forma dze. Związek graficzny, bez twierdzenia o bezpośrednim następstwie chronologicznym."
+    },
+    {
+      "source": 112,
+      "target": 95,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current"
+      ],
+      "note": "Serbskie Dje wywodzi się pośrednio z dawnego djerv przez ћ (brak osobnego rekordu ћ)."
+    },
+    {
+      "source": 116,
+      "target": 134,
+      "type": "historical_variant",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current"
+      ],
+      "note": "Historycznie poświadczona postać graficzna Broad On; nie ustalono bezpośredniej chronologii."
+    },
+    {
+      "source": 118,
+      "target": 1979,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
+    },
+    {
+      "source": 122,
+      "target": 93,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current"
+      ],
+      "note": "Współczesna forma Я wywodzi się z małego jusu, a nie z jotowanego A."
+    },
+    {
+      "source": 122,
+      "target": 1981,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "unicode-data",
+        "cyrillic-extended-current"
+      ],
+      "note": "Zamknięta forma małego jusu. Związek graficzny, bez twierdzenia o bezpośrednim następstwie chronologicznym."
+    },
+    {
+      "source": 159,
+      "target": 1275,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 165,
+      "target": 1278,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 179,
+      "target": 1290,
+      "type": "borrowing",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Użycie tej samej litery w alfabecie fonetycznym IPA; relacja przejęcia znaku, nie utożsamienie wartości fonetycznych."
+    },
+    {
+      "source": 275,
+      "target": 87,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; porównanie repertuarów, nie pewność co do bezpośredniej chronologii."
+    },
+    {
+      "source": 276,
+      "target": 84,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; porównanie repertuarów, nie pewność co do bezpośredniej chronologii."
+    },
+    {
+      "source": 277,
+      "target": 85,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; nie utożsamienie wszystkich liter o tej samej wartości."
+    },
+    {
+      "source": 278,
+      "target": 86,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; nie utożsamienie wszystkich liter o tej samej wartości."
+    },
+    {
+      "source": 279,
+      "target": 88,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; porównanie repertuarów, nie pewność co do bezpośredniej chronologii."
+    },
+    {
+      "source": 281,
+      "target": 90,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; porównanie repertuarów, nie pewność co do bezpośredniej chronologii."
+    },
+    {
+      "source": 282,
+      "target": 118,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "u7",
+        "glagolitic-cyrillic"
+      ],
+      "note": "Tradycyjnie wskazywany wzorzec głagolicki litery wczesnocyrylickiej; porównanie repertuarów, nie pewność co do bezpośredniej chronologii."
+    },
+    {
+      "source": 372,
+      "target": 383,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Znak podstawowy z dodanym znakiem ANUSVARA; relacja konstrukcji zapisu."
+    },
+    {
+      "source": 372,
+      "target": 384,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Znak podstawowy z dodanym znakiem VISARGA; relacja konstrukcji zapisu."
+    },
+    {
+      "source": 385,
+      "target": 418,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu क्ष; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 392,
+      "target": 420,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu ज्ञ; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 394,
+      "target": 420,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu ज्ञ; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 397,
+      "target": 422,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Znak podstawowy z dodanym znakiem NUKTA; relacja konstrukcji zapisu."
+    },
+    {
+      "source": 398,
+      "target": 423,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Znak podstawowy z dodanym znakiem NUKTA; relacja konstrukcji zapisu."
+    },
+    {
+      "source": 400,
+      "target": 419,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu त्र; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 411,
+      "target": 419,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu त्र; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 411,
+      "target": 421,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu श्र; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 414,
+      "target": 421,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu श्र; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 415,
+      "target": 418,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "indic-conjuncts",
+        "unicode-data"
+      ],
+      "note": "Składnik koniunktu क्ष; sekwencja spółgłoska + virama + spółgłoska."
+    },
+    {
+      "source": 428,
+      "target": 462,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "armenian-ligature",
+        "unicode-data",
+        "u7"
+      ],
+      "note": "Składnik ormiańskiej ligatury ech–yiwn (և)."
+    },
+    {
+      "source": 457,
+      "target": 462,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "armenian-ligature",
+        "unicode-data",
+        "u7"
+      ],
+      "note": "Składnik ormiańskiej ligatury ech–yiwn (և)."
+    },
+    {
+      "source": 750,
+      "target": 751,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 750,
+      "target": 752,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 750,
+      "target": 754,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 752,
+      "target": 753,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 754,
+      "target": 755,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 756,
+      "target": 757,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 756,
+      "target": 758,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 756,
+      "target": 760,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 758,
+      "target": 759,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 760,
+      "target": 761,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 763,
+      "target": 764,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 763,
+      "target": 765,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 763,
+      "target": 767,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 765,
+      "target": 766,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 767,
+      "target": 768,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 770,
+      "target": 771,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 770,
+      "target": 772,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 770,
+      "target": 774,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 772,
+      "target": 773,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 774,
+      "target": 775,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 777,
+      "target": 778,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 777,
+      "target": 779,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 777,
+      "target": 781,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 779,
+      "target": 780,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 781,
+      "target": 782,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 784,
+      "target": 785,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 784,
+      "target": 786,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 784,
+      "target": 788,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 786,
+      "target": 787,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 788,
+      "target": 789,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 791,
+      "target": 792,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 791,
+      "target": 793,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 791,
+      "target": 795,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 793,
+      "target": 794,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 795,
+      "target": 796,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 798,
+      "target": 799,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 798,
+      "target": 800,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 798,
+      "target": 802,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 800,
+      "target": 801,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 802,
+      "target": 803,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 805,
+      "target": 806,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 805,
+      "target": 807,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 805,
+      "target": 809,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 807,
+      "target": 808,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 809,
+      "target": 810,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 812,
+      "target": 813,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 812,
+      "target": 814,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 812,
+      "target": 816,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 814,
+      "target": 815,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 816,
+      "target": 817,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 819,
+      "target": 820,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 819,
+      "target": 821,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 819,
+      "target": 823,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 821,
+      "target": 822,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 823,
+      "target": 824,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 826,
+      "target": 827,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 826,
+      "target": 828,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 826,
+      "target": 830,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 828,
+      "target": 829,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 830,
+      "target": 831,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 833,
+      "target": 834,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 833,
+      "target": 835,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 833,
+      "target": 837,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 835,
+      "target": 836,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 837,
+      "target": 838,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 840,
+      "target": 841,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 840,
+      "target": 842,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 840,
+      "target": 844,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 840,
+      "target": 847,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 841,
+      "target": 848,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 842,
+      "target": 843,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 842,
+      "target": 849,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 843,
+      "target": 850,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 844,
+      "target": 845,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 844,
+      "target": 851,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 845,
+      "target": 852,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 846,
+      "target": 853,
+      "type": "doubling",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20"
+      ],
+      "note": "Zapis podwojonej spółgłoski ng (nng) z tej samej serii; związek konstrukcyjno-ortograficzny, nie datowanie."
+    },
+    {
+      "source": 847,
+      "target": 848,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 847,
+      "target": 849,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 847,
+      "target": 851,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 849,
+      "target": 850,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 851,
+      "target": 852,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 854,
+      "target": 855,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 854,
+      "target": 856,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 854,
+      "target": 858,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "inuktitut-nwt",
+        "u20"
+      ],
+      "note": "Zmiana orientacji rdzenia sylabogramu w tej samej serii spółgłoskowej dla innej samogłoski. Kierunek od i jest konwencją tabeli, nie chronologią."
+    },
+    {
+      "source": 856,
+      "target": 857,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 858,
+      "target": 859,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "inuktitut-tusaalanga",
+        "u20",
+        "unicode-data"
+      ],
+      "note": "Kropka nad sylabogramem oznacza wydłużenie samogłoski; relacja konstrukcyjna."
+    },
+    {
+      "source": 977,
+      "target": 987,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 977,
+      "target": 997,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Trzecia seria brajla: dodanie punktów 3 i 6 do znaku pierwszej serii."
+    },
+    {
+      "source": 978,
+      "target": 988,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 978,
+      "target": 998,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Trzecia seria brajla: dodanie punktów 3 i 6 do znaku pierwszej serii."
+    },
+    {
+      "source": 979,
+      "target": 989,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 979,
+      "target": 1000,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Trzecia seria brajla: dodanie punktów 3 i 6 do znaku pierwszej serii."
+    },
+    {
+      "source": 980,
+      "target": 990,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 980,
+      "target": 1001,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Trzecia seria brajla: dodanie punktów 3 i 6 do znaku pierwszej serii."
+    },
+    {
+      "source": 981,
+      "target": 991,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 981,
+      "target": 1002,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Trzecia seria brajla: dodanie punktów 3 i 6 do znaku pierwszej serii."
+    },
+    {
+      "source": 982,
+      "target": 992,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 983,
+      "target": 993,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 984,
+      "target": 994,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 985,
+      "target": 995,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 986,
+      "target": 996,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-loc",
+        "braille-1829"
+      ],
+      "note": "Druga seria brajla: dodanie punktu 3 do znaku pierwszej serii."
+    },
+    {
+      "source": 986,
+      "target": 999,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "braille-1829",
+        "braille-loc"
+      ],
+      "note": "W należy do czwartej serii: j z dodanym punktem 6; opisane już w publikacji z 1829 r."
+    },
+    {
+      "source": 1249,
+      "target": 1268,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL B; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1249,
+      "target": 1312,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER B WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1250,
+      "target": 1252,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER T WITH RETROFLEX HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1251,
+      "target": 1253,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER D WITH TAIL; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1251,
+      "target": 1313,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER D WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1254,
+      "target": 1286,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER C WITH CEDILLA; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1254,
+      "target": 1325,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER C WITH CURL; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1255,
+      "target": 1314,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER DOTLESS J WITH STROKE AND HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1257,
+      "target": 1259,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL G; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1257,
+      "target": 1315,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER G WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1259,
+      "target": 1316,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL G WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1260,
+      "target": 1322,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER GLOTTAL STOP WITH STROKE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1261,
+      "target": 1262,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER M WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1261,
+      "target": 1331,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED M; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1263,
+      "target": 1264,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER N WITH RETROFLEX HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1263,
+      "target": 1265,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER N WITH LEFT HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1263,
+      "target": 1267,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL N; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1269,
+      "target": 1270,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL R; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1269,
+      "target": 1272,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER R WITH FISHHOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1269,
+      "target": 1273,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER R WITH TAIL; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1269,
+      "target": 1299,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED R; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1270,
+      "target": 1291,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL INVERTED R; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1277,
+      "target": 1271,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER V WITH RIGHT HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1277,
+      "target": 1345,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED V; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1280,
+      "target": 1284,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER S WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1281,
+      "target": 1285,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER Z WITH RETROFLEX HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1281,
+      "target": 1326,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER Z WITH CURL; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1294,
+      "target": 1292,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER H WITH STROKE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1294,
+      "target": 1295,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER H WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1294,
+      "target": 1319,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED H; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1294,
+      "target": 1320,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL H; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1299,
+      "target": 1300,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED R WITH HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1299,
+      "target": 1323,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED R WITH LONG LEG; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1301,
+      "target": 1255,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER DOTLESS J WITH STROKE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1301,
+      "target": 1287,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER J WITH CROSSED-TAIL; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1303,
+      "target": 1296,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER L WITH BELT; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1303,
+      "target": 1304,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER L WITH RETROFLEX HOOK; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1303,
+      "target": 1306,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL L; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1318,
+      "target": 1317,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED W; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1327,
+      "target": 1329,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER I WITH STROKE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1327,
+      "target": 1333,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL I; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1328,
+      "target": 1305,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED Y; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1328,
+      "target": 1334,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL Y; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1331,
+      "target": 1302,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED M WITH LONG LEG; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1332,
+      "target": 1330,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER U BAR; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1335,
+      "target": 1337,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER REVERSED E; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1335,
+      "target": 1352,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER SCHWA; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1340,
+      "target": 1336,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER O WITH STROKE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1340,
+      "target": 1338,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER BARRED O; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1341,
+      "target": 1343,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER REVERSED OPEN E; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1342,
+      "target": 1348,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN LETTER SMALL CAPITAL OE; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1343,
+      "target": 1344,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER CLOSED REVERSED OPEN E; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1347,
+      "target": 1354,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED A; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1349,
+      "target": 1350,
+      "type": "graphic_modification",
+      "direct": false,
+      "sources": [
+        "u7",
+        "ipa-names",
+        "unicode-data"
+      ],
+      "note": "Forma graficzna: LATIN SMALL LETTER TURNED ALPHA; związek konstrukcji glifu, nie twierdzenie o kolejności wprowadzenia do IPA."
+    },
+    {
+      "source": 1788,
+      "target": 1387,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1791,
+      "target": 1390,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1791,
+      "target": 1391,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1796,
+      "target": 1396,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1796,
+      "target": 1397,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1801,
+      "target": 1402,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1801,
+      "target": 1403,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1802,
+      "target": 1405,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1803,
+      "target": 1407,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1810,
+      "target": 1416,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1811,
+      "target": 1417,
+      "type": "derivation",
+      "direct": false,
+      "sources": [
+        "thai-table",
+        "sea"
+      ],
+      "note": "Odpowiednik w tabeli historycznych spółgłosek khmerskich i tajskich; przez tradycję starokhmerską i dawne pismo tajskie."
+    },
+    {
+      "source": 1981,
+      "target": 1983,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extended-current",
+        "old-cyrillic-alphabet"
+      ],
+      "note": "Składnik tradycyjnej złożonej postaci cyrylickiej; wskazanie struktury ligatury."
     }
   ],
   "scriptRelations": [
