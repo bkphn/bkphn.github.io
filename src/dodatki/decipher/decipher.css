@@ -1,3 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Cuneiform&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Phoenician&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Gothic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Linear+B&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Canadian+Aboriginal&display=swap");
+
 .decipher-page { --d-accent:var(--accent-color); --d-ink:var(--text-color); --d-muted:var(--muted-color); --d-line:var(--border-color); --d-soft:var(--surface-soft); --d-success:#267b57; --d-danger:#b94b4b; }
 .decipher-heading { padding-bottom:27px; }
 
@@ -82,3 +92,7 @@
 .catalog-glyph { font-family:"Times New Roman",Times,"Noto Sans","Segoe UI Symbol",serif; font-size:1.8rem; line-height:1.45; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
 .catalog-name { font-size:.98rem; line-height:1.3; color:var(--d-ink); overflow-wrap:anywhere; max-width:100%; }
 @media (max-width:520px) { .catalog-controls{grid-template-columns:1fr;} .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));} .catalog-card{min-height:96px;} .catalog-glyph{font-size:1.55rem;} }
+
+.quiz-glyph, .catalog-glyph, .stats-glyph {
+  font-family: "Times New Roman", Times, "Noto Serif", "Noto Sans", "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Noto Sans Phoenician", "Noto Sans Thai", "Noto Sans Gothic", "Noto Sans Linear B", "Noto Sans Canadian Aboriginal", "Segoe UI Symbol", serif;
+}

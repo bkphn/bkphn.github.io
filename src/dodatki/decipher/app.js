@@ -83,7 +83,7 @@
         <button type="button" class="mode-card" data-action="mode-script">
           <span class="mode-index">01 / SYSTEM PISMA</span>
           <strong>Rozpoznaj alfabet</strong>
-          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Pytania obejmują cały katalog.</span>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Pytania obejmują systemy pisma (bez IPA, które jest zapisem fonetycznym).</span>
         </button>
         <button type="button" class="mode-card" data-action="mode-letter">
           <span class="mode-index">02 / ZNAKI I LITERY</span>
@@ -120,7 +120,8 @@
   }
   function startQuiz(mode, selectedIds = []) {
     cancelPending();
-    const chosen = mode === 'Script' ? state.data.letters : state.data.letters.filter(l => selectedIds.includes(l.alphabetId));
+    const scripts = new Set(state.data.alphabets.filter(a => a.name !== 'IPA').map(a => a.id));
+    const chosen = mode === 'Script' ? state.data.letters.filter(l => scripts.has(l.alphabetId)) : state.data.letters.filter(l => selectedIds.includes(l.alphabetId));
     if (!chosen.length) { showNotice('Wybierz przynajmniej jeden alfabet z przypisanymi znakami.'); return; }
     state.quiz = {mode, selectedIds: selectedIds.slice(), letters:chosen, score:0, lives:3, round:0, current:null, correct:'', answers:[], lock:false};
     nextQuestion();
@@ -132,8 +133,9 @@
     q.round++;
     const map = alphabetMap();
     q.correct = q.mode === 'Script' ? map.get(q.current.alphabetId) : q.current.name;
-    const allAnswers = q.mode === 'Script' ? state.data.alphabets.map(a=>a.name) : [...new Set(q.letters.map(l=>l.name))];
-    q.answers = shuffle([q.correct, ...shuffle(allAnswers.filter(x=>x!==q.correct)).slice(0,3)]);
+    const allAnswers = q.mode === 'Script' ? [...new Set(q.letters.map(l=>map.get(l.alphabetId)))] : [...new Set(q.letters.map(l=>l.name))];
+    const sameGlyph = new Set(q.letters.filter(l => l.glyph === q.current.glyph).map(l => q.mode === 'Script' ? map.get(l.alphabetId) : l.name));
+    q.answers = shuffle([q.correct, ...shuffle(allAnswers.filter(x=>!sameGlyph.has(x))).slice(0,3)]);
     q.lock = false;
     renderQuestion();
   }
@@ -333,8 +335,8 @@
   byId('nav-catalog').addEventListener('click',renderCatalog);
 
   Promise.all([
-    fetch('data/alphabets.json').then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
-    fetch('data/letters.json').then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();})
+    fetch('data/alphabets.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
+    fetch('data/letters.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();})
   ]).then(([alphabets,letters])=>{
     if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('Niepełny zestaw danych');
     state.data={alphabets,letters};
