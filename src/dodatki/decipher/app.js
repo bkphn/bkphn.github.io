@@ -414,7 +414,7 @@
         </div>
       </div>
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>Genealogia znaku</h3>${content}</section>` : ''; })()}
-      ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Znaki potencjalnie mylące (UTS #39)</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables; nie stanowi dowodu pokrewieństwa.</p>${content}</section>` : ''; })()}
+      ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Znaki potencjalnie mylące (UTS #39)</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables.</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">Wróć do encyklopedii</button></div>
     `);
     state.currentProfile = id;
