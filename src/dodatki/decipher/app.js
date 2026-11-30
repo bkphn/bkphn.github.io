@@ -1,4 +1,3 @@
-
 (() => {
   'use strict';
 
@@ -344,30 +343,22 @@
     return {...r, adjacency, incoming, outgoing};
   }
   function genealogy(letter) {
-    if (!state.relations) return `<p class="decipher-empty">${esc(state.relationsError || 'Brak danych genealogicznych.')}</p>`;
-    const {adjacency,incoming,outgoing} = state.relations;
-    if (!adjacency.has(letter.id)) return '<p class="decipher-empty">Brak udokumentowanych relacji dla tego znaku w bazie. Nie oznacza to braku historycznych przodków.</p>';
-    const ids = new Set([letter.id]), queue = [letter.id], edgeSet = new Set();
-    for (let i=0;i<queue.length;i++) for (const e of adjacency.get(queue[i]) || []) {
-      edgeSet.add(e);
-      for (const id of [e.source,e.target]) if (!ids.has(id)) { ids.add(id); queue.push(id); }
-    }
-    const edges = [...edgeSet].sort((a,b)=>a.source-b.source || a.target-b.target);
-    const degrees = new Map([...ids].map(id=>[id,(incoming.get(id)||[]).length]));
-    const order = [...ids].filter(id=>degrees.get(id)===0).sort((a,b)=>a-b);
-    const levels = new Map(order.map(id=>[id,0]));
-    for (let i=0;i<order.length;i++) for (const e of outgoing.get(order[i]) || []) {
-      levels.set(e.target,Math.max(levels.get(e.target)||0,levels.get(e.source)+1));
-      degrees.set(e.target,degrees.get(e.target)-1);
-      if (degrees.get(e.target)===0) order.push(e.target);
-    }
+    if (!state.relations) return '';
+    const {incoming,outgoing} = state.relations;
+    const parents = incoming.get(letter.id) || [];
+    const children = outgoing.get(letter.id) || [];
+    if (!parents.length && !children.length) return '';
+    const edges = [...parents,...children].sort((a,b)=>a.source-b.source || a.target-b.target);
     const rows = [];
-    for (const id of order) (rows[levels.get(id)] ??= []).push(id);
+    if (parents.length) rows.push(parents.map(e=>e.source));
+    rows.push([letter.id]);
+    if (children.length) rows.push(children.map(e=>e.target));
+    const order = rows.flat();
     const positions = new Map(), nodeWidth=156, nodeHeight=116, stepX=180, stepY=182;
     const width=Math.max(300,...rows.map(row=>row.length*stepX+24)), height=rows.length*stepY-30;
     rows.forEach((row,i)=>{
       row.sort((a,b)=>{
-        const mean = id => { const p=(incoming.get(id)||[]).map(e=>positions.get(e.source)?.x).filter(Number.isFinite); return p.length?p.reduce((x,y)=>x+y,0)/p.length:0; };
+        const mean = id => { const p=edges.filter(e=>e.target===id).map(e=>positions.get(e.source)?.x).filter(Number.isFinite); return p.length?p.reduce((x,y)=>x+y,0)/p.length:0; };
         return mean(a)-mean(b)||a-b;
       });
       row.forEach((id,j)=>positions.set(id,{x:(width-row.length*stepX)/2+j*stepX+(stepX-nodeWidth)/2,y:14+i*stepY}));
@@ -378,14 +369,7 @@
     }).join('');
     const nodes = order.map(id=>{const p=positions.get(id);return `<div class="dag-node" style="left:${p.x}px;top:${p.y}px;width:${nodeWidth}px;height:${nodeHeight}px">${profileNode(profileLetter(id),letter.id)}</div>`;}).join('');
     const detail = edges.map(e=>{ const a=profileLetter(e.source), b=profileLetter(e.target); return `<li><strong><span dir="auto">${esc(a.glyph)}</span> (${esc(a.name)}, ${esc(alphabetMap().get(a.alphabetId))}) → <span dir="auto">${esc(b.glyph)}</span> (${esc(b.name)}, ${esc(alphabetMap().get(b.alphabetId))})</strong><p>${esc(relationTypes[e.type])} · ${e.direct?'Bezpośredni model lub składnik':'Relacja pośrednia / etapy historyczne pominięte'}. ${esc(e.note)}</p><ul>${sourceLinks(e.sources)}</ul></li>`; }).join('');
-    return `<p class="decipher-footnote">${ids.size} znaków, ${edges.length} relacji. Graf skierowany: jeden węzeł na znak. Strzałka ciągła oznacza relację bezpośrednią, przerywana — relację pośrednią. Przewiń graf poziomo, aby zobaczyć całą rodzinę.</p><div class="profile-dag-scroll" tabindex="0" aria-label="Przewijany graf genealogiczny"><div class="profile-dag" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs><marker id="dag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71838b"/></marker></defs>${paths}</svg>${nodes}</div></div><details class="genealogy-details"><summary>Relacje i źródła (${edges.length})</summary><ol>${detail}</ol></details>`;
-  }
-  function scriptHistory(letter) {
-    if (!state.relations) return '';
-    const name = id=>esc(alphabetMap().get(id));
-    const links=state.relations.scriptRelations.filter(e=>e.source===letter.alphabetId||e.target===letter.alphabetId).map(e=>`<li><strong>${name(e.source)} → ${name(e.target)}</strong><p>${esc(e.note)}</p><ul>${sourceLinks(e.sources)}</ul></li>`);
-    const stages=state.relations.historicalStages.filter(h=>h.alphabetIds.includes(letter.alphabetId)).map(h=>`<li><strong>${esc(h.label)}</strong><p>${esc(h.note)}</p><ul>${sourceLinks(h.sources)}</ul></li>`);
-    return links.length||stages.length?`<section class="profile-section"><h3>Historia systemu pisma</h3><p class="decipher-footnote">Relacje na poziomie całego systemu nie dowodzą pochodzenia każdego pojedynczego znaku.</p><details class="genealogy-details"><summary>Etapy rozwoju i źródła (${links.length+stages.length})</summary><ul>${links.concat(stages).join('')}</ul></details></section>`:'';
+    return `<div class="profile-dag-scroll" tabindex="0" aria-label="Przewijany graf genealogiczny"><div class="profile-dag" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs><marker id="dag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71838b"/></marker></defs>${paths}</svg>${nodes}</div></div><details class="genealogy-details"><summary>Relacje i źródła (${edges.length})</summary><ol>${detail}</ol></details>`;
   }
   function similarSigns(letter) {
     if (!state.relations) return '';
@@ -410,7 +394,6 @@
         </div>
       </div>
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>Genealogia znaku</h3>${content}</section>` : ''; })()}
-      ${scriptHistory(letter)}
       ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Znaki potencjalnie mylące (UTS #39)</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables; nie stanowi dowodu pokrewieństwa.</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">Wróć do encyklopedii</button></div>
     `);
