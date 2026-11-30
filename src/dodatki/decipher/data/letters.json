@@ -573,8 +573,8 @@
   {
     "id": 98,
     "glyph": "Ꙇ, ꙇ",
-    "name": "Cyryllic Iota",
-    "alphabetId": 2
+    "name": "Cyrillic Iota",
+    "alphabetId": 3
   },
   {
     "id": 99,
@@ -604,7 +604,7 @@
     "id": 103,
     "glyph": "Ꙏ, ꙏ",
     "name": "Neutral Yer",
-    "alphabetId": 2
+    "alphabetId": 3
   },
   {
     "id": 104,
@@ -928,7 +928,7 @@
     "id": 157,
     "glyph": "Ꙟ, ꙟ",
     "name": "Yn",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 158,
@@ -5731,13 +5731,6 @@
     "alphabetId": 23
   },
   {
-    "id": 1019,
-    "glyph": "⠺",
-    "name": "W (duplicate catalogue entry)",
-    "alphabetId": 23,
-    "quizEligible": false
-  },
-  {
     "id": 1020,
     "glyph": "⠂",
     "name": "-ea-",
@@ -10532,412 +10525,6 @@
     "alphabetId": 42
   },
   {
-    "id": 1816,
-    "glyph": "安",
-    "name": "Han U+5B89",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1817,
-    "glyph": "以",
-    "name": "Han U+4EE5",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1818,
-    "glyph": "宇",
-    "name": "Han U+5B87",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1819,
-    "glyph": "衣",
-    "name": "Han U+8863",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1820,
-    "glyph": "於",
-    "name": "Han U+65BC",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1821,
-    "glyph": "加",
-    "name": "Han U+52A0",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1822,
-    "glyph": "幾",
-    "name": "Han U+5E7E",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1823,
-    "glyph": "久",
-    "name": "Han U+4E45",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1824,
-    "glyph": "計",
-    "name": "Han U+8A08",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1825,
-    "glyph": "己",
-    "name": "Han U+5DF1",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1826,
-    "glyph": "左",
-    "name": "Han U+5DE6",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1827,
-    "glyph": "之",
-    "name": "Han U+4E4B",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1828,
-    "glyph": "寸",
-    "name": "Han U+5BF8",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1829,
-    "glyph": "世",
-    "name": "Han U+4E16",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1830,
-    "glyph": "曽",
-    "name": "Han U+66FD",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1831,
-    "glyph": "太",
-    "name": "Han U+592A",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1832,
-    "glyph": "知",
-    "name": "Han U+77E5",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1833,
-    "glyph": "天",
-    "name": "Han U+5929",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1834,
-    "glyph": "止",
-    "name": "Han U+6B62",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1835,
-    "glyph": "奈",
-    "name": "Han U+5948",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1836,
-    "glyph": "仁",
-    "name": "Han U+4EC1",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1837,
-    "glyph": "奴",
-    "name": "Han U+5974",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1838,
-    "glyph": "祢",
-    "name": "Han U+7962",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1839,
-    "glyph": "乃",
-    "name": "Han U+4E43",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1840,
-    "glyph": "波",
-    "name": "Han U+6CE2",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1841,
-    "glyph": "比",
-    "name": "Han U+6BD4",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1842,
-    "glyph": "不",
-    "name": "Han U+4E0D",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1843,
-    "glyph": "部",
-    "name": "Han U+90E8",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1844,
-    "glyph": "保",
-    "name": "Han U+4FDD",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1845,
-    "glyph": "末",
-    "name": "Han U+672B",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1846,
-    "glyph": "美",
-    "name": "Han U+7F8E",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1847,
-    "glyph": "武",
-    "name": "Han U+6B66",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1848,
-    "glyph": "女",
-    "name": "Han U+5973",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1849,
-    "glyph": "毛",
-    "name": "Han U+6BDB",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1850,
-    "glyph": "也",
-    "name": "Han U+4E5F",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1851,
-    "glyph": "由",
-    "name": "Han U+7531",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1852,
-    "glyph": "與",
-    "name": "Han U+8207",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1853,
-    "glyph": "良",
-    "name": "Han U+826F",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1854,
-    "glyph": "利",
-    "name": "Han U+5229",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1855,
-    "glyph": "留",
-    "name": "Han U+7559",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1856,
-    "glyph": "礼",
-    "name": "Han U+793C",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1857,
-    "glyph": "呂",
-    "name": "Han U+5442",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1858,
-    "glyph": "和",
-    "name": "Han U+548C",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1859,
-    "glyph": "遠",
-    "name": "Han U+9060",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1860,
-    "glyph": "无",
-    "name": "Han U+65E0",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1861,
-    "glyph": "阿",
-    "name": "Han U+963F",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1862,
-    "glyph": "伊",
-    "name": "Han U+4F0A",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1863,
-    "glyph": "江",
-    "name": "Han U+6C5F",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1864,
-    "glyph": "介",
-    "name": "Han U+4ECB",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1865,
-    "glyph": "須",
-    "name": "Han U+9808",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1866,
-    "glyph": "多",
-    "name": "Han U+591A",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1867,
-    "glyph": "千",
-    "name": "Han U+5343",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1868,
-    "glyph": "二",
-    "name": "Han U+4E8C",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1869,
-    "glyph": "八",
-    "name": "Han U+516B",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1870,
-    "glyph": "三",
-    "name": "Han U+4E09",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1871,
-    "glyph": "牟",
-    "name": "Han U+725F",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1872,
-    "glyph": "流",
-    "name": "Han U+6D41",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
-    "id": 1873,
-    "glyph": "乎",
-    "name": "Han U+4E4E",
-    "alphabetId": 38,
-    "quizEligible": false
-  },
-  {
     "id": 1874,
     "glyph": "𐘇",
     "name": "AB008",
@@ -11648,5 +11235,83 @@
     "glyph": "Ϯ, ϯ",
     "name": "Dei",
     "alphabetId": 44
+  },
+  {
+    "id": 1971,
+    "glyph": "Ѩ, ѩ",
+    "name": "Iotified Little Yus",
+    "alphabetId": 3
+  },
+  {
+    "id": 1972,
+    "glyph": "Ѭ, ѭ",
+    "name": "Iotified Big Yus",
+    "alphabetId": 3
+  },
+  {
+    "id": 1973,
+    "glyph": "Ѿ, ѿ",
+    "name": "Ot",
+    "alphabetId": 3
+  },
+  {
+    "id": 1974,
+    "glyph": "Ꙁ, ꙁ",
+    "name": "Zemlya",
+    "alphabetId": 3
+  },
+  {
+    "id": 1975,
+    "glyph": "Ꙃ, ꙃ",
+    "name": "Dzelo",
+    "alphabetId": 3
+  },
+  {
+    "id": 1976,
+    "glyph": "Ꙅ, ꙅ",
+    "name": "Reversed Dze",
+    "alphabetId": 3
+  },
+  {
+    "id": 1977,
+    "glyph": "Ꙍ, ꙍ",
+    "name": "Broad Omega",
+    "alphabetId": 3
+  },
+  {
+    "id": 1978,
+    "glyph": "Ꙑ, ꙑ",
+    "name": "Yeru With Back Yer",
+    "alphabetId": 3
+  },
+  {
+    "id": 1979,
+    "glyph": "Ꙓ, ꙓ",
+    "name": "Iotified Yat",
+    "alphabetId": 3
+  },
+  {
+    "id": 1980,
+    "glyph": "Ꙕ, ꙕ",
+    "name": "Reversed Yu",
+    "alphabetId": 3
+  },
+  {
+    "id": 1981,
+    "glyph": "Ꙙ, ꙙ",
+    "name": "Closed Little Yus",
+    "alphabetId": 3
+  },
+  {
+    "id": 1982,
+    "glyph": "Ꙛ, ꙛ",
+    "name": "Blended Yus",
+    "alphabetId": 3
+  },
+  {
+    "id": 1983,
+    "glyph": "Ꙝ, ꙝ",
+    "name": "Iotified Closed Little Yus",
+    "alphabetId": 3
   }
 ]

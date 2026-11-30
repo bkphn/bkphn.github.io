@@ -196,6 +196,26 @@
       "title": "Thai Notes: From Ancient Khmer to Thai Consonants",
       "url": "https://thai-notes.com/notes/ancientkhmer2thaiconsonants.html",
       "locator": "Ancient Khmer, Ramkhamhaeng and Modern Thai comparative tables, historical inscriptions cited"
+    },
+    "old-cyrillic-proposal": {
+      "title": "Proposal to encode additional Cyrillic characters in the BMP of the UCS (N3194R, 2007)",
+      "url": "https://www.unicode.org/L2/L2007/07003r-n3194r-cyrillic.pdf",
+      "locator": "Section 3, pp. 3–4, figures 17, 26, 34, 36, 40–42."
+    },
+    "old-cyrillic-alphabet": {
+      "title": "Early Cyrillic alphabet",
+      "url": "https://en.wikipedia.org/wiki/Early_Cyrillic_alphabet",
+      "locator": "Alphabet table: iotated yus and ot."
+    },
+    "cyrillic-nameslist": {
+      "title": "Unicode 17.0, Cyrillic NamesList",
+      "url": "https://www.unicode.org/Public/17.0.0/charts/nameslist/n_0400.html",
+      "locator": "Historic letters, U+0460–U+047F."
+    },
+    "cyrillic-extb-nameslist": {
+      "title": "Unicode 17.0, Cyrillic Extended-B NamesList",
+      "url": "https://www.unicode.org/Public/17.0.0/charts/nameslist/n_A640.html",
+      "locator": "Letters for Old Cyrillic, U+A640–U+A66E."
     }
   },
   "edges": [
@@ -303,6 +323,17 @@
       "note": "W powstało przez podwojenie historycznej litery U/V."
     },
     {
+      "source": 63,
+      "target": 111,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczna forma spółgłoski palatalizowanej."
+    },
+    {
       "source": 64,
       "target": 65,
       "type": "graphic_modification",
@@ -334,6 +365,160 @@
         "unicode-data"
       ],
       "note": "Litera cyrylicka z dodanym znakiem diakrytycznym; historyczna modyfikacja graficzna."
+    },
+    {
+      "source": 70,
+      "target": 1971,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury jotowanej."
+    },
+    {
+      "source": 70,
+      "target": 1972,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury jotowanej."
+    },
+    {
+      "source": 73,
+      "target": 113,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczna forma spółgłoski palatalizowanej."
+    },
+    {
+      "source": 74,
+      "target": 114,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczna forma spółgłoski palatalizowanej."
+    },
+    {
+      "source": 76,
+      "target": 128,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczny wariant graficzny litery O w wyrazach związanych z okiem."
+    },
+    {
+      "source": 76,
+      "target": 129,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczny wariant graficzny litery O w wyrazach związanych z okiem."
+    },
+    {
+      "source": 76,
+      "target": 130,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczny wariant graficzny litery O w wyrazach związanych z okiem."
+    },
+    {
+      "source": 76,
+      "target": 131,
+      "type": "graphic_modification",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczny wariant graficzny litery O w wyrazach związanych z okiem."
+    },
+    {
+      "source": 80,
+      "target": 1973,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury ot."
+    },
+    {
+      "source": 89,
+      "target": 1978,
+      "type": "historical_variant",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczna forma jery z jerem tylnym; relacja wariantu, nie następstwo chronologiczne."
+    },
+    {
+      "source": 116,
+      "target": 1973,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury ot."
+    },
+    {
+      "source": 116,
+      "target": 1977,
+      "type": "historical_variant",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-proposal",
+        "cyrillic-extb-nameslist"
+      ],
+      "note": "Historyczna szeroka forma omegi."
+    },
+    {
+      "source": 121,
+      "target": 1972,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury jotowanej."
+    },
+    {
+      "source": 122,
+      "target": 1971,
+      "type": "ligature_component",
+      "direct": true,
+      "sources": [
+        "old-cyrillic-alphabet",
+        "cyrillic-nameslist"
+      ],
+      "note": "Składnik ligatury jotowanej."
     },
     {
       "source": 158,
@@ -6254,982 +6439,6 @@
       "note": "Historyczny odpowiednik z szeregu starokhmerskiego."
     },
     {
-      "source": 1816,
-      "target": 585,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1817,
-      "target": 586,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1818,
-      "target": 541,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1818,
-      "target": 587,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1819,
-      "target": 588,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1820,
-      "target": 543,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1820,
-      "target": 589,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1821,
-      "target": 544,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1821,
-      "target": 590,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1822,
-      "target": 545,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1822,
-      "target": 591,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1823,
-      "target": 546,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1823,
-      "target": 592,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1824,
-      "target": 593,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1825,
-      "target": 548,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1825,
-      "target": 594,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1826,
-      "target": 595,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1827,
-      "target": 550,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1827,
-      "target": 596,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1828,
-      "target": 597,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1829,
-      "target": 552,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1829,
-      "target": 598,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1830,
-      "target": 553,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1830,
-      "target": 599,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1831,
-      "target": 600,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1832,
-      "target": 601,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1833,
-      "target": 557,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1833,
-      "target": 603,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1834,
-      "target": 558,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1834,
-      "target": 604,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1835,
-      "target": 559,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1835,
-      "target": 605,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1836,
-      "target": 606,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1837,
-      "target": 561,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1837,
-      "target": 607,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1838,
-      "target": 562,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1838,
-      "target": 608,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1839,
-      "target": 563,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1839,
-      "target": 609,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1840,
-      "target": 610,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1841,
-      "target": 565,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1841,
-      "target": 611,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1842,
-      "target": 566,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1842,
-      "target": 612,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1843,
-      "target": 567,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1843,
-      "target": 613,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1844,
-      "target": 568,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1844,
-      "target": 614,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1845,
-      "target": 569,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1845,
-      "target": 615,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1846,
-      "target": 616,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1847,
-      "target": 617,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1848,
-      "target": 572,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1848,
-      "target": 618,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1849,
-      "target": 573,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1849,
-      "target": 619,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1850,
-      "target": 574,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1850,
-      "target": 620,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1851,
-      "target": 575,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1851,
-      "target": 621,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1852,
-      "target": 576,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1852,
-      "target": 622,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1853,
-      "target": 577,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1853,
-      "target": 623,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1854,
-      "target": 578,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1854,
-      "target": 624,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1855,
-      "target": 625,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1856,
-      "target": 580,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1856,
-      "target": 626,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1857,
-      "target": 581,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1857,
-      "target": 627,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1858,
-      "target": 582,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1858,
-      "target": 628,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1859,
-      "target": 629,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1860,
-      "target": 630,
-      "type": "cursive_simplification",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1861,
-      "target": 539,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1862,
-      "target": 540,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1863,
-      "target": 542,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1864,
-      "target": 547,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1865,
-      "target": 551,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1866,
-      "target": 554,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1867,
-      "target": 555,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3",
-        "kana2"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1868,
-      "target": 560,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1869,
-      "target": 564,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1870,
-      "target": 570,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1871,
-      "target": 571,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1872,
-      "target": 579,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
-      "source": 1873,
-      "target": 583,
-      "type": "graphic_extraction",
-      "direct": false,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Man’yōgana: znak chiński używany fonetycznie; kana powstała przez kursywne uproszczenie lub wydzielenie fragmentu."
-    },
-    {
       "source": 1874,
       "target": 1474,
       "type": "derivation",
@@ -8087,26 +7296,6 @@
         "thai"
       ],
       "note": "Przez starokhmerski i wczesne formy tajskie; tylko bezpieczne odpowiedniki znaków są w grafie liter.",
-      "type": "script_ancestry"
-    },
-    {
-      "source": 38,
-      "target": 15,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Z man’yōgana, poprzez fragmenty znaków Han.",
-      "type": "script_ancestry"
-    },
-    {
-      "source": 38,
-      "target": 16,
-      "sources": [
-        "kana",
-        "kana3"
-      ],
-      "note": "Z man’yōgana, poprzez kursywę.",
       "type": "script_ancestry"
     },
     {
@@ -10871,6 +10060,19 @@
           [
             "ꞷ",
             "ⲱ"
+          ]
+        ]
+      },
+      {
+        "id": 1977,
+        "pairs": [
+          [
+            "Ꞷ",
+            "Ꙍ"
+          ],
+          [
+            "ꞷ",
+            "ꙍ"
           ]
         ]
       }
@@ -15293,6 +14495,15 @@
             "ⲱ"
           ]
         ]
+      },
+      {
+        "id": 1977,
+        "pairs": [
+          [
+            "ω",
+            "ꙍ"
+          ]
+        ]
       }
     ],
     "182": [
@@ -16974,28 +16185,6 @@
           [
             "օ",
             "ⲟ"
-          ]
-        ]
-      }
-    ],
-    "560": [
-      {
-        "id": 1868,
-        "pairs": [
-          [
-            "ニ",
-            "二"
-          ]
-        ]
-      }
-    ],
-    "564": [
-      {
-        "id": 1869,
-        "pairs": [
-          [
-            "ハ",
-            "八"
           ]
         ]
       }
@@ -19879,17 +19068,6 @@
         ]
       }
     ],
-    "999": [
-      {
-        "id": 1019,
-        "pairs": [
-          [
-            "⠺",
-            "⠺"
-          ]
-        ]
-      }
-    ],
     "1003": [
       {
         "id": 8,
@@ -19915,17 +19093,6 @@
           [
             "ſ",
             "f"
-          ]
-        ]
-      }
-    ],
-    "1019": [
-      {
-        "id": 999,
-        "pairs": [
-          [
-            "⠺",
-            "⠺"
           ]
         ]
       }
@@ -22866,28 +22033,6 @@
         ]
       }
     ],
-    "1868": [
-      {
-        "id": 560,
-        "pairs": [
-          [
-            "二",
-            "ニ"
-          ]
-        ]
-      }
-    ],
-    "1869": [
-      {
-        "id": 564,
-        "pairs": [
-          [
-            "八",
-            "ハ"
-          ]
-        ]
-      }
-    ],
     "1941": [
       {
         "id": 20,
@@ -23893,6 +23038,78 @@
           [
             "ⲱ",
             "ω"
+          ]
+        ]
+      },
+      {
+        "id": 1977,
+        "pairs": [
+          [
+            "ⲱ",
+            "ꙍ"
+          ]
+        ]
+      }
+    ],
+    "1967": [
+      {
+        "id": 1976,
+        "pairs": [
+          [
+            "Ϩ",
+            "Ꙅ"
+          ],
+          [
+            "ϩ",
+            "ꙅ"
+          ]
+        ]
+      }
+    ],
+    "1976": [
+      {
+        "id": 1967,
+        "pairs": [
+          [
+            "Ꙅ",
+            "Ϩ"
+          ],
+          [
+            "ꙅ",
+            "ϩ"
+          ]
+        ]
+      }
+    ],
+    "1977": [
+      {
+        "id": 50,
+        "pairs": [
+          [
+            "Ꙍ",
+            "Ꞷ"
+          ],
+          [
+            "ꙍ",
+            "ꞷ"
+          ]
+        ]
+      },
+      {
+        "id": 181,
+        "pairs": [
+          [
+            "ꙍ",
+            "ω"
+          ]
+        ]
+      },
+      {
+        "id": 1962,
+        "pairs": [
+          [
+            "ꙍ",
+            "ⲱ"
           ]
         ]
       }

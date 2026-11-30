@@ -76,10 +76,6 @@
     "name": "Greek"
   },
   {
-    "id": 38,
-    "name": "Han (kanji sources)"
-  },
-  {
     "id": 13,
     "name": "Hangul"
   },
@@ -90,10 +86,6 @@
   {
     "id": 16,
     "name": "Hiragana"
-  },
-  {
-    "id": 3,
-    "name": "Historical and extended Cyrillic"
   },
   {
     "id": 34,
@@ -138,6 +130,10 @@
   {
     "id": 20,
     "name": "Ogham"
+  },
+  {
+    "id": 3,
+    "name": "Old Church Slavonic"
   },
   {
     "id": 36,
