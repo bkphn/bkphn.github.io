@@ -2,6 +2,8 @@
 (() => {
   'use strict';
 
+  const assetVersion = document.currentScript?.dataset.version || '';
+  const dataUrl = name => 'data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
   const STORAGE_KEY = 'decipher-web-v2';
   const LEGACY_STORAGE_KEY = 'decipher-web-v1';
   const view = document.getElementById('view');
@@ -10,7 +12,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '', catalogQuery: '', catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null
+    catalogAlphabet: '', catalogQuery: '', catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
   const initialStore = () => ({ games: [], errors: {} });
@@ -311,8 +313,11 @@
     return `<button type="button" class="profile-node${letter.id === selected ? ' current' : ''}" data-action="open-profile" data-letter="${esc(letter.id)}" ${letter.id === selected ? 'aria-current="true"' : ''}>
       <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small>${extra}</button>`;
   }
+  function relationError() {
+    return state.relationsError ? `<p class="decipher-footnote" role="status">${esc(state.relationsError)}</p>` : '';
+  }
   function genealogy(letter) {
-    if (!state.relations) return '<p class="decipher-empty">Dane o powiązaniach są obecnie niedostępne.</p>';
+    if (!state.relations) return '<p class="decipher-empty">Dane o powiązaniach są obecnie niedostępne.</p>' + relationError();
     const edges = state.relations.edges.filter(([a,b]) => profileLetter(a) && profileLetter(b));
     if (!edges.some(e => e.includes(letter.id))) return '<p class="decipher-empty">Brak udokumentowanych powiązań tego znaku w aktualnej bazie Decipher.</p>';
     let root = letter.id;
@@ -329,10 +334,10 @@
       return `<li>${profileNode(profileLetter(id),letter.id)}${children.length ? `<ul>${children.join('')}</ul>` : ''}</li>`;
     }
     return `<div class="profile-tree"><ul>${branch(root)}</ul></div>
-      <p class="decipher-footnote">Uproszczone drzewo wybranych powiązań historycznych. Greckie znaki reprezentują także dawne warianty pisma; etapy pośrednie mogą być pominięte. W wywodzi się z podwojonego V/U. <a href="https://kaese.name/Typography/Alphabet_evolution_comments.html" target="_blank" rel="noopener noreferrer">Tabela ewolucji alfabetu</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/" target="_blank" rel="noopener noreferrer">Unicode, rozdział 7</a>.</p>`;
+      <p class="decipher-footnote">Uproszczone drzewo wybranych powiązań historycznych. Greckie znaki reprezentują także dawne warianty pisma; etapy pośrednie mogą być pominięte. Gałęzie hebrajska i syryjska prowadzą przez historyczne pismo aramejskie, a arabska również przez nabatejskie (nieobecne w katalogu). Rozgałęzienia arabskie uwzględniają również różnicowanie znaków za pomocą kropek. W wywodzi się z podwojonego V/U. <a href="https://kaese.name/Typography/Alphabet_evolution_comments.html" target="_blank" rel="noopener noreferrer">Tabela ewolucji alfabetu</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/" target="_blank" rel="noopener noreferrer">Unicode, rozdział 7</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/" target="_blank" rel="noopener noreferrer">Rozdział 9</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/" target="_blank" rel="noopener noreferrer">Rozdział 10</a>.</p>`;
   }
   function similarSigns(letter) {
-    if (!state.relations) return '<p class="decipher-empty">Dane o podobieństwie są obecnie niedostępne.</p>';
+    if (!state.relations) return '<p class="decipher-empty">Dane o podobieństwie są obecnie niedostępne.</p>' + relationError();
     if (letter.alphabetId === 24) return '<p class="decipher-empty">Kod Morse’a nie jest objęty porównaniem glifów.</p>';
     const matches = (state.relations.similar[String(letter.id)] || []).filter(m => profileLetter(m.id));
     return `${matches.length ? `<div class="profile-similar">${matches.map(m => profileNode(profileLetter(m.id),letter.id,`<small class="profile-pairs" dir="auto">${m.pairs.map(([a,b]) => `${esc(a)} ↔ ${esc(b)}`).join(' · ')}</small>`)).join('')}</div>` : '<p class="decipher-empty">Nie znaleziono podobnych znaków według zastosowanej metody.</p>'}
@@ -429,13 +434,14 @@
   byId('nav-catalog').addEventListener('click',renderCatalog);
 
   Promise.all([
-    fetch('data/alphabets.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
-    fetch('data/letters.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();}),
-    fetch('data/letter-relations.json', {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Relacje: '+r.status);return r.json();}).catch(()=>null)
+    fetch(dataUrl('alphabets.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
+    fetch(dataUrl('letters.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Znaki: '+r.status);return r.json();}),
+    fetch(dataUrl('letter-relations.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Relacje: '+r.status);return r.json();}).catch(error=>{state.relationsError = 'Nie udało się wczytać data/letter-relations.json: ' + error.message; console.warn(state.relationsError); return null;})
   ]).then(([alphabets,letters,relations])=>{
     if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('Niepełny zestaw danych');
     state.data={alphabets,letters};
     state.relations=relations && Array.isArray(relations.edges) && relations.similar ? relations : null;
+    if (!state.relations && !state.relationsError) state.relationsError = 'Nieprawidłowy format data/letter-relations.json.';
     renderMenu();
     if (!state.storageOk) showNotice('Tryb prywatny lub ustawienia przeglądarki mogą uniemożliwić zapis wyników.');
   }).catch(error=>{

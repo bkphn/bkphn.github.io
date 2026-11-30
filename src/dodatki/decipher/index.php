@@ -1,3 +1,7 @@
+<?php
+  $decipherFiles = ['app.js', 'decipher.css', 'data/alphabets.json', 'data/letters.json', 'data/letter-relations.json'];
+  $decipherVersion = hash('sha256', implode('', array_map(static fn($file) => hash_file('sha256', __DIR__ . '/' . $file), $decipherFiles)));
+?>
 <!doctype html>
 <html lang="pl">
 <head>
@@ -7,8 +11,8 @@
   <title>Decipher — Nauka alfabetów | Adam Drażyk</title>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="decipher.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="decipher.css?v=<?= $decipherVersion ?>">
+  <script src="app.js?v=<?= $decipherVersion ?>" data-version="<?= $decipherVersion ?>" defer></script>
 </head>
 <body>
 <?php
