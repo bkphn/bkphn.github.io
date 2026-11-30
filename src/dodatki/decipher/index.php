@@ -1,4 +1,6 @@
 <?php
+  $siteRoot = dirname(__DIR__, 2);
+  $embedded = is_file($siteRoot . '/header.php') && is_file($siteRoot . '/style.css');
   $decipherFiles = ['app.js', 'decipher.css', 'data/alphabets.json', 'data/letters.json', 'data/letter-relations.json'];
   $decipherVersion = hash('sha256', implode('', array_map(static fn($file) => hash_file('sha256', __DIR__ . '/' . $file), $decipherFiles)));
 ?>
@@ -9,15 +11,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Decipher — Nauka alfabetów | Adam Drażyk</title>
+  <?php if ($embedded): ?>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
+  <?php endif; ?>
   <link rel="stylesheet" href="decipher.css?v=<?= $decipherVersion ?>">
   <script src="app.js?v=<?= $decipherVersion ?>" data-version="<?= $decipherVersion ?>" defer></script>
 </head>
-<body>
+<body<?= $embedded ? '' : ' class="decipher-standalone"' ?>>
 <?php
   $activePage = 'programy';
-  require dirname(__DIR__, 2) . '/header.php';
+  if ($embedded) require $siteRoot . '/header.php';
 ?>
 <main class="decipher-page site-page" id="decipher-app">
   <div class="decipher-heading page-heading">

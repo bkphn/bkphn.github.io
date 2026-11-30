@@ -55,7 +55,8 @@
     }
     return copy;
   };
-  const alphabetMap = () => new Map(state.data.alphabets.map(a => [a.id, a.name]));
+  const alphabetMap = () => state.data.alphabetNames;
+  const quizAlphabets = () => state.data.alphabets.filter(a => state.data.quizAlphabetIds.has(a.id));
 
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); return true; }
@@ -98,7 +99,7 @@
   }
   function renderAlphabetSelection() {
     cancelPending();
-    const selections = state.data.alphabets.map(a => `<label class="select-tile">
+    const selections = quizAlphabets().map(a => `<label class="select-tile">
       <input type="checkbox" data-alpha="${a.id}" ${state.selectedIds.has(a.id)?'checked':''}>
       <span>${esc(a.name)}</span>
     </label>`).join('');
@@ -118,12 +119,12 @@
   }
   function updateSelectionCount() {
     const counter = byId('selected-count');
-    if (counter) counter.textContent = `Wybrano: ${state.selectedIds.size} z ${state.data.alphabets.length}`;
+    if (counter) counter.textContent = `Wybrano: ${state.selectedIds.size} z ${quizAlphabets().length}`;
   }
   function startQuiz(mode, selectedIds = []) {
     cancelPending();
     const scripts = new Set(state.data.alphabets.filter(a => a.name !== 'IPA').map(a => a.id));
-    const chosen = mode === 'Script' ? state.data.letters.filter(l => scripts.has(l.alphabetId)) : state.data.letters.filter(l => selectedIds.includes(l.alphabetId));
+    const chosen = state.data.letters.filter(l => l.quizEligible !== false && (mode === 'Script' ? scripts.has(l.alphabetId) : selectedIds.includes(l.alphabetId)));
     if (!chosen.length) { showNotice('Wybierz przynajmniej jeden alfabet z przypisanymi znakami.'); return; }
     const byAlphabet = new Map();
     for (const letter of chosen) {
@@ -142,7 +143,8 @@
     const map = alphabetMap();
     q.correct = q.mode === 'Script' ? map.get(q.current.alphabetId) : q.current.name;
     const allAnswers = q.mode === 'Script' ? [...new Set(q.letters.map(l=>map.get(l.alphabetId)))] : [...new Set(q.letters.map(l=>l.name))];
-    const sameGlyph = new Set(q.letters.filter(l => l.glyph === q.current.glyph).map(l => q.mode === 'Script' ? map.get(l.alphabetId) : l.name));
+    const shown = new Set(glyphVariants(q.current).map(v => v.normalize('NFC')));
+    const sameGlyph = new Set(q.letters.filter(l => glyphVariants(l).some(v => shown.has(v.normalize('NFC')))).map(l => q.mode === 'Script' ? map.get(l.alphabetId) : l.name));
     q.answers = shuffle([q.correct, ...shuffle(allAnswers.filter(x=>!sameGlyph.has(x))).slice(0,3)]);
     q.lock = false;
     renderQuestion();
@@ -302,7 +304,7 @@
   }
   const glyphVariants = letter => letter.glyph.split(',').map(v => v.trim()).filter(Boolean);
   const unicodeCode = ch => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}`;
-  const profileLetter = id => state.data.letters.find(l => l.id === id);
+  const profileLetter = id => state.data.letterById.get(id);
   const profileFocus = () => {
     const heading = byId('profile-heading');
     if (heading) heading.focus({preventScroll:true});
@@ -313,35 +315,83 @@
     return `<button type="button" class="profile-node${letter.id === selected ? ' current' : ''}" data-action="open-profile" data-letter="${esc(letter.id)}" ${letter.id === selected ? 'aria-current="true"' : ''}>
       <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small>${extra}</button>`;
   }
-  function relationError() {
-    return state.relationsError ? `<p class="decipher-footnote" role="status">${esc(state.relationsError)}</p>` : '';
+  const relationTypes = {derivation:'Pochodzenie historyczne', borrowing:'Zapożyczenie', graphic_modification:'Modyfikacja graficzna', historical_variant:'Wariant historyczny', ligature_component:'Składnik ligatury', doubling:'Podwojenie', cursive_simplification:'Uproszczenie kursywne', graphic_extraction:'Wyodrębnienie fragmentu znaku'};
+  function sourceLinks(keys) {
+    return keys.map(key => {
+      const source = state.relations.sources[key];
+      return `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a> — ${esc(source.locator)}</li>`;
+    }).join('');
+  }
+  function initializeRelations(r) {
+    if (!r || r.schemaVersion !== 3 || !Array.isArray(r.edges) || !r.similar || !r.sources || !Array.isArray(r.scriptRelations) || !Array.isArray(r.historicalStages)) throw new Error('Wymagany format genealogii v3.');
+    const adjacency = new Map(), incoming = new Map(), outgoing = new Map(), pairs = new Set();
+    const add = (map, id, edge) => { if (!map.has(id)) map.set(id, []); map.get(id).push(edge); };
+    const validSources = keys => Array.isArray(keys) && keys.length && keys.every(k => Object.hasOwn(r.sources,k) && /^https:\/\//.test(r.sources[k].url) && r.sources[k].locator);
+    for (const e of r.edges) {
+      const key = `${e.source}:${e.target}`;
+      if (!profileLetter(e.source) || !profileLetter(e.target) || e.source === e.target || pairs.has(key) || !Object.hasOwn(relationTypes,e.type) || typeof e.direct !== 'boolean' || !validSources(e.sources)) throw new Error('Nieprawidłowa krawędź: ' + key);
+      pairs.add(key); add(adjacency,e.source,e); add(adjacency,e.target,e); add(incoming,e.target,e); add(outgoing,e.source,e);
+    }
+    const degrees = new Map([...adjacency.keys()].map(id => [id, (incoming.get(id) || []).length]));
+    const queue = [...degrees].filter(([,n]) => n === 0).map(([id]) => id);
+    for (let i=0;i<queue.length;i++) for (const e of outgoing.get(queue[i]) || []) {
+      degrees.set(e.target,degrees.get(e.target)-1);
+      if (degrees.get(e.target) === 0) queue.push(e.target);
+    }
+    if (queue.length !== degrees.size) throw new Error('Genealogia zawiera cykl.');
+    for (const e of r.scriptRelations) if (!alphabetMap().has(e.source) || !alphabetMap().has(e.target) || !validSources(e.sources)) throw new Error('Nieprawidłowa relacja systemów pisma.');
+    for (const h of r.historicalStages) if (!Array.isArray(h.alphabetIds) || !h.alphabetIds.every(id=>alphabetMap().has(id)) || !validSources(h.sources)) throw new Error('Nieprawidłowy etap historyczny.');
+    return {...r, adjacency, incoming, outgoing};
   }
   function genealogy(letter) {
-    if (!state.relations) return '<p class="decipher-empty">Dane o powiązaniach są obecnie niedostępne.</p>' + relationError();
-    const edges = state.relations.edges.filter(([a,b]) => profileLetter(a) && profileLetter(b));
-    if (!edges.some(e => e.includes(letter.id))) return '<p class="decipher-empty">Brak udokumentowanych powiązań tego znaku w aktualnej bazie Decipher.</p>';
-    let root = letter.id;
-    const seen = new Set([root]);
-    while (true) {
-      const p = edges.find(e => e[1] === root);
-      if (!p || seen.has(p[0])) break;
-      root = p[0]; seen.add(root);
+    if (!state.relations) return `<p class="decipher-empty">${esc(state.relationsError || 'Brak danych genealogicznych.')}</p>`;
+    const {adjacency,incoming,outgoing} = state.relations;
+    if (!adjacency.has(letter.id)) return '<p class="decipher-empty">Brak udokumentowanych relacji dla tego znaku w bazie. Nie oznacza to braku historycznych przodków.</p>';
+    const ids = new Set([letter.id]), queue = [letter.id], edgeSet = new Set();
+    for (let i=0;i<queue.length;i++) for (const e of adjacency.get(queue[i]) || []) {
+      edgeSet.add(e);
+      for (const id of [e.source,e.target]) if (!ids.has(id)) { ids.add(id); queue.push(id); }
     }
-    function branch(id, path = new Set()) {
-      if (path.has(id)) return '';
-      const next = new Set([...path,id]);
-      const children = edges.filter(e => e[0] === id).map(e => branch(e[1],next)).filter(Boolean);
-      return `<li>${profileNode(profileLetter(id),letter.id)}${children.length ? `<ul>${children.join('')}</ul>` : ''}</li>`;
+    const edges = [...edgeSet].sort((a,b)=>a.source-b.source || a.target-b.target);
+    const degrees = new Map([...ids].map(id=>[id,(incoming.get(id)||[]).length]));
+    const order = [...ids].filter(id=>degrees.get(id)===0).sort((a,b)=>a-b);
+    const levels = new Map(order.map(id=>[id,0]));
+    for (let i=0;i<order.length;i++) for (const e of outgoing.get(order[i]) || []) {
+      levels.set(e.target,Math.max(levels.get(e.target)||0,levels.get(e.source)+1));
+      degrees.set(e.target,degrees.get(e.target)-1);
+      if (degrees.get(e.target)===0) order.push(e.target);
     }
-    return `<div class="profile-tree"><ul>${branch(root)}</ul></div>
-      <p class="decipher-footnote">Uproszczone drzewo wybranych powiązań historycznych. Greckie znaki reprezentują także dawne warianty pisma; etapy pośrednie mogą być pominięte. Gałęzie hebrajska i syryjska prowadzą przez historyczne pismo aramejskie, a arabska również przez nabatejskie (nieobecne w katalogu). Rozgałęzienia arabskie uwzględniają również różnicowanie znaków za pomocą kropek. W wywodzi się z podwojonego V/U. <a href="https://kaese.name/Typography/Alphabet_evolution_comments.html" target="_blank" rel="noopener noreferrer">Tabela ewolucji alfabetu</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/" target="_blank" rel="noopener noreferrer">Unicode, rozdział 7</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/" target="_blank" rel="noopener noreferrer">Rozdział 9</a> · <a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/" target="_blank" rel="noopener noreferrer">Rozdział 10</a>.</p>`;
+    const rows = [];
+    for (const id of order) (rows[levels.get(id)] ??= []).push(id);
+    const positions = new Map(), nodeWidth=156, nodeHeight=116, stepX=180, stepY=182;
+    const width=Math.max(300,...rows.map(row=>row.length*stepX+24)), height=rows.length*stepY-30;
+    rows.forEach((row,i)=>{
+      row.sort((a,b)=>{
+        const mean = id => { const p=(incoming.get(id)||[]).map(e=>positions.get(e.source)?.x).filter(Number.isFinite); return p.length?p.reduce((x,y)=>x+y,0)/p.length:0; };
+        return mean(a)-mean(b)||a-b;
+      });
+      row.forEach((id,j)=>positions.set(id,{x:(width-row.length*stepX)/2+j*stepX+(stepX-nodeWidth)/2,y:14+i*stepY}));
+    });
+    const paths = edges.map(e=>{
+      const a=positions.get(e.source), b=positions.get(e.target), x1=a.x+nodeWidth/2, y1=a.y+nodeHeight, x2=b.x+nodeWidth/2,y2=b.y-5, mid=(y1+y2)/2;
+      return `<path class="dag-edge${e.direct?'':' indirect'}" d="M${x1} ${y1} C${x1} ${mid} ${x2} ${mid} ${x2} ${y2}" marker-end="url(#dag-arrow)"/>`;
+    }).join('');
+    const nodes = order.map(id=>{const p=positions.get(id);return `<div class="dag-node" style="left:${p.x}px;top:${p.y}px;width:${nodeWidth}px;height:${nodeHeight}px">${profileNode(profileLetter(id),letter.id)}</div>`;}).join('');
+    const detail = edges.map(e=>{ const a=profileLetter(e.source), b=profileLetter(e.target); return `<li><strong><span dir="auto">${esc(a.glyph)}</span> (${esc(a.name)}, ${esc(alphabetMap().get(a.alphabetId))}) → <span dir="auto">${esc(b.glyph)}</span> (${esc(b.name)}, ${esc(alphabetMap().get(b.alphabetId))})</strong><p>${esc(relationTypes[e.type])} · ${e.direct?'Bezpośredni model lub składnik':'Relacja pośrednia / etapy historyczne pominięte'}. ${esc(e.note)}</p><ul>${sourceLinks(e.sources)}</ul></li>`; }).join('');
+    return `<p class="decipher-footnote">${ids.size} znaków, ${edges.length} relacji. Graf skierowany: jeden węzeł na znak. Strzałka ciągła oznacza relację bezpośrednią, przerywana — relację pośrednią. Przewiń graf poziomo, aby zobaczyć całą rodzinę.</p><div class="profile-dag-scroll" tabindex="0" aria-label="Przewijany graf genealogiczny"><div class="profile-dag" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs><marker id="dag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#71838b"/></marker></defs>${paths}</svg>${nodes}</div></div><details class="genealogy-details"><summary>Relacje i źródła (${edges.length})</summary><ol>${detail}</ol></details>`;
+  }
+  function scriptHistory(letter) {
+    if (!state.relations) return '';
+    const name = id=>esc(alphabetMap().get(id));
+    const links=state.relations.scriptRelations.filter(e=>e.source===letter.alphabetId||e.target===letter.alphabetId).map(e=>`<li><strong>${name(e.source)} → ${name(e.target)}</strong><p>${esc(e.note)}</p><ul>${sourceLinks(e.sources)}</ul></li>`);
+    const stages=state.relations.historicalStages.filter(h=>h.alphabetIds.includes(letter.alphabetId)).map(h=>`<li><strong>${esc(h.label)}</strong><p>${esc(h.note)}</p><ul>${sourceLinks(h.sources)}</ul></li>`);
+    return links.length||stages.length?`<section class="profile-section"><h3>Historia systemu pisma</h3><p class="decipher-footnote">Relacje na poziomie całego systemu nie dowodzą pochodzenia każdego pojedynczego znaku.</p><details class="genealogy-details"><summary>Etapy rozwoju i źródła (${links.length+stages.length})</summary><ul>${links.concat(stages).join('')}</ul></details></section>`:'';
   }
   function similarSigns(letter) {
-    if (!state.relations) return '<p class="decipher-empty">Dane o podobieństwie są obecnie niedostępne.</p>' + relationError();
-    if (letter.alphabetId === 24) return '<p class="decipher-empty">Kod Morse’a nie jest objęty porównaniem glifów.</p>';
+    if (!state.relations) return '';
+    if (letter.alphabetId === 24) return '';
     const matches = (state.relations.similar[String(letter.id)] || []).filter(m => profileLetter(m.id));
-    return `${matches.length ? `<div class="profile-similar">${matches.map(m => profileNode(profileLetter(m.id),letter.id,`<small class="profile-pairs" dir="auto">${m.pairs.map(([a,b]) => `${esc(a)} ↔ ${esc(b)}`).join(' · ')}</small>`)).join('')}</div>` : '<p class="decipher-empty">Nie znaleziono podobnych znaków według zastosowanej metody.</p>'}
-      <p class="decipher-footnote">Porównanie wariantów znaków według mechanizmu confusables (ICU 76, Unicode 16.0). Wynik zależy od kroju pisma i nie oznacza wspólnego pochodzenia. <a href="https://www.unicode.org/reports/tr39/#Confusable_Detection" target="_blank" rel="noopener noreferrer">Unicode UTS #39</a>.</p>`;
+    return matches.length ? `<div class="profile-similar">${matches.map(m => profileNode(profileLetter(m.id),letter.id)).join('')}</div>` : '';
   }
   function renderProfile(id) {
     const letter = profileLetter(id);
@@ -359,8 +409,9 @@
           ${letter.alphabetId === 24 ? '<p class="decipher-footnote">Kody Unicode dotyczą symboli składających się na zapis Morse’a, nie pojedynczej litery Morse’a.</p>' : ''}
         </div>
       </div>
-      <section class="profile-section"><h3>Genealogia znaku</h3>${genealogy(letter)}</section>
-      <section class="profile-section"><h3>Znaki podobne wizualnie</h3>${similarSigns(letter)}</section>
+      ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>Genealogia znaku</h3>${content}</section>` : ''; })()}
+      ${scriptHistory(letter)}
+      ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Znaki potencjalnie mylące (UTS #39)</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables; nie stanowi dowodu pokrewieństwa.</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">Wróć do encyklopedii</button></div>
     `);
     state.currentProfile = id;
@@ -415,7 +466,7 @@
     else if (action==='mode-script') startQuiz('Script');
     else if (action==='mode-letter') renderAlphabetSelection();
     else if (action==='select-all' || action==='select-none') {
-      state.selectedIds = action==='select-all' ? new Set(state.data.alphabets.map(a=>a.id)) : new Set();
+      state.selectedIds = action==='select-all' ? new Set(quizAlphabets().map(a=>a.id)) : new Set();
       view.querySelectorAll('[data-alpha]').forEach(el => { el.checked = state.selectedIds.has(Number(el.dataset.alpha)); });
       updateSelectionCount();
     }
@@ -439,8 +490,8 @@
     fetch(dataUrl('letter-relations.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Relacje: '+r.status);return r.json();}).catch(error=>{state.relationsError = 'Nie udało się wczytać data/letter-relations.json: ' + error.message; console.warn(state.relationsError); return null;})
   ]).then(([alphabets,letters,relations])=>{
     if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('Niepełny zestaw danych');
-    state.data={alphabets,letters};
-    state.relations=relations && Array.isArray(relations.edges) && relations.similar ? relations : null;
+    state.data={alphabets,letters,alphabetNames:new Map(alphabets.map(a=>[a.id,a.name])),letterById:new Map(letters.map(l=>[l.id,l])),quizAlphabetIds:new Set(letters.filter(l=>l.quizEligible!==false).map(l=>l.alphabetId))};
+    try { state.relations=initializeRelations(relations); } catch(error) { state.relations=null; state.relationsError=state.relationsError || error.message; }
     if (!state.relations && !state.relationsError) state.relationsError = 'Nieprawidłowy format data/letter-relations.json.';
     renderMenu();
     if (!state.storageOk) showNotice('Tryb prywatny lub ustawienia przeglądarki mogą uniemożliwić zapis wyników.');
