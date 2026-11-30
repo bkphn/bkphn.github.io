@@ -97,7 +97,7 @@
         <button type="button" class="mode-card" data-action="mode-script">
           <span class="mode-index">01 / SYSTEM PISMA</span>
           <strong>Rozpoznaj alfabet</strong>
-          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Każdy system pisma ma jednakową szansę wylosowania (bez IPA, które jest zapisem fonetycznym).</span>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi.</span>
         </button>
         <button type="button" class="mode-card" data-action="mode-letter">
           <span class="mode-index">02 / ZNAKI I LITERY</span>
@@ -116,7 +116,7 @@
     </label>`).join('');
     screen('alphabets', `
       <h2>Wybierz alfabety</h2>
-      <p class="decipher-lead">Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce. Każdy wybrany alfabet ma jednakową szansę wylosowania.</p>
+      <p class="decipher-lead">Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce.</p>
       <div class="alphabet-actions">
         <button class="decipher-btn tertiary" data-action="select-all" type="button">Zaznacz wszystkie</button>
         <button class="decipher-btn tertiary" data-action="select-none" type="button">Odznacz wszystkie</button>
@@ -273,7 +273,7 @@
     const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
     screen('catalog', `
       <h2>Encyklopedia znaków</h2>
-      <p class="decipher-lead">Przeglądaj znaki dostępne w Decipher. Kliknij znak, aby otworzyć jego profil.</p>
+      <p class="decipher-lead">Przeglądaj znaki dostępne w Decipher.</p>
       <div class="catalog-controls">
         <label for="catalog-alphabet">System pisma
           <select id="catalog-alphabet">
