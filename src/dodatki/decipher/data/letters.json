@@ -8893,112 +8893,98 @@
     "glyph": "𐁐",
     "name": "B018",
     "alphabetId": 33,
-    "catalogCode": "B018",
-    "deciphered": false
+    "catalogCode": "B018"
   },
   {
     "id": 1549,
     "glyph": "𐁑",
     "name": "B019",
     "alphabetId": 33,
-    "catalogCode": "B019",
-    "deciphered": false
+    "catalogCode": "B019"
   },
   {
     "id": 1550,
     "glyph": "𐁒",
     "name": "B022",
     "alphabetId": 33,
-    "catalogCode": "B022",
-    "deciphered": false
+    "catalogCode": "B022"
   },
   {
     "id": 1551,
     "glyph": "𐁓",
     "name": "B034",
     "alphabetId": 33,
-    "catalogCode": "B034",
-    "deciphered": false
+    "catalogCode": "B034"
   },
   {
     "id": 1552,
     "glyph": "𐁔",
     "name": "B047",
     "alphabetId": 33,
-    "catalogCode": "B047",
-    "deciphered": false
+    "catalogCode": "B047"
   },
   {
     "id": 1553,
     "glyph": "𐁕",
     "name": "B049",
     "alphabetId": 33,
-    "catalogCode": "B049",
-    "deciphered": false
+    "catalogCode": "B049"
   },
   {
     "id": 1554,
     "glyph": "𐁖",
     "name": "B056",
     "alphabetId": 33,
-    "catalogCode": "B056",
-    "deciphered": false
+    "catalogCode": "B056"
   },
   {
     "id": 1555,
     "glyph": "𐁗",
     "name": "B063",
     "alphabetId": 33,
-    "catalogCode": "B063",
-    "deciphered": false
+    "catalogCode": "B063"
   },
   {
     "id": 1556,
     "glyph": "𐁘",
     "name": "B064",
     "alphabetId": 33,
-    "catalogCode": "B064",
-    "deciphered": false
+    "catalogCode": "B064"
   },
   {
     "id": 1557,
     "glyph": "𐁙",
     "name": "B079",
     "alphabetId": 33,
-    "catalogCode": "B079",
-    "deciphered": false
+    "catalogCode": "B079"
   },
   {
     "id": 1558,
     "glyph": "𐁚",
     "name": "B082",
     "alphabetId": 33,
-    "catalogCode": "B082",
-    "deciphered": false
+    "catalogCode": "B082"
   },
   {
     "id": 1559,
     "glyph": "𐁛",
     "name": "B083",
     "alphabetId": 33,
-    "catalogCode": "B083",
-    "deciphered": false
+    "catalogCode": "B083"
   },
   {
     "id": 1560,
     "glyph": "𐁜",
     "name": "B086",
     "alphabetId": 33,
-    "catalogCode": "B086",
-    "deciphered": false
+    "catalogCode": "B086"
   },
   {
     "id": 1561,
     "glyph": "𐁝",
     "name": "B089",
     "alphabetId": 33,
-    "catalogCode": "B089",
-    "deciphered": false
+    "catalogCode": "B089"
   },
   {
     "id": 1562,
@@ -10529,520 +10515,455 @@
     "glyph": "𐘇",
     "name": "AB008",
     "alphabetId": 39,
-    "catalogCode": "AB008",
-    "deciphered": false
+    "catalogCode": "AB008"
   },
   {
     "id": 1875,
     "glyph": "𐘡",
     "name": "AB038",
     "alphabetId": 39,
-    "catalogCode": "AB038",
-    "deciphered": false
+    "catalogCode": "AB038"
   },
   {
     "id": 1876,
     "glyph": "𐘚",
     "name": "AB028",
     "alphabetId": 39,
-    "catalogCode": "AB028",
-    "deciphered": false
+    "catalogCode": "AB028"
   },
   {
     "id": 1877,
     "glyph": "𐘵",
     "name": "AB061",
     "alphabetId": 39,
-    "catalogCode": "AB061",
-    "deciphered": false
+    "catalogCode": "AB061"
   },
   {
     "id": 1878,
     "glyph": "𐘉",
     "name": "AB010",
     "alphabetId": 39,
-    "catalogCode": "AB010",
-    "deciphered": false
+    "catalogCode": "AB010"
   },
   {
     "id": 1879,
     "glyph": "𐘀",
     "name": "AB001",
     "alphabetId": 39,
-    "catalogCode": "AB001",
-    "deciphered": false
+    "catalogCode": "AB001"
   },
   {
     "id": 1880,
     "glyph": "𐘦",
     "name": "AB045",
     "alphabetId": 39,
-    "catalogCode": "AB045",
-    "deciphered": false
+    "catalogCode": "AB045"
   },
   {
     "id": 1881,
     "glyph": "𐘆",
     "name": "AB007",
     "alphabetId": 39,
-    "catalogCode": "AB007",
-    "deciphered": false
+    "catalogCode": "AB007"
   },
   {
     "id": 1882,
     "glyph": "𐘬",
     "name": "AB051",
     "alphabetId": 39,
-    "catalogCode": "AB051",
-    "deciphered": false
+    "catalogCode": "AB051"
   },
   {
     "id": 1883,
     "glyph": "𐘱",
     "name": "AB057",
     "alphabetId": 39,
-    "catalogCode": "AB057",
-    "deciphered": false
+    "catalogCode": "AB057"
   },
   {
     "id": 1884,
     "glyph": "𐘧",
     "name": "AB046",
     "alphabetId": 39,
-    "catalogCode": "AB046",
-    "deciphered": false
+    "catalogCode": "AB046"
   },
   {
     "id": 1885,
     "glyph": "𐘶",
     "name": "AB065",
     "alphabetId": 39,
-    "catalogCode": "AB065",
-    "deciphered": false
+    "catalogCode": "AB065"
   },
   {
     "id": 1886,
     "glyph": "𐘾",
     "name": "AB077",
     "alphabetId": 39,
-    "catalogCode": "AB077",
-    "deciphered": false
+    "catalogCode": "AB077"
   },
   {
     "id": 1887,
     "glyph": "𐘥",
     "name": "AB044",
     "alphabetId": 39,
-    "catalogCode": "AB044",
-    "deciphered": false
+    "catalogCode": "AB044"
   },
   {
     "id": 1888,
     "glyph": "𐘸",
     "name": "AB067",
     "alphabetId": 39,
-    "catalogCode": "AB067",
-    "deciphered": false
+    "catalogCode": "AB067"
   },
   {
     "id": 1889,
     "glyph": "𐘺",
     "name": "AB070",
     "alphabetId": 39,
-    "catalogCode": "AB070",
-    "deciphered": false
+    "catalogCode": "AB070"
   },
   {
     "id": 1890,
     "glyph": "𐙂",
     "name": "AB081",
     "alphabetId": 39,
-    "catalogCode": "AB081",
-    "deciphered": false
+    "catalogCode": "AB081"
   },
   {
     "id": 1891,
     "glyph": "𐙁",
     "name": "AB080",
     "alphabetId": 39,
-    "catalogCode": "AB080",
-    "deciphered": false
+    "catalogCode": "AB080"
   },
   {
     "id": 1892,
     "glyph": "𐘋",
     "name": "AB013",
     "alphabetId": 39,
-    "catalogCode": "AB013",
-    "deciphered": false
+    "catalogCode": "AB013"
   },
   {
     "id": 1893,
     "glyph": "𐘻",
     "name": "AB073",
     "alphabetId": 39,
-    "catalogCode": "AB073",
-    "deciphered": false
+    "catalogCode": "AB073"
   },
   {
     "id": 1894,
     "glyph": "𐘕",
     "name": "AB023",
     "alphabetId": 39,
-    "catalogCode": "AB023",
-    "deciphered": false
+    "catalogCode": "AB023"
   },
   {
     "id": 1895,
     "glyph": "𐘅",
     "name": "AB006",
     "alphabetId": 39,
-    "catalogCode": "AB006",
-    "deciphered": false
+    "catalogCode": "AB006"
   },
   {
     "id": 1896,
     "glyph": "𐘗",
     "name": "AB024",
     "alphabetId": 39,
-    "catalogCode": "AB024",
-    "deciphered": false
+    "catalogCode": "AB024"
   },
   {
     "id": 1897,
     "glyph": "𐘝",
     "name": "AB030",
     "alphabetId": 39,
-    "catalogCode": "AB030",
-    "deciphered": false
+    "catalogCode": "AB030"
   },
   {
     "id": 1898,
     "glyph": "𐘯",
     "name": "AB055",
     "alphabetId": 39,
-    "catalogCode": "AB055",
-    "deciphered": false
+    "catalogCode": "AB055"
   },
   {
     "id": 1899,
     "glyph": "𐘂",
     "name": "AB003",
     "alphabetId": 39,
-    "catalogCode": "AB003",
-    "deciphered": false
+    "catalogCode": "AB003"
   },
   {
     "id": 1900,
     "glyph": "𐘢",
     "name": "AB039",
     "alphabetId": 39,
-    "catalogCode": "AB039",
-    "deciphered": false
+    "catalogCode": "AB039"
   },
   {
     "id": 1901,
     "glyph": "𐘊",
     "name": "AB011",
     "alphabetId": 39,
-    "catalogCode": "AB011",
-    "deciphered": false
+    "catalogCode": "AB011"
   },
   {
     "id": 1902,
     "glyph": "𐘫",
     "name": "AB050",
     "alphabetId": 39,
-    "catalogCode": "AB050",
-    "deciphered": false
+    "catalogCode": "AB050"
   },
   {
     "id": 1903,
     "glyph": "𐘌",
     "name": "AB016",
     "alphabetId": 39,
-    "catalogCode": "AB016",
-    "deciphered": false
+    "catalogCode": "AB016"
   },
   {
     "id": 1904,
     "glyph": "𐘿",
     "name": "AB078",
     "alphabetId": 39,
-    "catalogCode": "AB078",
-    "deciphered": false
+    "catalogCode": "AB078"
   },
   {
     "id": 1905,
     "glyph": "𐘏",
     "name": "AB021",
     "alphabetId": 39,
-    "catalogCode": "AB021",
-    "deciphered": false
+    "catalogCode": "AB021"
   },
   {
     "id": 1906,
     "glyph": "𐘴",
     "name": "AB060",
     "alphabetId": 39,
-    "catalogCode": "AB060",
-    "deciphered": false
+    "catalogCode": "AB060"
   },
   {
     "id": 1907,
     "glyph": "𐘙",
     "name": "AB027",
     "alphabetId": 39,
-    "catalogCode": "AB027",
-    "deciphered": false
+    "catalogCode": "AB027"
   },
   {
     "id": 1908,
     "glyph": "𐘭",
     "name": "AB053",
     "alphabetId": 39,
-    "catalogCode": "AB053",
-    "deciphered": false
+    "catalogCode": "AB053"
   },
   {
     "id": 1909,
     "glyph": "𐘁",
     "name": "AB002",
     "alphabetId": 39,
-    "catalogCode": "AB002",
-    "deciphered": false
+    "catalogCode": "AB002"
   },
   {
     "id": 1910,
     "glyph": "𐘘",
     "name": "AB026",
     "alphabetId": 39,
-    "catalogCode": "AB026",
-    "deciphered": false
+    "catalogCode": "AB026"
   },
   {
     "id": 1911,
     "glyph": "𐘞",
     "name": "AB031",
     "alphabetId": 39,
-    "catalogCode": "AB031",
-    "deciphered": false
+    "catalogCode": "AB031"
   },
   {
     "id": 1912,
     "glyph": "𐘈",
     "name": "AB009",
     "alphabetId": 39,
-    "catalogCode": "AB009",
-    "deciphered": false
+    "catalogCode": "AB009"
   },
   {
     "id": 1913,
     "glyph": "𐘤",
     "name": "AB041",
     "alphabetId": 39,
-    "catalogCode": "AB041",
-    "deciphered": false
+    "catalogCode": "AB041"
   },
   {
     "id": 1914,
     "glyph": "𐘲",
     "name": "AB058",
     "alphabetId": 39,
-    "catalogCode": "AB058",
-    "deciphered": false
+    "catalogCode": "AB058"
   },
   {
     "id": 1915,
     "glyph": "𐘳",
     "name": "AB059",
     "alphabetId": 39,
-    "catalogCode": "AB059",
-    "deciphered": false
+    "catalogCode": "AB059"
   },
   {
     "id": 1916,
     "glyph": "𐘃",
     "name": "AB004",
     "alphabetId": 39,
-    "catalogCode": "AB004",
-    "deciphered": false
+    "catalogCode": "AB004"
   },
   {
     "id": 1917,
     "glyph": "𐘠",
     "name": "AB037",
     "alphabetId": 39,
-    "catalogCode": "AB037",
-    "deciphered": false
+    "catalogCode": "AB037"
   },
   {
     "id": 1918,
     "glyph": "𐘄",
     "name": "AB005",
     "alphabetId": 39,
-    "catalogCode": "AB005",
-    "deciphered": false
+    "catalogCode": "AB005"
   },
   {
     "id": 1919,
     "glyph": "𐘹",
     "name": "AB069",
     "alphabetId": 39,
-    "catalogCode": "AB069",
-    "deciphered": false
+    "catalogCode": "AB069"
   },
   {
     "id": 1920,
     "glyph": "𐘮",
     "name": "AB054",
     "alphabetId": 39,
-    "catalogCode": "AB054",
-    "deciphered": false
+    "catalogCode": "AB054"
   },
   {
     "id": 1921,
     "glyph": "𐘣",
     "name": "AB040",
     "alphabetId": 39,
-    "catalogCode": "AB040",
-    "deciphered": false
+    "catalogCode": "AB040"
   },
   {
     "id": 1922,
     "glyph": "𐘍",
     "name": "AB017",
     "alphabetId": 39,
-    "catalogCode": "AB017",
-    "deciphered": false
+    "catalogCode": "AB017"
   },
   {
     "id": 1923,
     "glyph": "𐘼",
     "name": "AB074",
     "alphabetId": 39,
-    "catalogCode": "AB074",
-    "deciphered": false
+    "catalogCode": "AB074"
   },
   {
     "id": 1924,
     "glyph": "𐘎",
     "name": "AB020",
     "alphabetId": 39,
-    "catalogCode": "AB020",
-    "deciphered": false
+    "catalogCode": "AB020"
   },
   {
     "id": 1925,
     "glyph": "𐙄",
     "name": "AB085",
     "alphabetId": 39,
-    "catalogCode": "AB085",
-    "deciphered": false
+    "catalogCode": "AB085"
   },
   {
     "id": 1926,
     "glyph": "𐘩",
     "name": "AB048",
     "alphabetId": 39,
-    "catalogCode": "AB048",
-    "deciphered": false
+    "catalogCode": "AB048"
   },
   {
     "id": 1927,
     "glyph": "𐘜",
     "name": "AB029",
     "alphabetId": 39,
-    "catalogCode": "AB029",
-    "deciphered": false
+    "catalogCode": "AB029"
   },
   {
     "id": 1928,
     "glyph": "𐘽",
     "name": "AB076",
     "alphabetId": 39,
-    "catalogCode": "AB076",
-    "deciphered": false
+    "catalogCode": "AB076"
   },
   {
     "id": 1929,
     "glyph": "𐘷",
     "name": "AB066",
     "alphabetId": 39,
-    "catalogCode": "AB066",
-    "deciphered": false
+    "catalogCode": "AB066"
   },
   {
     "id": 1930,
     "glyph": "𐙆",
     "name": "AB087",
     "alphabetId": 39,
-    "catalogCode": "AB087",
-    "deciphered": false
+    "catalogCode": "AB087"
   },
   {
     "id": 1931,
     "glyph": "𐘒",
     "name": "AB022",
     "alphabetId": 39,
-    "catalogCode": "AB022",
-    "deciphered": false
+    "catalogCode": "AB022"
   },
   {
     "id": 1932,
     "glyph": "𐘟",
     "name": "AB034",
     "alphabetId": 39,
-    "catalogCode": "AB034",
-    "deciphered": false
+    "catalogCode": "AB034"
   },
   {
     "id": 1933,
     "glyph": "𐘨",
     "name": "AB047",
     "alphabetId": 39,
-    "catalogCode": "AB047",
-    "deciphered": false
+    "catalogCode": "AB047"
   },
   {
     "id": 1934,
     "glyph": "𐘪",
     "name": "AB049",
     "alphabetId": 39,
-    "catalogCode": "AB049",
-    "deciphered": false
+    "catalogCode": "AB049"
   },
   {
     "id": 1935,
     "glyph": "𐘰",
     "name": "AB056",
     "alphabetId": 39,
-    "catalogCode": "AB056",
-    "deciphered": false
+    "catalogCode": "AB056"
   },
   {
     "id": 1936,
     "glyph": "𐙀",
     "name": "AB079",
     "alphabetId": 39,
-    "catalogCode": "AB079",
-    "deciphered": false
+    "catalogCode": "AB079"
   },
   {
     "id": 1937,
     "glyph": "𐙃",
     "name": "AB082",
     "alphabetId": 39,
-    "catalogCode": "AB082",
-    "deciphered": false
+    "catalogCode": "AB082"
   },
   {
     "id": 1938,
     "glyph": "𐙅",
     "name": "AB086",
     "alphabetId": 39,
-    "catalogCode": "AB086",
-    "deciphered": false
+    "catalogCode": "AB086"
   },
   {
     "id": 1939,
