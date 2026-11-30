@@ -1,3 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Kharoshthi&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Meroitic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Old+North+Arabian&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Imperial+Aramaic&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Nabataean&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Old+South+Arabian&display=swap");
@@ -118,7 +121,7 @@
 @media (max-width:520px) { .catalog-controls{grid-template-columns:1fr;} .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));} .catalog-card{min-height:96px;} .catalog-glyph{font-size:1.55rem;} }
 
 .quiz-glyph, .catalog-glyph, .stats-glyph {
-  font-family: "Times New Roman", Times, "Noto Serif", "Noto Sans", "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Noto Sans Phoenician", "Noto Sans Thai", "Noto Sans Gothic", "Noto Sans Linear B", "Noto Sans Canadian Aboriginal", "Noto Sans Imperial Aramaic", "Noto Sans Nabataean", "Noto Sans Old South Arabian", "Noto Sans Brahmi", "Noto Sans Linear A", "Noto Sans Samaritan", "Noto Sans Coptic", "Noto Sans Khmer", "Noto Sans Georgian", "Noto Sans JP", "Noto Sans Syriac", "Noto Sans Myanmar", "Noto Sans Old Italic", "Noto Sans Ethiopic", "Noto Sans Runic", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Glagolitic", "Noto Sans Armenian", "Noto Sans Cherokee", "Noto Sans Tifinagh", "Noto Sans Ogham", "Noto Sans KR", "Segoe UI Symbol", serif;
+  font-family: "Times New Roman", Times, "Noto Serif", "Noto Sans", "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Noto Sans Phoenician", "Noto Sans Thai", "Noto Sans Gothic", "Noto Sans Linear B", "Noto Sans Canadian Aboriginal", "Noto Sans Imperial Aramaic", "Noto Sans Nabataean", "Noto Sans Old South Arabian", "Noto Sans Kharoshthi", "Noto Sans Meroitic", "Noto Sans Old North Arabian", "Noto Sans Brahmi", "Noto Sans Linear A", "Noto Sans Samaritan", "Noto Sans Coptic", "Noto Sans Khmer", "Noto Sans Georgian", "Noto Sans JP", "Noto Sans Syriac", "Noto Sans Myanmar", "Noto Sans Old Italic", "Noto Sans Ethiopic", "Noto Sans Runic", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Glagolitic", "Noto Sans Armenian", "Noto Sans Cherokee", "Noto Sans Tifinagh", "Noto Sans Ogham", "Noto Sans KR", "Segoe UI Symbol", serif;
 }
 
 .catalog-reading { font-size:1.04rem; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }

@@ -13,7 +13,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
+    catalogAlphabet: '1', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
   const initialStore = () => ({ games: [], errors: {} });
@@ -544,7 +544,15 @@
   });
   byId('nav-menu').addEventListener('click',renderMenu);
   byId('nav-stats').addEventListener('click',renderStats);
-  byId('nav-catalog').addEventListener('click',renderCatalog);
+  byId('nav-catalog').addEventListener('click', () => {
+    if (state.screen === 'catalog') return;
+    state.catalogAlphabet = '1';
+    state.catalogQuery = '';
+    state.catalogScroll = 0;
+    state.catalogLetter = null;
+    renderCatalog();
+    window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
+  });
 
   Promise.all([
     fetch(dataUrl('alphabets.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('Alfabety: '+r.status);return r.json();}),
