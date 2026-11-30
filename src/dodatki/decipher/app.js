@@ -4,6 +4,7 @@
 
   const assetVersion = document.currentScript?.dataset.version || '';
   const dataUrl = name => 'data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
+  const CATALOG_BATCH_SIZE = 120;
   const STORAGE_KEY = 'decipher-web-v2';
   const LEGACY_STORAGE_KEY = 'decipher-web-v1';
   const view = document.getElementById('view');
@@ -12,7 +13,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '', catalogQuery: '', catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
+    catalogAlphabet: '', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
   const initialStore = () => ({ games: [], errors: {} });
@@ -67,7 +68,17 @@
   function cancelPending() {
     if (state.pendingTimer !== null) { clearTimeout(state.pendingTimer); state.pendingTimer = null; }
   }
+  let catalogObserver = null;
+  let catalogGroups = [];
+  let catalogTotal = 0;
+  let catalogGroupIndex = 0;
+  let catalogGroupOffset = 0;
+  function stopCatalogObserver() {
+    if (catalogObserver) catalogObserver.disconnect();
+    catalogObserver = null;
+  }
   function screen(name, html) {
+    stopCatalogObserver();
     state.screen = name;
     clearNotice();
     view.innerHTML = html;
@@ -86,7 +97,7 @@
         <button type="button" class="mode-card" data-action="mode-script">
           <span class="mode-index">01 / SYSTEM PISMA</span>
           <strong>Rozpoznaj alfabet</strong>
-          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi.</span>
+          <span class="mode-description">Zobacz znak i wskaż, z którego alfabetu pochodzi. Każdy system pisma ma jednakową szansę wylosowania (bez IPA, które jest zapisem fonetycznym).</span>
         </button>
         <button type="button" class="mode-card" data-action="mode-letter">
           <span class="mode-index">02 / ZNAKI I LITERY</span>
@@ -256,7 +267,7 @@
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć do menu</button></div>
     `);
   }
-  function renderCatalog() {
+  function renderCatalog(restore = false) {
     cancelPending();
     state.profileTrail = [];
     const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
@@ -276,31 +287,68 @@
       </div>
       <p class="catalog-count" id="catalog-count" role="status" aria-atomic="true"></p>
       <div id="catalog-results" aria-live="off"></div>
+      <div id="catalog-sentinel" style="height:1px" aria-hidden="true"></div>
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">Wróć do menu</button></div>
     `);
-    updateCatalog();
+    updateCatalog(restore === true ? Math.max(CATALOG_BATCH_SIZE, state.catalogLoaded) : CATALOG_BATCH_SIZE, restore !== true);
   }
-  function updateCatalog() {
+  function updateCatalog(limit = CATALOG_BATCH_SIZE, observe = true) {
+    stopCatalogObserver();
     const normalize = value => String(value ?? '').normalize('NFC').toLowerCase();
     const query = normalize(state.catalogQuery.trim());
     const groups = new Map(state.data.alphabets
       .filter(a => !state.catalogAlphabet || String(a.id) === state.catalogAlphabet)
       .map(a => [a.id, {alphabet:a, letters:[]}]));
-    let total = 0;
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
       if (!group || (query && ![letter.name, letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
       group.letters.push(letter);
-      total++;
     }
-    byId('catalog-count').textContent = `Wyświetlono: ${total} z ${state.data.letters.length} znaków`;
-    byId('catalog-results').innerHTML = total ? [...groups.values()].filter(g => g.letters.length).map(({alphabet, letters}) => `
-      <section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}">
-        <h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3>
-        <ul class="catalog-grid">
-          ${letters.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join('')}
-        </ul>
-      </section>`).join('') : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
+    catalogGroups = [...groups.values()].filter(group => group.letters.length);
+    catalogTotal = catalogGroups.reduce((sum, group) => sum + group.letters.length, 0);
+    catalogGroupIndex = 0;
+    catalogGroupOffset = 0;
+    state.catalogLoaded = 0;
+    byId('catalog-results').innerHTML = catalogTotal ? '' : '<p class="decipher-empty">Nie znaleziono znaków pasujących do wyszukiwania.</p>';
+    appendCatalogBatch(limit);
+    if (observe) observeCatalogEnd();
+  }
+  function appendCatalogBatch(limit = CATALOG_BATCH_SIZE) {
+    const results = byId('catalog-results');
+    let remaining = Math.min(limit, catalogTotal - state.catalogLoaded);
+    while (remaining > 0) {
+      const {alphabet, letters} = catalogGroups[catalogGroupIndex];
+      const end = Math.min(letters.length, catalogGroupOffset + remaining);
+      const batch = letters.slice(catalogGroupOffset, end);
+      let grid = byId(`catalog-grid-${alphabet.id}`);
+      if (!grid) {
+        results.insertAdjacentHTML('beforeend', `<section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}"><h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3><ul class="catalog-grid" id="catalog-grid-${esc(alphabet.id)}"></ul></section>`);
+        grid = byId(`catalog-grid-${alphabet.id}`);
+      }
+      grid.insertAdjacentHTML('beforeend', batch.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join(''));
+      remaining -= batch.length;
+      state.catalogLoaded += batch.length;
+      catalogGroupOffset = end;
+      if (end === letters.length) {
+        catalogGroupIndex++;
+        catalogGroupOffset = 0;
+      }
+    }
+    byId('catalog-count').textContent = `Wyświetlono: ${state.catalogLoaded} z ${catalogTotal} wyników (${state.data.letters.length} w bazie)`;
+    byId('catalog-sentinel').hidden = state.catalogLoaded >= catalogTotal;
+  }
+  function observeCatalogEnd() {
+    stopCatalogObserver();
+    const sentinel = byId('catalog-sentinel');
+    if (state.screen !== 'catalog' || !sentinel || state.catalogLoaded >= catalogTotal) return;
+    const observer = new IntersectionObserver(entries => {
+      if (catalogObserver !== observer || state.screen !== 'catalog' || !entries.some(entry => entry.isIntersecting)) return;
+      stopCatalogObserver();
+      appendCatalogBatch();
+      observeCatalogEnd();
+    }, {rootMargin:'0px', threshold:0});
+    catalogObserver = observer;
+    observer.observe(sentinel);
   }
   const glyphVariants = letter => letter.glyph.split(',').map(v => v.trim()).filter(Boolean);
   const unicodeCode = ch => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}`;
@@ -414,7 +462,7 @@
         </div>
       </div>
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>Genealogia znaku</h3>${content}</section>` : ''; })()}
-      ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Podobne znaki</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables.</p>${content}</section>` : ''; })()}
+      ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>Znaki potencjalnie mylące (UTS #39)</h3><p class="decipher-footnote">Podobieństwo według mechanizmu confusables; nie stanowi dowodu pokrewieństwa.</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">Wróć do encyklopedii</button></div>
     `);
     state.currentProfile = id;
@@ -434,11 +482,13 @@
   }
   function backToCatalog() {
     const scroll = state.catalogScroll, id = state.catalogLetter;
-    renderCatalog();
+    renderCatalog(true);
     requestAnimationFrame(() => {
+      if (state.screen !== 'catalog') return;
       const button = view.querySelector(`.catalog-link[data-letter="${id}"]`);
       if (button) button.focus({preventScroll:true});
       window.scrollTo(0,scroll);
+      observeCatalogEnd();
     });
   }
   view.addEventListener('input', e => {
