@@ -199,7 +199,7 @@
   },
   {
     "id": 36,
-    "glyph": "Ǝ, ə",
+    "glyph": "Ǝ, ǝ",
     "name": "Turned E",
     "alphabetId": 1
   },
@@ -247,14 +247,14 @@
   },
   {
     "id": 44,
-    "glyph": "Kʼ, ĸ",
+    "glyph": "ĸ",
     "name": "Kra",
     "alphabetId": 1
   },
   {
     "id": 45,
     "glyph": "Ʀ, ʀ",
-    "name": "Algiz",
+    "name": "Yr (Latin letter)",
     "alphabetId": 1
   },
   {
@@ -307,9 +307,10 @@
   },
   {
     "id": 54,
-    "glyph": "ϴ, θ",
-    "name": "Latin Theta",
-    "alphabetId": 1
+    "glyph": "ϴ",
+    "name": "Capital theta symbol",
+    "alphabetId": 4,
+    "quizEligible": false
   },
   {
     "id": 55,
@@ -577,7 +578,7 @@
   },
   {
     "id": 99,
-    "glyph": "J, j",
+    "glyph": "Ј, ј",
     "name": "Je",
     "alphabetId": 2
   },
@@ -795,133 +796,133 @@
     "id": 135,
     "glyph": "Ԁ, ԁ",
     "name": "Komi De",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 136,
     "glyph": "Ԃ, ԃ",
     "name": "Komi Dje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 137,
     "glyph": "Ꚁ, ꚁ",
     "name": "Dwe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 138,
     "glyph": "Ꚅ, ꚅ",
     "name": "Zhwe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 139,
     "glyph": "Ԅ, ԅ",
     "name": "Komi Zje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 140,
     "glyph": "Ԇ, ԇ",
     "name": "Komi Dzje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 141,
     "glyph": "Ꚉ, ꚉ",
     "name": "Dzze",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 142,
     "glyph": "Ԫ, ԫ",
     "name": "Dzzhe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 143,
     "glyph": "Ꚃ, ꚃ",
     "name": "Dzwe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 144,
     "glyph": "Ꚕ, ꚕ",
     "name": "Hwe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 145,
     "glyph": "Ԉ, ԉ",
     "name": "Komi Lje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 146,
     "glyph": "Ԕ, ԕ",
     "name": "Lha",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 147,
     "glyph": "Ԋ, ԋ",
     "name": "Komi Nje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 148,
     "glyph": "Ԗ, ԗ",
     "name": "Rha",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 149,
     "glyph": "Ԍ, ԍ",
     "name": "Komi Sje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 150,
     "glyph": "Ԏ, ԏ",
     "name": "Komi Tje",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 151,
     "glyph": "Ꚍ, ꚍ",
     "name": "Twe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 152,
     "glyph": "Ꚏ, ꚏ",
     "name": "Tswe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 153,
     "glyph": "Ԭ, ԭ",
     "name": "Dche",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 154,
     "glyph": "Ꚓ, ꚓ",
     "name": "Tche",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 155,
     "glyph": "Ꚗ, ꚗ",
     "name": "Schwe",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 156,
     "glyph": "Ԙ, ԙ",
     "name": "Yae",
-    "alphabetId": 3
+    "alphabetId": 2
   },
   {
     "id": 157,
@@ -1819,8 +1820,8 @@
   },
   {
     "id": 331,
-    "glyph": "ᛋ, ᚴ",
-    "name": "Sygil",
+    "glyph": "ᛋ",
+    "name": "Sygil / Sigel",
     "alphabetId": 9
   },
   {
@@ -2047,7 +2048,7 @@
   },
   {
     "id": 369,
-    "glyph": "ﻩ",
+    "glyph": "ه",
     "name": "Hā",
     "alphabetId": 10
   },
@@ -5732,8 +5733,9 @@
   {
     "id": 1019,
     "glyph": "⠺",
-    "name": "W",
-    "alphabetId": 23
+    "name": "W (duplicate catalogue entry)",
+    "alphabetId": 23,
+    "quizEligible": false
   },
   {
     "id": 1020,
@@ -6038,7 +6040,7 @@
   {
     "id": 1092,
     "glyph": "ܥ",
-    "name": "E",
+    "name": "E / Ayin",
     "alphabetId": 25
   },
   {
@@ -8264,7 +8266,7 @@
   {
     "id": 1455,
     "glyph": "𐌶",
-    "name": "Iuja",
+    "name": "Iuja / Ezec (Z)",
     "alphabetId": 32
   },
   {
@@ -9004,5 +9006,2647 @@
     "alphabetId": 33,
     "catalogCode": "B089",
     "deciphered": false
+  },
+  {
+    "id": 1562,
+    "glyph": "𐡀",
+    "name": "Aleph",
+    "alphabetId": 34
+  },
+  {
+    "id": 1563,
+    "glyph": "𐡁",
+    "name": "Beth",
+    "alphabetId": 34
+  },
+  {
+    "id": 1564,
+    "glyph": "𐡂",
+    "name": "Gimel",
+    "alphabetId": 34
+  },
+  {
+    "id": 1565,
+    "glyph": "𐡃",
+    "name": "Daleth",
+    "alphabetId": 34
+  },
+  {
+    "id": 1566,
+    "glyph": "𐡄",
+    "name": "He",
+    "alphabetId": 34
+  },
+  {
+    "id": 1567,
+    "glyph": "𐡅",
+    "name": "Waw",
+    "alphabetId": 34
+  },
+  {
+    "id": 1568,
+    "glyph": "𐡆",
+    "name": "Zayin",
+    "alphabetId": 34
+  },
+  {
+    "id": 1569,
+    "glyph": "𐡇",
+    "name": "Heth",
+    "alphabetId": 34
+  },
+  {
+    "id": 1570,
+    "glyph": "𐡈",
+    "name": "Teth",
+    "alphabetId": 34
+  },
+  {
+    "id": 1571,
+    "glyph": "𐡉",
+    "name": "Yodh",
+    "alphabetId": 34
+  },
+  {
+    "id": 1572,
+    "glyph": "𐡊",
+    "name": "Kaph",
+    "alphabetId": 34
+  },
+  {
+    "id": 1573,
+    "glyph": "𐡋",
+    "name": "Lamedh",
+    "alphabetId": 34
+  },
+  {
+    "id": 1574,
+    "glyph": "𐡌",
+    "name": "Mem",
+    "alphabetId": 34
+  },
+  {
+    "id": 1575,
+    "glyph": "𐡍",
+    "name": "Nun",
+    "alphabetId": 34
+  },
+  {
+    "id": 1576,
+    "glyph": "𐡎",
+    "name": "Samekh",
+    "alphabetId": 34
+  },
+  {
+    "id": 1577,
+    "glyph": "𐡏",
+    "name": "Ayin",
+    "alphabetId": 34
+  },
+  {
+    "id": 1578,
+    "glyph": "𐡐",
+    "name": "Pe",
+    "alphabetId": 34
+  },
+  {
+    "id": 1579,
+    "glyph": "𐡑",
+    "name": "Sadhe",
+    "alphabetId": 34
+  },
+  {
+    "id": 1580,
+    "glyph": "𐡒",
+    "name": "Qoph",
+    "alphabetId": 34
+  },
+  {
+    "id": 1581,
+    "glyph": "𐡓",
+    "name": "Resh",
+    "alphabetId": 34
+  },
+  {
+    "id": 1582,
+    "glyph": "𐡔",
+    "name": "Shin",
+    "alphabetId": 34
+  },
+  {
+    "id": 1583,
+    "glyph": "𐡕",
+    "name": "Taw",
+    "alphabetId": 34
+  },
+  {
+    "id": 1584,
+    "glyph": "𐢁, 𐢀",
+    "name": "Aleph",
+    "alphabetId": 35
+  },
+  {
+    "id": 1585,
+    "glyph": "𐢃, 𐢂",
+    "name": "Beth",
+    "alphabetId": 35
+  },
+  {
+    "id": 1586,
+    "glyph": "𐢄",
+    "name": "Gimel",
+    "alphabetId": 35
+  },
+  {
+    "id": 1587,
+    "glyph": "𐢅",
+    "name": "Daleth",
+    "alphabetId": 35
+  },
+  {
+    "id": 1588,
+    "glyph": "𐢇, 𐢆",
+    "name": "He",
+    "alphabetId": 35
+  },
+  {
+    "id": 1589,
+    "glyph": "𐢈",
+    "name": "Waw",
+    "alphabetId": 35
+  },
+  {
+    "id": 1590,
+    "glyph": "𐢉",
+    "name": "Zayin",
+    "alphabetId": 35
+  },
+  {
+    "id": 1591,
+    "glyph": "𐢊",
+    "name": "Heth",
+    "alphabetId": 35
+  },
+  {
+    "id": 1592,
+    "glyph": "𐢋",
+    "name": "Teth",
+    "alphabetId": 35
+  },
+  {
+    "id": 1593,
+    "glyph": "𐢍, 𐢌",
+    "name": "Yodh",
+    "alphabetId": 35
+  },
+  {
+    "id": 1594,
+    "glyph": "𐢏, 𐢎",
+    "name": "Kaph",
+    "alphabetId": 35
+  },
+  {
+    "id": 1595,
+    "glyph": "𐢑, 𐢐",
+    "name": "Lamedh",
+    "alphabetId": 35
+  },
+  {
+    "id": 1596,
+    "glyph": "𐢓, 𐢒",
+    "name": "Mem",
+    "alphabetId": 35
+  },
+  {
+    "id": 1597,
+    "glyph": "𐢕, 𐢔",
+    "name": "Nun",
+    "alphabetId": 35
+  },
+  {
+    "id": 1598,
+    "glyph": "𐢖",
+    "name": "Samekh",
+    "alphabetId": 35
+  },
+  {
+    "id": 1599,
+    "glyph": "𐢗",
+    "name": "Ayin",
+    "alphabetId": 35
+  },
+  {
+    "id": 1600,
+    "glyph": "𐢘",
+    "name": "Pe",
+    "alphabetId": 35
+  },
+  {
+    "id": 1601,
+    "glyph": "𐢙",
+    "name": "Sadhe",
+    "alphabetId": 35
+  },
+  {
+    "id": 1602,
+    "glyph": "𐢚",
+    "name": "Qoph",
+    "alphabetId": 35
+  },
+  {
+    "id": 1603,
+    "glyph": "𐢛",
+    "name": "Resh",
+    "alphabetId": 35
+  },
+  {
+    "id": 1604,
+    "glyph": "𐢝, 𐢜",
+    "name": "Shin",
+    "alphabetId": 35
+  },
+  {
+    "id": 1605,
+    "glyph": "𐢞",
+    "name": "Taw",
+    "alphabetId": 35
+  },
+  {
+    "id": 1606,
+    "glyph": "ࠀ",
+    "name": "Alaf",
+    "alphabetId": 43
+  },
+  {
+    "id": 1607,
+    "glyph": "ࠁ",
+    "name": "Bit",
+    "alphabetId": 43
+  },
+  {
+    "id": 1608,
+    "glyph": "ࠂ",
+    "name": "Gaman",
+    "alphabetId": 43
+  },
+  {
+    "id": 1609,
+    "glyph": "ࠃ",
+    "name": "Dalat",
+    "alphabetId": 43
+  },
+  {
+    "id": 1610,
+    "glyph": "ࠄ",
+    "name": "Iy",
+    "alphabetId": 43
+  },
+  {
+    "id": 1611,
+    "glyph": "ࠅ",
+    "name": "Baa",
+    "alphabetId": 43
+  },
+  {
+    "id": 1612,
+    "glyph": "ࠆ",
+    "name": "Zen",
+    "alphabetId": 43
+  },
+  {
+    "id": 1613,
+    "glyph": "ࠇ",
+    "name": "It",
+    "alphabetId": 43
+  },
+  {
+    "id": 1614,
+    "glyph": "ࠈ",
+    "name": "Tit",
+    "alphabetId": 43
+  },
+  {
+    "id": 1615,
+    "glyph": "ࠉ",
+    "name": "Yut",
+    "alphabetId": 43
+  },
+  {
+    "id": 1616,
+    "glyph": "ࠊ",
+    "name": "Kaaf",
+    "alphabetId": 43
+  },
+  {
+    "id": 1617,
+    "glyph": "ࠋ",
+    "name": "Labat",
+    "alphabetId": 43
+  },
+  {
+    "id": 1618,
+    "glyph": "ࠌ",
+    "name": "Mim",
+    "alphabetId": 43
+  },
+  {
+    "id": 1619,
+    "glyph": "ࠍ",
+    "name": "Nun",
+    "alphabetId": 43
+  },
+  {
+    "id": 1620,
+    "glyph": "ࠎ",
+    "name": "Singaat",
+    "alphabetId": 43
+  },
+  {
+    "id": 1621,
+    "glyph": "ࠏ",
+    "name": "In",
+    "alphabetId": 43
+  },
+  {
+    "id": 1622,
+    "glyph": "ࠐ",
+    "name": "Fi",
+    "alphabetId": 43
+  },
+  {
+    "id": 1623,
+    "glyph": "ࠑ",
+    "name": "Tsaadiy",
+    "alphabetId": 43
+  },
+  {
+    "id": 1624,
+    "glyph": "ࠒ",
+    "name": "Quf",
+    "alphabetId": 43
+  },
+  {
+    "id": 1625,
+    "glyph": "ࠓ",
+    "name": "Rish",
+    "alphabetId": 43
+  },
+  {
+    "id": 1626,
+    "glyph": "ࠔ",
+    "name": "Shan",
+    "alphabetId": 43
+  },
+  {
+    "id": 1627,
+    "glyph": "ࠕ",
+    "name": "Taaf",
+    "alphabetId": 43
+  },
+  {
+    "id": 1628,
+    "glyph": "Ⴀ",
+    "name": "Ani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1629,
+    "glyph": "ⴀ",
+    "name": "Ani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1630,
+    "glyph": "Ⴁ",
+    "name": "Bani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1631,
+    "glyph": "ⴁ",
+    "name": "Bani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1632,
+    "glyph": "Ⴂ",
+    "name": "Gani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1633,
+    "glyph": "ⴂ",
+    "name": "Gani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1634,
+    "glyph": "Ⴃ",
+    "name": "Doni",
+    "alphabetId": 40
+  },
+  {
+    "id": 1635,
+    "glyph": "ⴃ",
+    "name": "Doni",
+    "alphabetId": 41
+  },
+  {
+    "id": 1636,
+    "glyph": "Ⴄ",
+    "name": "Eni",
+    "alphabetId": 40
+  },
+  {
+    "id": 1637,
+    "glyph": "ⴄ",
+    "name": "Eni",
+    "alphabetId": 41
+  },
+  {
+    "id": 1638,
+    "glyph": "Ⴅ",
+    "name": "Vini",
+    "alphabetId": 40
+  },
+  {
+    "id": 1639,
+    "glyph": "ⴅ",
+    "name": "Vini",
+    "alphabetId": 41
+  },
+  {
+    "id": 1640,
+    "glyph": "Ⴆ",
+    "name": "Zeni",
+    "alphabetId": 40
+  },
+  {
+    "id": 1641,
+    "glyph": "ⴆ",
+    "name": "Zeni",
+    "alphabetId": 41
+  },
+  {
+    "id": 1642,
+    "glyph": "Ⴇ",
+    "name": "Tani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1643,
+    "glyph": "ⴇ",
+    "name": "Tani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1644,
+    "glyph": "Ⴈ",
+    "name": "Ini",
+    "alphabetId": 40
+  },
+  {
+    "id": 1645,
+    "glyph": "ⴈ",
+    "name": "Ini",
+    "alphabetId": 41
+  },
+  {
+    "id": 1646,
+    "glyph": "Ⴉ",
+    "name": "K'ani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1647,
+    "glyph": "ⴉ",
+    "name": "K'ani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1648,
+    "glyph": "Ⴊ",
+    "name": "Lasi",
+    "alphabetId": 40
+  },
+  {
+    "id": 1649,
+    "glyph": "ⴊ",
+    "name": "Lasi",
+    "alphabetId": 41
+  },
+  {
+    "id": 1650,
+    "glyph": "Ⴋ",
+    "name": "Mani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1651,
+    "glyph": "ⴋ",
+    "name": "Mani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1652,
+    "glyph": "Ⴌ",
+    "name": "Nari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1653,
+    "glyph": "ⴌ",
+    "name": "Nari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1654,
+    "glyph": "Ⴍ",
+    "name": "Oni",
+    "alphabetId": 40
+  },
+  {
+    "id": 1655,
+    "glyph": "ⴍ",
+    "name": "Oni",
+    "alphabetId": 41
+  },
+  {
+    "id": 1656,
+    "glyph": "Ⴎ",
+    "name": "P'ari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1657,
+    "glyph": "ⴎ",
+    "name": "P'ari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1658,
+    "glyph": "Ⴏ",
+    "name": "Zhani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1659,
+    "glyph": "ⴏ",
+    "name": "Zhani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1660,
+    "glyph": "Ⴐ",
+    "name": "Rae",
+    "alphabetId": 40
+  },
+  {
+    "id": 1661,
+    "glyph": "ⴐ",
+    "name": "Rae",
+    "alphabetId": 41
+  },
+  {
+    "id": 1662,
+    "glyph": "Ⴑ",
+    "name": "Sani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1663,
+    "glyph": "ⴑ",
+    "name": "Sani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1664,
+    "glyph": "Ⴒ",
+    "name": "T'ari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1665,
+    "glyph": "ⴒ",
+    "name": "T'ari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1666,
+    "glyph": "Ⴓ",
+    "name": "Uni",
+    "alphabetId": 40
+  },
+  {
+    "id": 1667,
+    "glyph": "ⴓ",
+    "name": "Uni",
+    "alphabetId": 41
+  },
+  {
+    "id": 1668,
+    "glyph": "Ⴔ",
+    "name": "Pari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1669,
+    "glyph": "ⴔ",
+    "name": "Pari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1670,
+    "glyph": "Ⴕ",
+    "name": "Kani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1671,
+    "glyph": "ⴕ",
+    "name": "Kani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1672,
+    "glyph": "Ⴖ",
+    "name": "Ghani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1673,
+    "glyph": "ⴖ",
+    "name": "Ghani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1674,
+    "glyph": "Ⴗ",
+    "name": "Q'ari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1675,
+    "glyph": "ⴗ",
+    "name": "Q'ari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1676,
+    "glyph": "Ⴘ",
+    "name": "Shini",
+    "alphabetId": 40
+  },
+  {
+    "id": 1677,
+    "glyph": "ⴘ",
+    "name": "Shini",
+    "alphabetId": 41
+  },
+  {
+    "id": 1678,
+    "glyph": "Ⴙ",
+    "name": "Chini",
+    "alphabetId": 40
+  },
+  {
+    "id": 1679,
+    "glyph": "ⴙ",
+    "name": "Chini",
+    "alphabetId": 41
+  },
+  {
+    "id": 1680,
+    "glyph": "Ⴚ",
+    "name": "Tsani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1681,
+    "glyph": "ⴚ",
+    "name": "Tsani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1682,
+    "glyph": "Ⴛ",
+    "name": "Dzili",
+    "alphabetId": 40
+  },
+  {
+    "id": 1683,
+    "glyph": "ⴛ",
+    "name": "Dzili",
+    "alphabetId": 41
+  },
+  {
+    "id": 1684,
+    "glyph": "Ⴜ",
+    "name": "Ts'ili",
+    "alphabetId": 40
+  },
+  {
+    "id": 1685,
+    "glyph": "ⴜ",
+    "name": "Ts'ili",
+    "alphabetId": 41
+  },
+  {
+    "id": 1686,
+    "glyph": "Ⴝ",
+    "name": "Ch'ari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1687,
+    "glyph": "ⴝ",
+    "name": "Ch'ari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1688,
+    "glyph": "Ⴞ",
+    "name": "Khani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1689,
+    "glyph": "ⴞ",
+    "name": "Khani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1690,
+    "glyph": "Ⴟ",
+    "name": "Jani",
+    "alphabetId": 40
+  },
+  {
+    "id": 1691,
+    "glyph": "ⴟ",
+    "name": "Jani",
+    "alphabetId": 41
+  },
+  {
+    "id": 1692,
+    "glyph": "Ⴠ",
+    "name": "Hae",
+    "alphabetId": 40
+  },
+  {
+    "id": 1693,
+    "glyph": "ⴠ",
+    "name": "Hae",
+    "alphabetId": 41
+  },
+  {
+    "id": 1694,
+    "glyph": "Ⴡ",
+    "name": "E-merve",
+    "alphabetId": 40
+  },
+  {
+    "id": 1695,
+    "glyph": "ⴡ",
+    "name": "E-merve",
+    "alphabetId": 41
+  },
+  {
+    "id": 1696,
+    "glyph": "Ⴢ",
+    "name": "Iota",
+    "alphabetId": 40
+  },
+  {
+    "id": 1697,
+    "glyph": "ⴢ",
+    "name": "Iota",
+    "alphabetId": 41
+  },
+  {
+    "id": 1698,
+    "glyph": "Ⴣ",
+    "name": "Vie",
+    "alphabetId": 40
+  },
+  {
+    "id": 1699,
+    "glyph": "ⴣ",
+    "name": "Vie",
+    "alphabetId": 41
+  },
+  {
+    "id": 1700,
+    "glyph": "Ⴤ",
+    "name": "Khari",
+    "alphabetId": 40
+  },
+  {
+    "id": 1701,
+    "glyph": "ⴤ",
+    "name": "Khari",
+    "alphabetId": 41
+  },
+  {
+    "id": 1702,
+    "glyph": "Ⴥ",
+    "name": "Hoe",
+    "alphabetId": 40
+  },
+  {
+    "id": 1703,
+    "glyph": "ⴥ",
+    "name": "Hoe",
+    "alphabetId": 41
+  },
+  {
+    "id": 1704,
+    "glyph": "𐩠",
+    "name": "He",
+    "alphabetId": 36
+  },
+  {
+    "id": 1705,
+    "glyph": "𐩡",
+    "name": "Lamedh",
+    "alphabetId": 36
+  },
+  {
+    "id": 1706,
+    "glyph": "𐩢",
+    "name": "Heth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1707,
+    "glyph": "𐩣",
+    "name": "Mem",
+    "alphabetId": 36
+  },
+  {
+    "id": 1708,
+    "glyph": "𐩤",
+    "name": "Qoph",
+    "alphabetId": 36
+  },
+  {
+    "id": 1709,
+    "glyph": "𐩥",
+    "name": "Waw",
+    "alphabetId": 36
+  },
+  {
+    "id": 1710,
+    "glyph": "𐩦",
+    "name": "Shin",
+    "alphabetId": 36
+  },
+  {
+    "id": 1711,
+    "glyph": "𐩧",
+    "name": "Resh",
+    "alphabetId": 36
+  },
+  {
+    "id": 1712,
+    "glyph": "𐩨",
+    "name": "Beth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1713,
+    "glyph": "𐩩",
+    "name": "Taw",
+    "alphabetId": 36
+  },
+  {
+    "id": 1714,
+    "glyph": "𐩪",
+    "name": "Sat",
+    "alphabetId": 36
+  },
+  {
+    "id": 1715,
+    "glyph": "𐩫",
+    "name": "Kaph",
+    "alphabetId": 36
+  },
+  {
+    "id": 1716,
+    "glyph": "𐩬",
+    "name": "Nun",
+    "alphabetId": 36
+  },
+  {
+    "id": 1717,
+    "glyph": "𐩭",
+    "name": "Kheth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1718,
+    "glyph": "𐩮",
+    "name": "Sadhe",
+    "alphabetId": 36
+  },
+  {
+    "id": 1719,
+    "glyph": "𐩯",
+    "name": "Samekh",
+    "alphabetId": 36
+  },
+  {
+    "id": 1720,
+    "glyph": "𐩰",
+    "name": "Fe",
+    "alphabetId": 36
+  },
+  {
+    "id": 1721,
+    "glyph": "𐩱",
+    "name": "Alef",
+    "alphabetId": 36
+  },
+  {
+    "id": 1722,
+    "glyph": "𐩲",
+    "name": "Ayn",
+    "alphabetId": 36
+  },
+  {
+    "id": 1723,
+    "glyph": "𐩳",
+    "name": "Dhadhe",
+    "alphabetId": 36
+  },
+  {
+    "id": 1724,
+    "glyph": "𐩴",
+    "name": "Gimel",
+    "alphabetId": 36
+  },
+  {
+    "id": 1725,
+    "glyph": "𐩵",
+    "name": "Daleth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1726,
+    "glyph": "𐩶",
+    "name": "Ghayn",
+    "alphabetId": 36
+  },
+  {
+    "id": 1727,
+    "glyph": "𐩷",
+    "name": "Teth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1728,
+    "glyph": "𐩸",
+    "name": "Zayn",
+    "alphabetId": 36
+  },
+  {
+    "id": 1729,
+    "glyph": "𐩹",
+    "name": "Dhaleth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1730,
+    "glyph": "𐩺",
+    "name": "Yodh",
+    "alphabetId": 36
+  },
+  {
+    "id": 1731,
+    "glyph": "𐩻",
+    "name": "Thaw",
+    "alphabetId": 36
+  },
+  {
+    "id": 1732,
+    "glyph": "𐩼",
+    "name": "Theth",
+    "alphabetId": 36
+  },
+  {
+    "id": 1733,
+    "glyph": "𑀅",
+    "name": "A",
+    "alphabetId": 37
+  },
+  {
+    "id": 1734,
+    "glyph": "𑀆",
+    "name": "Aa",
+    "alphabetId": 37
+  },
+  {
+    "id": 1735,
+    "glyph": "𑀇",
+    "name": "I",
+    "alphabetId": 37
+  },
+  {
+    "id": 1736,
+    "glyph": "𑀈",
+    "name": "Ii",
+    "alphabetId": 37
+  },
+  {
+    "id": 1737,
+    "glyph": "𑀉",
+    "name": "U",
+    "alphabetId": 37
+  },
+  {
+    "id": 1738,
+    "glyph": "𑀊",
+    "name": "Uu",
+    "alphabetId": 37
+  },
+  {
+    "id": 1739,
+    "glyph": "𑀋",
+    "name": "Vocalic R",
+    "alphabetId": 37
+  },
+  {
+    "id": 1740,
+    "glyph": "𑀌",
+    "name": "Vocalic Rr",
+    "alphabetId": 37
+  },
+  {
+    "id": 1741,
+    "glyph": "𑀍",
+    "name": "Vocalic L",
+    "alphabetId": 37
+  },
+  {
+    "id": 1742,
+    "glyph": "𑀎",
+    "name": "Vocalic Ll",
+    "alphabetId": 37
+  },
+  {
+    "id": 1743,
+    "glyph": "𑀏",
+    "name": "E",
+    "alphabetId": 37
+  },
+  {
+    "id": 1744,
+    "glyph": "𑀐",
+    "name": "Ai",
+    "alphabetId": 37
+  },
+  {
+    "id": 1745,
+    "glyph": "𑀑",
+    "name": "O",
+    "alphabetId": 37
+  },
+  {
+    "id": 1746,
+    "glyph": "𑀒",
+    "name": "Au",
+    "alphabetId": 37
+  },
+  {
+    "id": 1747,
+    "glyph": "𑀓",
+    "name": "Ka",
+    "alphabetId": 37
+  },
+  {
+    "id": 1748,
+    "glyph": "𑀔",
+    "name": "Kha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1749,
+    "glyph": "𑀕",
+    "name": "Ga",
+    "alphabetId": 37
+  },
+  {
+    "id": 1750,
+    "glyph": "𑀖",
+    "name": "Gha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1751,
+    "glyph": "𑀗",
+    "name": "Nga",
+    "alphabetId": 37
+  },
+  {
+    "id": 1752,
+    "glyph": "𑀘",
+    "name": "Ca",
+    "alphabetId": 37
+  },
+  {
+    "id": 1753,
+    "glyph": "𑀙",
+    "name": "Cha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1754,
+    "glyph": "𑀚",
+    "name": "Ja",
+    "alphabetId": 37
+  },
+  {
+    "id": 1755,
+    "glyph": "𑀛",
+    "name": "Jha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1756,
+    "glyph": "𑀜",
+    "name": "Nya",
+    "alphabetId": 37
+  },
+  {
+    "id": 1757,
+    "glyph": "𑀝",
+    "name": "Tta",
+    "alphabetId": 37
+  },
+  {
+    "id": 1758,
+    "glyph": "𑀞",
+    "name": "Ttha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1759,
+    "glyph": "𑀟",
+    "name": "Dda",
+    "alphabetId": 37
+  },
+  {
+    "id": 1760,
+    "glyph": "𑀠",
+    "name": "Ddha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1761,
+    "glyph": "𑀡",
+    "name": "Nna",
+    "alphabetId": 37
+  },
+  {
+    "id": 1762,
+    "glyph": "𑀢",
+    "name": "Ta",
+    "alphabetId": 37
+  },
+  {
+    "id": 1763,
+    "glyph": "𑀣",
+    "name": "Tha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1764,
+    "glyph": "𑀤",
+    "name": "Da",
+    "alphabetId": 37
+  },
+  {
+    "id": 1765,
+    "glyph": "𑀥",
+    "name": "Dha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1766,
+    "glyph": "𑀦",
+    "name": "Na",
+    "alphabetId": 37
+  },
+  {
+    "id": 1767,
+    "glyph": "𑀧",
+    "name": "Pa",
+    "alphabetId": 37
+  },
+  {
+    "id": 1768,
+    "glyph": "𑀨",
+    "name": "Pha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1769,
+    "glyph": "𑀩",
+    "name": "Ba",
+    "alphabetId": 37
+  },
+  {
+    "id": 1770,
+    "glyph": "𑀪",
+    "name": "Bha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1771,
+    "glyph": "𑀫",
+    "name": "Ma",
+    "alphabetId": 37
+  },
+  {
+    "id": 1772,
+    "glyph": "𑀬",
+    "name": "Ya",
+    "alphabetId": 37
+  },
+  {
+    "id": 1773,
+    "glyph": "𑀭",
+    "name": "Ra",
+    "alphabetId": 37
+  },
+  {
+    "id": 1774,
+    "glyph": "𑀮",
+    "name": "La",
+    "alphabetId": 37
+  },
+  {
+    "id": 1775,
+    "glyph": "𑀯",
+    "name": "Va",
+    "alphabetId": 37
+  },
+  {
+    "id": 1776,
+    "glyph": "𑀰",
+    "name": "Sha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1777,
+    "glyph": "𑀱",
+    "name": "Ssa",
+    "alphabetId": 37
+  },
+  {
+    "id": 1778,
+    "glyph": "𑀲",
+    "name": "Sa",
+    "alphabetId": 37
+  },
+  {
+    "id": 1779,
+    "glyph": "𑀳",
+    "name": "Ha",
+    "alphabetId": 37
+  },
+  {
+    "id": 1780,
+    "glyph": "𑀴",
+    "name": "Lla",
+    "alphabetId": 37
+  },
+  {
+    "id": 1781,
+    "glyph": "ក",
+    "name": "Ka",
+    "alphabetId": 42
+  },
+  {
+    "id": 1782,
+    "glyph": "ខ",
+    "name": "Kha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1783,
+    "glyph": "គ",
+    "name": "Ko",
+    "alphabetId": 42
+  },
+  {
+    "id": 1784,
+    "glyph": "ឃ",
+    "name": "Kho",
+    "alphabetId": 42
+  },
+  {
+    "id": 1785,
+    "glyph": "ង",
+    "name": "Ngo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1786,
+    "glyph": "ច",
+    "name": "Ca",
+    "alphabetId": 42
+  },
+  {
+    "id": 1787,
+    "glyph": "ឆ",
+    "name": "Cha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1788,
+    "glyph": "ជ",
+    "name": "Co",
+    "alphabetId": 42
+  },
+  {
+    "id": 1789,
+    "glyph": "ឈ",
+    "name": "Cho",
+    "alphabetId": 42
+  },
+  {
+    "id": 1790,
+    "glyph": "ញ",
+    "name": "Nyo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1791,
+    "glyph": "ដ",
+    "name": "Da",
+    "alphabetId": 42
+  },
+  {
+    "id": 1792,
+    "glyph": "ឋ",
+    "name": "Ttha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1793,
+    "glyph": "ឌ",
+    "name": "Do",
+    "alphabetId": 42
+  },
+  {
+    "id": 1794,
+    "glyph": "ឍ",
+    "name": "Ttho",
+    "alphabetId": 42
+  },
+  {
+    "id": 1795,
+    "glyph": "ណ",
+    "name": "Nno",
+    "alphabetId": 42
+  },
+  {
+    "id": 1796,
+    "glyph": "ត",
+    "name": "Ta",
+    "alphabetId": 42
+  },
+  {
+    "id": 1797,
+    "glyph": "ថ",
+    "name": "Tha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1798,
+    "glyph": "ទ",
+    "name": "To",
+    "alphabetId": 42
+  },
+  {
+    "id": 1799,
+    "glyph": "ធ",
+    "name": "Tho",
+    "alphabetId": 42
+  },
+  {
+    "id": 1800,
+    "glyph": "ន",
+    "name": "No",
+    "alphabetId": 42
+  },
+  {
+    "id": 1801,
+    "glyph": "ប",
+    "name": "Ba",
+    "alphabetId": 42
+  },
+  {
+    "id": 1802,
+    "glyph": "ផ",
+    "name": "Pha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1803,
+    "glyph": "ព",
+    "name": "Po",
+    "alphabetId": 42
+  },
+  {
+    "id": 1804,
+    "glyph": "ភ",
+    "name": "Pho",
+    "alphabetId": 42
+  },
+  {
+    "id": 1805,
+    "glyph": "ម",
+    "name": "Mo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1806,
+    "glyph": "យ",
+    "name": "Yo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1807,
+    "glyph": "រ",
+    "name": "Ro",
+    "alphabetId": 42
+  },
+  {
+    "id": 1808,
+    "glyph": "ល",
+    "name": "Lo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1809,
+    "glyph": "វ",
+    "name": "Vo",
+    "alphabetId": 42
+  },
+  {
+    "id": 1810,
+    "glyph": "ឝ",
+    "name": "Sha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1811,
+    "glyph": "ឞ",
+    "name": "Sso",
+    "alphabetId": 42
+  },
+  {
+    "id": 1812,
+    "glyph": "ស",
+    "name": "Sa",
+    "alphabetId": 42
+  },
+  {
+    "id": 1813,
+    "glyph": "ហ",
+    "name": "Ha",
+    "alphabetId": 42
+  },
+  {
+    "id": 1814,
+    "glyph": "ឡ",
+    "name": "La",
+    "alphabetId": 42
+  },
+  {
+    "id": 1815,
+    "glyph": "អ",
+    "name": "Qa",
+    "alphabetId": 42
+  },
+  {
+    "id": 1816,
+    "glyph": "安",
+    "name": "Han U+5B89",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1817,
+    "glyph": "以",
+    "name": "Han U+4EE5",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1818,
+    "glyph": "宇",
+    "name": "Han U+5B87",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1819,
+    "glyph": "衣",
+    "name": "Han U+8863",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1820,
+    "glyph": "於",
+    "name": "Han U+65BC",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1821,
+    "glyph": "加",
+    "name": "Han U+52A0",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1822,
+    "glyph": "幾",
+    "name": "Han U+5E7E",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1823,
+    "glyph": "久",
+    "name": "Han U+4E45",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1824,
+    "glyph": "計",
+    "name": "Han U+8A08",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1825,
+    "glyph": "己",
+    "name": "Han U+5DF1",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1826,
+    "glyph": "左",
+    "name": "Han U+5DE6",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1827,
+    "glyph": "之",
+    "name": "Han U+4E4B",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1828,
+    "glyph": "寸",
+    "name": "Han U+5BF8",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1829,
+    "glyph": "世",
+    "name": "Han U+4E16",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1830,
+    "glyph": "曽",
+    "name": "Han U+66FD",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1831,
+    "glyph": "太",
+    "name": "Han U+592A",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1832,
+    "glyph": "知",
+    "name": "Han U+77E5",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1833,
+    "glyph": "天",
+    "name": "Han U+5929",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1834,
+    "glyph": "止",
+    "name": "Han U+6B62",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1835,
+    "glyph": "奈",
+    "name": "Han U+5948",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1836,
+    "glyph": "仁",
+    "name": "Han U+4EC1",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1837,
+    "glyph": "奴",
+    "name": "Han U+5974",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1838,
+    "glyph": "祢",
+    "name": "Han U+7962",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1839,
+    "glyph": "乃",
+    "name": "Han U+4E43",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1840,
+    "glyph": "波",
+    "name": "Han U+6CE2",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1841,
+    "glyph": "比",
+    "name": "Han U+6BD4",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1842,
+    "glyph": "不",
+    "name": "Han U+4E0D",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1843,
+    "glyph": "部",
+    "name": "Han U+90E8",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1844,
+    "glyph": "保",
+    "name": "Han U+4FDD",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1845,
+    "glyph": "末",
+    "name": "Han U+672B",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1846,
+    "glyph": "美",
+    "name": "Han U+7F8E",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1847,
+    "glyph": "武",
+    "name": "Han U+6B66",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1848,
+    "glyph": "女",
+    "name": "Han U+5973",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1849,
+    "glyph": "毛",
+    "name": "Han U+6BDB",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1850,
+    "glyph": "也",
+    "name": "Han U+4E5F",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1851,
+    "glyph": "由",
+    "name": "Han U+7531",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1852,
+    "glyph": "與",
+    "name": "Han U+8207",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1853,
+    "glyph": "良",
+    "name": "Han U+826F",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1854,
+    "glyph": "利",
+    "name": "Han U+5229",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1855,
+    "glyph": "留",
+    "name": "Han U+7559",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1856,
+    "glyph": "礼",
+    "name": "Han U+793C",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1857,
+    "glyph": "呂",
+    "name": "Han U+5442",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1858,
+    "glyph": "和",
+    "name": "Han U+548C",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1859,
+    "glyph": "遠",
+    "name": "Han U+9060",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1860,
+    "glyph": "无",
+    "name": "Han U+65E0",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1861,
+    "glyph": "阿",
+    "name": "Han U+963F",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1862,
+    "glyph": "伊",
+    "name": "Han U+4F0A",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1863,
+    "glyph": "江",
+    "name": "Han U+6C5F",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1864,
+    "glyph": "介",
+    "name": "Han U+4ECB",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1865,
+    "glyph": "須",
+    "name": "Han U+9808",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1866,
+    "glyph": "多",
+    "name": "Han U+591A",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1867,
+    "glyph": "千",
+    "name": "Han U+5343",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1868,
+    "glyph": "二",
+    "name": "Han U+4E8C",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1869,
+    "glyph": "八",
+    "name": "Han U+516B",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1870,
+    "glyph": "三",
+    "name": "Han U+4E09",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1871,
+    "glyph": "牟",
+    "name": "Han U+725F",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1872,
+    "glyph": "流",
+    "name": "Han U+6D41",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1873,
+    "glyph": "乎",
+    "name": "Han U+4E4E",
+    "alphabetId": 38,
+    "quizEligible": false
+  },
+  {
+    "id": 1874,
+    "glyph": "𐘇",
+    "name": "AB008",
+    "alphabetId": 39,
+    "catalogCode": "AB008",
+    "deciphered": false
+  },
+  {
+    "id": 1875,
+    "glyph": "𐘡",
+    "name": "AB038",
+    "alphabetId": 39,
+    "catalogCode": "AB038",
+    "deciphered": false
+  },
+  {
+    "id": 1876,
+    "glyph": "𐘚",
+    "name": "AB028",
+    "alphabetId": 39,
+    "catalogCode": "AB028",
+    "deciphered": false
+  },
+  {
+    "id": 1877,
+    "glyph": "𐘵",
+    "name": "AB061",
+    "alphabetId": 39,
+    "catalogCode": "AB061",
+    "deciphered": false
+  },
+  {
+    "id": 1878,
+    "glyph": "𐘉",
+    "name": "AB010",
+    "alphabetId": 39,
+    "catalogCode": "AB010",
+    "deciphered": false
+  },
+  {
+    "id": 1879,
+    "glyph": "𐘀",
+    "name": "AB001",
+    "alphabetId": 39,
+    "catalogCode": "AB001",
+    "deciphered": false
+  },
+  {
+    "id": 1880,
+    "glyph": "𐘦",
+    "name": "AB045",
+    "alphabetId": 39,
+    "catalogCode": "AB045",
+    "deciphered": false
+  },
+  {
+    "id": 1881,
+    "glyph": "𐘆",
+    "name": "AB007",
+    "alphabetId": 39,
+    "catalogCode": "AB007",
+    "deciphered": false
+  },
+  {
+    "id": 1882,
+    "glyph": "𐘬",
+    "name": "AB051",
+    "alphabetId": 39,
+    "catalogCode": "AB051",
+    "deciphered": false
+  },
+  {
+    "id": 1883,
+    "glyph": "𐘱",
+    "name": "AB057",
+    "alphabetId": 39,
+    "catalogCode": "AB057",
+    "deciphered": false
+  },
+  {
+    "id": 1884,
+    "glyph": "𐘧",
+    "name": "AB046",
+    "alphabetId": 39,
+    "catalogCode": "AB046",
+    "deciphered": false
+  },
+  {
+    "id": 1885,
+    "glyph": "𐘶",
+    "name": "AB065",
+    "alphabetId": 39,
+    "catalogCode": "AB065",
+    "deciphered": false
+  },
+  {
+    "id": 1886,
+    "glyph": "𐘾",
+    "name": "AB077",
+    "alphabetId": 39,
+    "catalogCode": "AB077",
+    "deciphered": false
+  },
+  {
+    "id": 1887,
+    "glyph": "𐘥",
+    "name": "AB044",
+    "alphabetId": 39,
+    "catalogCode": "AB044",
+    "deciphered": false
+  },
+  {
+    "id": 1888,
+    "glyph": "𐘸",
+    "name": "AB067",
+    "alphabetId": 39,
+    "catalogCode": "AB067",
+    "deciphered": false
+  },
+  {
+    "id": 1889,
+    "glyph": "𐘺",
+    "name": "AB070",
+    "alphabetId": 39,
+    "catalogCode": "AB070",
+    "deciphered": false
+  },
+  {
+    "id": 1890,
+    "glyph": "𐙂",
+    "name": "AB081",
+    "alphabetId": 39,
+    "catalogCode": "AB081",
+    "deciphered": false
+  },
+  {
+    "id": 1891,
+    "glyph": "𐙁",
+    "name": "AB080",
+    "alphabetId": 39,
+    "catalogCode": "AB080",
+    "deciphered": false
+  },
+  {
+    "id": 1892,
+    "glyph": "𐘋",
+    "name": "AB013",
+    "alphabetId": 39,
+    "catalogCode": "AB013",
+    "deciphered": false
+  },
+  {
+    "id": 1893,
+    "glyph": "𐘻",
+    "name": "AB073",
+    "alphabetId": 39,
+    "catalogCode": "AB073",
+    "deciphered": false
+  },
+  {
+    "id": 1894,
+    "glyph": "𐘕",
+    "name": "AB023",
+    "alphabetId": 39,
+    "catalogCode": "AB023",
+    "deciphered": false
+  },
+  {
+    "id": 1895,
+    "glyph": "𐘅",
+    "name": "AB006",
+    "alphabetId": 39,
+    "catalogCode": "AB006",
+    "deciphered": false
+  },
+  {
+    "id": 1896,
+    "glyph": "𐘗",
+    "name": "AB024",
+    "alphabetId": 39,
+    "catalogCode": "AB024",
+    "deciphered": false
+  },
+  {
+    "id": 1897,
+    "glyph": "𐘝",
+    "name": "AB030",
+    "alphabetId": 39,
+    "catalogCode": "AB030",
+    "deciphered": false
+  },
+  {
+    "id": 1898,
+    "glyph": "𐘯",
+    "name": "AB055",
+    "alphabetId": 39,
+    "catalogCode": "AB055",
+    "deciphered": false
+  },
+  {
+    "id": 1899,
+    "glyph": "𐘂",
+    "name": "AB003",
+    "alphabetId": 39,
+    "catalogCode": "AB003",
+    "deciphered": false
+  },
+  {
+    "id": 1900,
+    "glyph": "𐘢",
+    "name": "AB039",
+    "alphabetId": 39,
+    "catalogCode": "AB039",
+    "deciphered": false
+  },
+  {
+    "id": 1901,
+    "glyph": "𐘊",
+    "name": "AB011",
+    "alphabetId": 39,
+    "catalogCode": "AB011",
+    "deciphered": false
+  },
+  {
+    "id": 1902,
+    "glyph": "𐘫",
+    "name": "AB050",
+    "alphabetId": 39,
+    "catalogCode": "AB050",
+    "deciphered": false
+  },
+  {
+    "id": 1903,
+    "glyph": "𐘌",
+    "name": "AB016",
+    "alphabetId": 39,
+    "catalogCode": "AB016",
+    "deciphered": false
+  },
+  {
+    "id": 1904,
+    "glyph": "𐘿",
+    "name": "AB078",
+    "alphabetId": 39,
+    "catalogCode": "AB078",
+    "deciphered": false
+  },
+  {
+    "id": 1905,
+    "glyph": "𐘏",
+    "name": "AB021",
+    "alphabetId": 39,
+    "catalogCode": "AB021",
+    "deciphered": false
+  },
+  {
+    "id": 1906,
+    "glyph": "𐘴",
+    "name": "AB060",
+    "alphabetId": 39,
+    "catalogCode": "AB060",
+    "deciphered": false
+  },
+  {
+    "id": 1907,
+    "glyph": "𐘙",
+    "name": "AB027",
+    "alphabetId": 39,
+    "catalogCode": "AB027",
+    "deciphered": false
+  },
+  {
+    "id": 1908,
+    "glyph": "𐘭",
+    "name": "AB053",
+    "alphabetId": 39,
+    "catalogCode": "AB053",
+    "deciphered": false
+  },
+  {
+    "id": 1909,
+    "glyph": "𐘁",
+    "name": "AB002",
+    "alphabetId": 39,
+    "catalogCode": "AB002",
+    "deciphered": false
+  },
+  {
+    "id": 1910,
+    "glyph": "𐘘",
+    "name": "AB026",
+    "alphabetId": 39,
+    "catalogCode": "AB026",
+    "deciphered": false
+  },
+  {
+    "id": 1911,
+    "glyph": "𐘞",
+    "name": "AB031",
+    "alphabetId": 39,
+    "catalogCode": "AB031",
+    "deciphered": false
+  },
+  {
+    "id": 1912,
+    "glyph": "𐘈",
+    "name": "AB009",
+    "alphabetId": 39,
+    "catalogCode": "AB009",
+    "deciphered": false
+  },
+  {
+    "id": 1913,
+    "glyph": "𐘤",
+    "name": "AB041",
+    "alphabetId": 39,
+    "catalogCode": "AB041",
+    "deciphered": false
+  },
+  {
+    "id": 1914,
+    "glyph": "𐘲",
+    "name": "AB058",
+    "alphabetId": 39,
+    "catalogCode": "AB058",
+    "deciphered": false
+  },
+  {
+    "id": 1915,
+    "glyph": "𐘳",
+    "name": "AB059",
+    "alphabetId": 39,
+    "catalogCode": "AB059",
+    "deciphered": false
+  },
+  {
+    "id": 1916,
+    "glyph": "𐘃",
+    "name": "AB004",
+    "alphabetId": 39,
+    "catalogCode": "AB004",
+    "deciphered": false
+  },
+  {
+    "id": 1917,
+    "glyph": "𐘠",
+    "name": "AB037",
+    "alphabetId": 39,
+    "catalogCode": "AB037",
+    "deciphered": false
+  },
+  {
+    "id": 1918,
+    "glyph": "𐘄",
+    "name": "AB005",
+    "alphabetId": 39,
+    "catalogCode": "AB005",
+    "deciphered": false
+  },
+  {
+    "id": 1919,
+    "glyph": "𐘹",
+    "name": "AB069",
+    "alphabetId": 39,
+    "catalogCode": "AB069",
+    "deciphered": false
+  },
+  {
+    "id": 1920,
+    "glyph": "𐘮",
+    "name": "AB054",
+    "alphabetId": 39,
+    "catalogCode": "AB054",
+    "deciphered": false
+  },
+  {
+    "id": 1921,
+    "glyph": "𐘣",
+    "name": "AB040",
+    "alphabetId": 39,
+    "catalogCode": "AB040",
+    "deciphered": false
+  },
+  {
+    "id": 1922,
+    "glyph": "𐘍",
+    "name": "AB017",
+    "alphabetId": 39,
+    "catalogCode": "AB017",
+    "deciphered": false
+  },
+  {
+    "id": 1923,
+    "glyph": "𐘼",
+    "name": "AB074",
+    "alphabetId": 39,
+    "catalogCode": "AB074",
+    "deciphered": false
+  },
+  {
+    "id": 1924,
+    "glyph": "𐘎",
+    "name": "AB020",
+    "alphabetId": 39,
+    "catalogCode": "AB020",
+    "deciphered": false
+  },
+  {
+    "id": 1925,
+    "glyph": "𐙄",
+    "name": "AB085",
+    "alphabetId": 39,
+    "catalogCode": "AB085",
+    "deciphered": false
+  },
+  {
+    "id": 1926,
+    "glyph": "𐘩",
+    "name": "AB048",
+    "alphabetId": 39,
+    "catalogCode": "AB048",
+    "deciphered": false
+  },
+  {
+    "id": 1927,
+    "glyph": "𐘜",
+    "name": "AB029",
+    "alphabetId": 39,
+    "catalogCode": "AB029",
+    "deciphered": false
+  },
+  {
+    "id": 1928,
+    "glyph": "𐘽",
+    "name": "AB076",
+    "alphabetId": 39,
+    "catalogCode": "AB076",
+    "deciphered": false
+  },
+  {
+    "id": 1929,
+    "glyph": "𐘷",
+    "name": "AB066",
+    "alphabetId": 39,
+    "catalogCode": "AB066",
+    "deciphered": false
+  },
+  {
+    "id": 1930,
+    "glyph": "𐙆",
+    "name": "AB087",
+    "alphabetId": 39,
+    "catalogCode": "AB087",
+    "deciphered": false
+  },
+  {
+    "id": 1931,
+    "glyph": "𐘒",
+    "name": "AB022",
+    "alphabetId": 39,
+    "catalogCode": "AB022",
+    "deciphered": false
+  },
+  {
+    "id": 1932,
+    "glyph": "𐘟",
+    "name": "AB034",
+    "alphabetId": 39,
+    "catalogCode": "AB034",
+    "deciphered": false
+  },
+  {
+    "id": 1933,
+    "glyph": "𐘨",
+    "name": "AB047",
+    "alphabetId": 39,
+    "catalogCode": "AB047",
+    "deciphered": false
+  },
+  {
+    "id": 1934,
+    "glyph": "𐘪",
+    "name": "AB049",
+    "alphabetId": 39,
+    "catalogCode": "AB049",
+    "deciphered": false
+  },
+  {
+    "id": 1935,
+    "glyph": "𐘰",
+    "name": "AB056",
+    "alphabetId": 39,
+    "catalogCode": "AB056",
+    "deciphered": false
+  },
+  {
+    "id": 1936,
+    "glyph": "𐙀",
+    "name": "AB079",
+    "alphabetId": 39,
+    "catalogCode": "AB079",
+    "deciphered": false
+  },
+  {
+    "id": 1937,
+    "glyph": "𐙃",
+    "name": "AB082",
+    "alphabetId": 39,
+    "catalogCode": "AB082",
+    "deciphered": false
+  },
+  {
+    "id": 1938,
+    "glyph": "𐙅",
+    "name": "AB086",
+    "alphabetId": 39,
+    "catalogCode": "AB086",
+    "deciphered": false
+  },
+  {
+    "id": 1939,
+    "glyph": "Ⲁ, ⲁ",
+    "name": "Alfa",
+    "alphabetId": 44
+  },
+  {
+    "id": 1940,
+    "glyph": "Ⲃ, ⲃ",
+    "name": "Vida",
+    "alphabetId": 44
+  },
+  {
+    "id": 1941,
+    "glyph": "Ⲅ, ⲅ",
+    "name": "Gamma",
+    "alphabetId": 44
+  },
+  {
+    "id": 1942,
+    "glyph": "Ⲇ, ⲇ",
+    "name": "Dalda",
+    "alphabetId": 44
+  },
+  {
+    "id": 1943,
+    "glyph": "Ⲉ, ⲉ",
+    "name": "Eie",
+    "alphabetId": 44
+  },
+  {
+    "id": 1944,
+    "glyph": "Ⲍ, ⲍ",
+    "name": "Zata",
+    "alphabetId": 44
+  },
+  {
+    "id": 1945,
+    "glyph": "Ⲏ, ⲏ",
+    "name": "Hate",
+    "alphabetId": 44
+  },
+  {
+    "id": 1946,
+    "glyph": "Ⲑ, ⲑ",
+    "name": "Thethe",
+    "alphabetId": 44
+  },
+  {
+    "id": 1947,
+    "glyph": "Ⲓ, ⲓ",
+    "name": "Iauda",
+    "alphabetId": 44
+  },
+  {
+    "id": 1948,
+    "glyph": "Ⲕ, ⲕ",
+    "name": "Kapa",
+    "alphabetId": 44
+  },
+  {
+    "id": 1949,
+    "glyph": "Ⲗ, ⲗ",
+    "name": "Laula",
+    "alphabetId": 44
+  },
+  {
+    "id": 1950,
+    "glyph": "Ⲙ, ⲙ",
+    "name": "Mi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1951,
+    "glyph": "Ⲛ, ⲛ",
+    "name": "Ni",
+    "alphabetId": 44
+  },
+  {
+    "id": 1952,
+    "glyph": "Ⲝ, ⲝ",
+    "name": "Ksi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1953,
+    "glyph": "Ⲟ, ⲟ",
+    "name": "O",
+    "alphabetId": 44
+  },
+  {
+    "id": 1954,
+    "glyph": "Ⲡ, ⲡ",
+    "name": "Pi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1955,
+    "glyph": "Ⲣ, ⲣ",
+    "name": "Ro",
+    "alphabetId": 44
+  },
+  {
+    "id": 1956,
+    "glyph": "Ⲥ, ⲥ",
+    "name": "Sima",
+    "alphabetId": 44
+  },
+  {
+    "id": 1957,
+    "glyph": "Ⲧ, ⲧ",
+    "name": "Tau",
+    "alphabetId": 44
+  },
+  {
+    "id": 1958,
+    "glyph": "Ⲩ, ⲩ",
+    "name": "Ua",
+    "alphabetId": 44
+  },
+  {
+    "id": 1959,
+    "glyph": "Ⲫ, ⲫ",
+    "name": "Fi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1960,
+    "glyph": "Ⲭ, ⲭ",
+    "name": "Khi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1961,
+    "glyph": "Ⲯ, ⲯ",
+    "name": "Psi",
+    "alphabetId": 44
+  },
+  {
+    "id": 1962,
+    "glyph": "Ⲱ, ⲱ",
+    "name": "Oou",
+    "alphabetId": 44
+  },
+  {
+    "id": 1963,
+    "glyph": "Ⲋ, ⲋ",
+    "name": "Sou",
+    "alphabetId": 44
+  },
+  {
+    "id": 1964,
+    "glyph": "Ϣ, ϣ",
+    "name": "Shei",
+    "alphabetId": 44
+  },
+  {
+    "id": 1965,
+    "glyph": "Ϥ, ϥ",
+    "name": "Fei",
+    "alphabetId": 44
+  },
+  {
+    "id": 1966,
+    "glyph": "Ϧ, ϧ",
+    "name": "Khei",
+    "alphabetId": 44
+  },
+  {
+    "id": 1967,
+    "glyph": "Ϩ, ϩ",
+    "name": "Hori",
+    "alphabetId": 44
+  },
+  {
+    "id": 1968,
+    "glyph": "Ϫ, ϫ",
+    "name": "Gangia",
+    "alphabetId": 44
+  },
+  {
+    "id": 1969,
+    "glyph": "Ϭ, ϭ",
+    "name": "Shima",
+    "alphabetId": 44
+  },
+  {
+    "id": 1970,
+    "glyph": "Ϯ, ϯ",
+    "name": "Dei",
+    "alphabetId": 44
   }
 ]
