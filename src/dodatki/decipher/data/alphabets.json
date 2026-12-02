@@ -178,5 +178,17 @@
   {
     "id": 21,
     "name": "Tifinagh"
+  },
+  {
+    "id": 49,
+    "name": "Man’yōgana"
+  },
+  {
+    "id": 50,
+    "name": "Moose Cree Syllabics"
+  },
+  {
+    "id": 51,
+    "name": "American Morse"
   }
 ]

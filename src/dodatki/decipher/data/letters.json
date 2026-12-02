@@ -12512,5 +12512,756 @@
     "name": "Quail chick abbreviation",
     "alphabetId": 27,
     "catalogCode": "Z007"
+  },
+  {
+    "id": 2193,
+    "glyph": "安",
+    "name": "A",
+    "alphabetId": 49
+  },
+  {
+    "id": 2194,
+    "glyph": "以",
+    "name": "I",
+    "alphabetId": 49
+  },
+  {
+    "id": 2195,
+    "glyph": "宇",
+    "name": "U",
+    "alphabetId": 49
+  },
+  {
+    "id": 2196,
+    "glyph": "衣",
+    "name": "E",
+    "alphabetId": 49
+  },
+  {
+    "id": 2197,
+    "glyph": "於",
+    "name": "O",
+    "alphabetId": 49
+  },
+  {
+    "id": 2198,
+    "glyph": "加",
+    "name": "Ka",
+    "alphabetId": 49
+  },
+  {
+    "id": 2199,
+    "glyph": "幾",
+    "name": "Ki",
+    "alphabetId": 49
+  },
+  {
+    "id": 2200,
+    "glyph": "久",
+    "name": "Ku",
+    "alphabetId": 49
+  },
+  {
+    "id": 2201,
+    "glyph": "計",
+    "name": "Ke",
+    "alphabetId": 49
+  },
+  {
+    "id": 2202,
+    "glyph": "己",
+    "name": "Ko",
+    "alphabetId": 49
+  },
+  {
+    "id": 2203,
+    "glyph": "左",
+    "name": "Sa",
+    "alphabetId": 49
+  },
+  {
+    "id": 2204,
+    "glyph": "之",
+    "name": "Shi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2205,
+    "glyph": "寸",
+    "name": "Su",
+    "alphabetId": 49
+  },
+  {
+    "id": 2206,
+    "glyph": "世",
+    "name": "Se",
+    "alphabetId": 49
+  },
+  {
+    "id": 2207,
+    "glyph": "曾",
+    "name": "So",
+    "alphabetId": 49
+  },
+  {
+    "id": 2208,
+    "glyph": "太",
+    "name": "Ta",
+    "alphabetId": 49
+  },
+  {
+    "id": 2209,
+    "glyph": "知",
+    "name": "Chi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2210,
+    "glyph": "天",
+    "name": "Te",
+    "alphabetId": 49
+  },
+  {
+    "id": 2211,
+    "glyph": "止",
+    "name": "To",
+    "alphabetId": 49
+  },
+  {
+    "id": 2212,
+    "glyph": "奈",
+    "name": "Na",
+    "alphabetId": 49
+  },
+  {
+    "id": 2213,
+    "glyph": "仁",
+    "name": "Ni",
+    "alphabetId": 49
+  },
+  {
+    "id": 2214,
+    "glyph": "奴",
+    "name": "Nu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2215,
+    "glyph": "祢",
+    "name": "Ne",
+    "alphabetId": 49
+  },
+  {
+    "id": 2216,
+    "glyph": "乃",
+    "name": "No",
+    "alphabetId": 49
+  },
+  {
+    "id": 2217,
+    "glyph": "波",
+    "name": "Ha",
+    "alphabetId": 49
+  },
+  {
+    "id": 2218,
+    "glyph": "比",
+    "name": "Hi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2219,
+    "glyph": "不",
+    "name": "Fu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2220,
+    "glyph": "部",
+    "name": "He",
+    "alphabetId": 49
+  },
+  {
+    "id": 2221,
+    "glyph": "保",
+    "name": "Ho",
+    "alphabetId": 49
+  },
+  {
+    "id": 2222,
+    "glyph": "末",
+    "name": "Ma",
+    "alphabetId": 49
+  },
+  {
+    "id": 2223,
+    "glyph": "美",
+    "name": "Mi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2224,
+    "glyph": "武",
+    "name": "Mu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2225,
+    "glyph": "女",
+    "name": "Me",
+    "alphabetId": 49
+  },
+  {
+    "id": 2226,
+    "glyph": "毛",
+    "name": "Mo",
+    "alphabetId": 49
+  },
+  {
+    "id": 2227,
+    "glyph": "也",
+    "name": "Ya",
+    "alphabetId": 49
+  },
+  {
+    "id": 2228,
+    "glyph": "由",
+    "name": "Yu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2229,
+    "glyph": "与",
+    "name": "Yo",
+    "alphabetId": 49
+  },
+  {
+    "id": 2230,
+    "glyph": "良",
+    "name": "Ra",
+    "alphabetId": 49
+  },
+  {
+    "id": 2231,
+    "glyph": "利",
+    "name": "Ri",
+    "alphabetId": 49
+  },
+  {
+    "id": 2232,
+    "glyph": "留",
+    "name": "Ru",
+    "alphabetId": 49
+  },
+  {
+    "id": 2233,
+    "glyph": "礼",
+    "name": "Re",
+    "alphabetId": 49
+  },
+  {
+    "id": 2234,
+    "glyph": "呂",
+    "name": "Ro",
+    "alphabetId": 49
+  },
+  {
+    "id": 2235,
+    "glyph": "和",
+    "name": "Wa",
+    "alphabetId": 49
+  },
+  {
+    "id": 2236,
+    "glyph": "遠",
+    "name": "Wo",
+    "alphabetId": 49
+  },
+  {
+    "id": 2237,
+    "glyph": "无",
+    "name": "Mu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2238,
+    "glyph": "為",
+    "name": "Wi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2239,
+    "glyph": "惠",
+    "name": "We",
+    "alphabetId": 49
+  },
+  {
+    "id": 2240,
+    "glyph": "阿",
+    "name": "A",
+    "alphabetId": 49
+  },
+  {
+    "id": 2241,
+    "glyph": "伊",
+    "name": "I",
+    "alphabetId": 49
+  },
+  {
+    "id": 2242,
+    "glyph": "江",
+    "name": "Ye",
+    "alphabetId": 49
+  },
+  {
+    "id": 2243,
+    "glyph": "介",
+    "name": "Ke",
+    "alphabetId": 49
+  },
+  {
+    "id": 2244,
+    "glyph": "散",
+    "name": "Sa",
+    "alphabetId": 49
+  },
+  {
+    "id": 2245,
+    "glyph": "須",
+    "name": "Su",
+    "alphabetId": 49
+  },
+  {
+    "id": 2246,
+    "glyph": "多",
+    "name": "Ta",
+    "alphabetId": 49
+  },
+  {
+    "id": 2247,
+    "glyph": "千",
+    "name": "Chi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2248,
+    "glyph": "八",
+    "name": "Ha",
+    "alphabetId": 49
+  },
+  {
+    "id": 2249,
+    "glyph": "三",
+    "name": "Mi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2250,
+    "glyph": "牟",
+    "name": "Mu",
+    "alphabetId": 49
+  },
+  {
+    "id": 2251,
+    "glyph": "流",
+    "name": "Ru",
+    "alphabetId": 49
+  },
+  {
+    "id": 2252,
+    "glyph": "乎",
+    "name": "Wo",
+    "alphabetId": 49
+  },
+  {
+    "id": 2253,
+    "glyph": "井",
+    "name": "Wi",
+    "alphabetId": 49
+  },
+  {
+    "id": 2254,
+    "glyph": "𛀀",
+    "name": "Archaic E",
+    "alphabetId": 15
+  },
+  {
+    "id": 2255,
+    "glyph": "𛀁",
+    "name": "Archaic Ye",
+    "alphabetId": 16
+  },
+  {
+    "id": 2256,
+    "glyph": "ᐃ",
+    "name": "I",
+    "alphabetId": 50
+  },
+  {
+    "id": 2257,
+    "glyph": "ᐅ",
+    "name": "O",
+    "alphabetId": 50
+  },
+  {
+    "id": 2258,
+    "glyph": "ᐊ",
+    "name": "A",
+    "alphabetId": 50
+  },
+  {
+    "id": 2259,
+    "glyph": "ᐱ",
+    "name": "Pi",
+    "alphabetId": 50
+  },
+  {
+    "id": 2260,
+    "glyph": "ᐳ",
+    "name": "Po",
+    "alphabetId": 50
+  },
+  {
+    "id": 2261,
+    "glyph": "ᐸ",
+    "name": "Pa",
+    "alphabetId": 50
+  },
+  {
+    "id": 2262,
+    "glyph": "ᑎ",
+    "name": "Ti",
+    "alphabetId": 50
+  },
+  {
+    "id": 2263,
+    "glyph": "ᑐ",
+    "name": "To",
+    "alphabetId": 50
+  },
+  {
+    "id": 2264,
+    "glyph": "ᑕ",
+    "name": "Ta",
+    "alphabetId": 50
+  },
+  {
+    "id": 2265,
+    "glyph": "ᑭ",
+    "name": "Ki",
+    "alphabetId": 50
+  },
+  {
+    "id": 2266,
+    "glyph": "ᑯ",
+    "name": "Ko",
+    "alphabetId": 50
+  },
+  {
+    "id": 2267,
+    "glyph": "ᑲ",
+    "name": "Ka",
+    "alphabetId": 50
+  },
+  {
+    "id": 2268,
+    "glyph": "ᒋ",
+    "name": "Ci",
+    "alphabetId": 50
+  },
+  {
+    "id": 2269,
+    "glyph": "ᒍ",
+    "name": "Co",
+    "alphabetId": 50
+  },
+  {
+    "id": 2270,
+    "glyph": "ᒐ",
+    "name": "Ca",
+    "alphabetId": 50
+  },
+  {
+    "id": 2271,
+    "glyph": "ᒥ",
+    "name": "Mi",
+    "alphabetId": 50
+  },
+  {
+    "id": 2272,
+    "glyph": "ᒧ",
+    "name": "Mo",
+    "alphabetId": 50
+  },
+  {
+    "id": 2273,
+    "glyph": "ᒪ",
+    "name": "Ma",
+    "alphabetId": 50
+  },
+  {
+    "id": 2274,
+    "glyph": "ᓂ",
+    "name": "Ni",
+    "alphabetId": 50
+  },
+  {
+    "id": 2275,
+    "glyph": "ᓄ",
+    "name": "No",
+    "alphabetId": 50
+  },
+  {
+    "id": 2276,
+    "glyph": "ᓇ",
+    "name": "Na",
+    "alphabetId": 50
+  },
+  {
+    "id": 2277,
+    "glyph": "ᓯ",
+    "name": "Si",
+    "alphabetId": 50
+  },
+  {
+    "id": 2278,
+    "glyph": "ᓱ",
+    "name": "So",
+    "alphabetId": 50
+  },
+  {
+    "id": 2279,
+    "glyph": "ᓴ",
+    "name": "Sa",
+    "alphabetId": 50
+  },
+  {
+    "id": 2280,
+    "glyph": "ᓕ",
+    "name": "Li",
+    "alphabetId": 50
+  },
+  {
+    "id": 2281,
+    "glyph": "ᓗ",
+    "name": "Lo",
+    "alphabetId": 50
+  },
+  {
+    "id": 2282,
+    "glyph": "ᓚ",
+    "name": "La",
+    "alphabetId": 50
+  },
+  {
+    "id": 2283,
+    "glyph": "ᔨ",
+    "name": "Yi",
+    "alphabetId": 50
+  },
+  {
+    "id": 2284,
+    "glyph": "ᔪ",
+    "name": "Yo",
+    "alphabetId": 50
+  },
+  {
+    "id": 2285,
+    "glyph": "ᔭ",
+    "name": "Ya",
+    "alphabetId": 50
+  },
+  {
+    "id": 2286,
+    "glyph": "ᕆ",
+    "name": "Ri",
+    "alphabetId": 50
+  },
+  {
+    "id": 2287,
+    "glyph": "ᕈ",
+    "name": "Ro",
+    "alphabetId": 50
+  },
+  {
+    "id": 2288,
+    "glyph": "ᕋ",
+    "name": "Ra",
+    "alphabetId": 50
+  },
+  {
+    "id": 2289,
+    "glyph": "ㆍ",
+    "name": "Araea",
+    "alphabetId": 13
+  },
+  {
+    "id": 2290,
+    "glyph": "ㆆ",
+    "name": "Yeorinhieuh",
+    "alphabetId": 13
+  },
+  {
+    "id": 2291,
+    "glyph": "ㅿ",
+    "name": "Pansios",
+    "alphabetId": 13
+  },
+  {
+    "id": 2292,
+    "glyph": "ㆁ",
+    "name": "Yesieung",
+    "alphabetId": 13
+  },
+  {
+    "id": 2293,
+    "glyph": "Ћ, ћ",
+    "name": "Tshe",
+    "alphabetId": 2
+  },
+  {
+    "id": 2294,
+    "glyph": "Ә, ә",
+    "name": "Schwa",
+    "alphabetId": 2
+  },
+  {
+    "id": 2295,
+    "glyph": "Ҥ, ҥ",
+    "name": "En Ghe",
+    "alphabetId": 2
+  },
+  {
+    "id": 2296,
+    "glyph": "Ҵ, ҵ",
+    "name": "Te Tse",
+    "alphabetId": 2
+  },
+  {
+    "id": 2297,
+    "glyph": "𒊕",
+    "name": "SAG",
+    "alphabetId": 28,
+    "catalogCode": "SAG"
+  },
+  {
+    "id": 2298,
+    "glyph": "ՈՒ, Ու, ու",
+    "name": "U",
+    "alphabetId": 12
+  },
+  {
+    "id": 2299,
+    "glyph": "⋅-",
+    "name": "A",
+    "alphabetId": 51
+  },
+  {
+    "id": 2300,
+    "glyph": "-⋅⋅⋅",
+    "name": "B",
+    "alphabetId": 51
+  },
+  {
+    "id": 2301,
+    "glyph": "-⋅⋅",
+    "name": "D",
+    "alphabetId": 51
+  },
+  {
+    "id": 2302,
+    "glyph": "⋅",
+    "name": "E",
+    "alphabetId": 51
+  },
+  {
+    "id": 2303,
+    "glyph": "--⋅",
+    "name": "G",
+    "alphabetId": 51
+  },
+  {
+    "id": 2304,
+    "glyph": "⋅⋅⋅⋅",
+    "name": "H",
+    "alphabetId": 51
+  },
+  {
+    "id": 2305,
+    "glyph": "⋅⋅",
+    "name": "I",
+    "alphabetId": 51
+  },
+  {
+    "id": 2306,
+    "glyph": "-⋅-",
+    "name": "K",
+    "alphabetId": 51
+  },
+  {
+    "id": 2307,
+    "glyph": "--",
+    "name": "M",
+    "alphabetId": 51
+  },
+  {
+    "id": 2308,
+    "glyph": "-⋅",
+    "name": "N",
+    "alphabetId": 51
+  },
+  {
+    "id": 2309,
+    "glyph": "⋅⋅⋅",
+    "name": "S",
+    "alphabetId": 51
+  },
+  {
+    "id": 2310,
+    "glyph": "-",
+    "name": "T",
+    "alphabetId": 51
+  },
+  {
+    "id": 2311,
+    "glyph": "⋅⋅-",
+    "name": "U",
+    "alphabetId": 51
+  },
+  {
+    "id": 2312,
+    "glyph": "⋅⋅⋅-",
+    "name": "V",
+    "alphabetId": 51
+  },
+  {
+    "id": 2313,
+    "glyph": "⋅--",
+    "name": "W",
+    "alphabetId": 51
+  },
+  {
+    "id": 2314,
+    "glyph": "⋅-⋅",
+    "name": "F",
+    "alphabetId": 51
+  },
+  {
+    "id": 2315,
+    "glyph": "-⋅-⋅",
+    "name": "J",
+    "alphabetId": 51
+  },
+  {
+    "id": 2316,
+    "glyph": "⋅⋅-⋅",
+    "name": "Q",
+    "alphabetId": 51
+  },
+  {
+    "id": 2317,
+    "glyph": "⋅-⋅⋅",
+    "name": "X",
+    "alphabetId": 51
   }
 ]
