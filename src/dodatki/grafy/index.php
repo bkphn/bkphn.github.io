@@ -33,7 +33,7 @@
     .graph-toolbar input:invalid { border-color: #b91c1c; }
     .graph-stats {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1px;
       margin: 0;
       padding: 0;
@@ -77,8 +77,7 @@
     .graph-definition dd { margin: 0; }
     .graph-definition-note { margin: 12px 0 0; color: var(--muted-color); font-size: .95rem; }
     @media (max-width: 820px) {
-      .graph-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .graph-stat:last-child { grid-column: span 2; }
+      .graph-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 480px) {
       .graph-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -170,28 +169,23 @@
         </div>
       </div>
       <dl class="graph-stats" aria-label="Statystyki grafu i reprezentacji słownej" aria-live="polite">
-        <div class="graph-stat" title="Rząd grafu — liczba wierzchołków"><dt>|<var>G</var>|</dt><dd id="stat-order">—</dd></div>
-        <div class="graph-stat" title="Rozmiar grafu — liczba krawędzi"><dt>‖<var>G</var>‖</dt><dd id="stat-size">—</dd></div>
-        <div class="graph-stat" title="Minimalny stopień wierzchołka"><dt><var>δ</var>(<var>G</var>)</dt><dd id="stat-min-degree">—</dd></div>
-        <div class="graph-stat" title="Maksymalny stopień wierzchołka"><dt><var>Δ</var>(<var>G</var>)</dt><dd id="stat-max-degree">—</dd></div>
-        <div class="graph-stat" title="Długość słowa"><dt>|<var>w</var>|</dt><dd id="stat-word-length">—</dd></div>
+        <div class="graph-stat" title="Rząd grafu – liczba wierzchołków"><dt>|<var>G</var> |</dt><dd id="stat-order">—</dd></div>
+        <div class="graph-stat" title="Rozmiar grafu – liczba krawędzi"><dt>‖<var>G</var> ‖</dt><dd id="stat-size">—</dd></div>
+        <div class="graph-stat" title="Minimalny stopień wierzchołka"><dt><var>δ</var>(<var>G</var> )</dt><dd id="stat-min-degree">—</dd></div>
+        <div class="graph-stat" title="Maksymalny stopień wierzchołka"><dt><var>Δ</var>(<var>G</var> )</dt><dd id="stat-max-degree">—</dd></div>
+        <div class="graph-stat" title="Długość słowa"><dt>|<var>w</var> |</dt><dd id="stat-word-length">—</dd></div>
         <div class="graph-stat" title="Krotność wystąpień każdego symbolu w słowie jednorodnym"><dt><var>k</var></dt><dd id="stat-uniformity">—</dd></div>
-        <div class="graph-stat" title="Liczba reprezentacji grafu — wartość dokładna lub przedział ograniczeń"><dt><var>R</var>(<var>G</var>)</dt><dd id="stat-representation">—</dd></div>
       </dl>
     </section>
     <section class="graph-definitions" aria-labelledby="graph-definitions-heading">
-      <h2 id="graph-definitions-heading">Oznaczenia i definicje</h2>
-      <p>Niech <var>w</var> będzie słowem, a <var>G</var> = (<var>V</var>, <var>E</var>) grafem przez nie reprezentowanym.</p>
       <dl>
-        <div class="graph-definition"><dt>|<var>G</var>|</dt><dd>Rząd grafu — liczba jego wierzchołków, czyli liczba różnych symboli występujących w słowie <var>w</var>.</dd></div>
-        <div class="graph-definition"><dt>‖<var>G</var>‖</dt><dd>Rozmiar grafu — liczba jego krawędzi, czyli liczba nieuporządkowanych par różnych symboli alternujących w słowie <var>w</var>.</dd></div>
-        <div class="graph-definition"><dt><var>δ</var>(<var>G</var>)</dt><dd>Minimalny stopień wierzchołka grafu <var>G</var>.</dd></div>
-        <div class="graph-definition"><dt><var>Δ</var>(<var>G</var>)</dt><dd>Maksymalny stopień wierzchołka grafu <var>G</var>.</dd></div>
-        <div class="graph-definition"><dt>|<var>w</var>|</dt><dd>Długość słowa <var>w</var> — liczba wszystkich wystąpień symboli, z uwzględnieniem powtórzeń.</dd></div>
-        <div class="graph-definition"><dt><var>k</var></dt><dd>Wspólna krotność wystąpień symboli w słowie <var>w</var>. Słowo jest <var>k</var>-jednorodne, gdy każdy występujący w nim symbol pojawia się dokładnie <var>k</var> razy. Dla słowa niejednorodnego wartość nie jest określona.</dd></div>
-        <div class="graph-definition"><dt><var>R</var>(<var>G</var>)</dt><dd>Liczba reprezentacji grafu — najmniejsza dodatnia liczba całkowita <var>k</var>, dla której istnieje <var>k</var>-jednorodne słowo reprezentujące <var>G</var>. Jeżeli aplikacja nie wyznacza wartości dokładnej, podaje przedział zawierający <var>R</var>(<var>G</var>). Dla niepełnego, niepustego grafu jego dolną granicą jest 2, a górną — maksymalna krotność wystąpień symbolu w słowie <var>w</var>.</dd></div>
+        <div class="graph-definition"><dt>|<var>G</var> |</dt><dd>Rząd grafu – liczba jego wierzchołków.</dd></div>
+        <div class="graph-definition"><dt>‖<var>G</var> ‖</dt><dd>Rozmiar grafu – liczba jego krawędzi.</dd></div>
+        <div class="graph-definition"><dt><var>δ</var>(<var>G</var> )</dt><dd>Minimalny stopień wierzchołka grafu <var>G</var>.</dd></div>
+        <div class="graph-definition"><dt><var>Δ</var>(<var>G</var> )</dt><dd>Maksymalny stopień wierzchołka grafu <var>G</var>.</dd></div>
+        <div class="graph-definition"><dt>|<var>w</var> |</dt><dd>Długość słowa <var>w</var>.</dd></div>
+        <div class="graph-definition"><dt><var>k</var></dt><dd>Wspólna krotność wystąpień symboli w niepustym słowie <var>w</var>.</dd></div>
       </dl>
-      <p class="graph-definition-note">Symbol „—” oznacza, że dany parametr nie jest określony lub nie jest wyświetlany dla pustego albo niepoprawnego słowa. W przypadku pustego słowa aplikacja przyjmuje |<var>G</var>| = ‖<var>G</var>‖ = |<var>w</var>| = 0.</p>
     </section>
   </main>
   <script>
@@ -285,18 +279,13 @@
         maxCount = Math.max(maxCount, count);
       }
 
-      const complete = m === n * (n - 1) / 2;
-      const representation = n === 0 ? '—' : complete ? '1' :
-        maxCount === 2 ? '2' : `[2, ${maxCount}]`;
-
       return {
         'order': n,
         'size': m,
         'min-degree': n ? minDegree : '—',
         'max-degree': n ? maxDegree : '—',
         'word-length': length,
-        'uniformity': n && minCount === maxCount ? maxCount : '—',
-        'representation': representation
+        'uniformity': n && minCount === maxCount ? maxCount : '—'
       };
     }
 
