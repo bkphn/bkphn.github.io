@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Decipher — Nauka alfabetów | Adam Drażyk</title>
+  <title>Decipher | Adam Drażyk</title>
   <?php if ($embedded): ?>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
