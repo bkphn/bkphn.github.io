@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Analizator kwadratów słów: podział na dwa podciągi, kolorowanie LaTeX i eksport Markdown.">
   <link rel="stylesheet" href="/style.css">
-  <title>Kwadraty słów — Adam Drażyk</title>
+  <title>Przetasowane kwadraty | Adam Drażyk</title>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
     <link rel="stylesheet" href="shuffle.css">
 
