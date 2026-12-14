@@ -60,7 +60,14 @@
       font-variant-numeric: tabular-nums;
       overflow-wrap: anywhere;
     }
-    .graph-stats var, .graph-definitions var { font-style: italic; }
+    .graph-definitions var { font-style: italic; }
+    .graph-stat dt math, .graph-definition dt math {
+      font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", "Asana Math", math;
+      font-size: 1em;
+      font-weight: 400;
+      font-style: normal;
+      font-synthesis: none;
+    }
     .graph-definitions { margin-top: 28px; }
     .graph-definitions h2 { margin: 0 0 12px; font-size: 1.35rem; }
     .graph-definitions dl { margin: 0; }
@@ -73,7 +80,7 @@
       line-height: 1.55;
     }
     .graph-definition:first-child { border-top: 1px solid var(--border-color); }
-    .graph-definition dt { font-weight: 600; }
+    .graph-definition dt { font-weight: 400; }
     .graph-definition dd { margin: 0; }
     .graph-definition-note { margin: 12px 0 0; color: var(--muted-color); font-size: .95rem; }
     @media (max-width: 820px) {
@@ -169,22 +176,22 @@
         </div>
       </div>
       <dl class="graph-stats" aria-label="Statystyki grafu i reprezentacji słownej" aria-live="polite">
-        <div class="graph-stat" title="Rząd grafu – liczba wierzchołków"><dt>|<var>G</var> |</dt><dd id="stat-order">—</dd></div>
-        <div class="graph-stat" title="Rozmiar grafu – liczba krawędzi"><dt>‖<var>G</var> ‖</dt><dd id="stat-size">—</dd></div>
-        <div class="graph-stat" title="Minimalny stopień wierzchołka"><dt><var>δ</var>(<var>G</var> )</dt><dd id="stat-min-degree">—</dd></div>
-        <div class="graph-stat" title="Maksymalny stopień wierzchołka"><dt><var>Δ</var>(<var>G</var> )</dt><dd id="stat-max-degree">—</dd></div>
-        <div class="graph-stat" title="Długość słowa"><dt>|<var>w</var> |</dt><dd id="stat-word-length">—</dd></div>
-        <div class="graph-stat" title="Krotność wystąpień każdego symbolu w słowie jednorodnym"><dt><var>k</var></dt><dd id="stat-uniformity">—</dd></div>
+        <div class="graph-stat" title="Rząd grafu – liczba wierzchołków"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd id="stat-order">—</dd></div>
+        <div class="graph-stat" title="Rozmiar grafu – liczba krawędzi"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">‖</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">‖</mo></math></dt><dd id="stat-size">—</dd></div>
+        <div class="graph-stat" title="Minimalny stopień wierzchołka"><dt><math><mi>δ</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></math></dt><dd id="stat-min-degree">—</dd></div>
+        <div class="graph-stat" title="Maksymalny stopień wierzchołka"><dt><math><mi>Δ</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></math></dt><dd id="stat-max-degree">—</dd></div>
+        <div class="graph-stat" title="Długość słowa"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>w</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd id="stat-word-length">—</dd></div>
+        <div class="graph-stat" title="Krotność wystąpień każdego symbolu w słowie jednorodnym"><dt><math><mi>k</mi></math></dt><dd id="stat-uniformity">—</dd></div>
       </dl>
     </section>
-    <section class="graph-definitions" aria-labelledby="graph-definitions-heading">
+    <section class="graph-definitions" aria-label="Oznaczenia i definicje">
       <dl>
-        <div class="graph-definition"><dt>|<var>G</var> |</dt><dd>Rząd grafu – liczba jego wierzchołków.</dd></div>
-        <div class="graph-definition"><dt>‖<var>G</var> ‖</dt><dd>Rozmiar grafu – liczba jego krawędzi.</dd></div>
-        <div class="graph-definition"><dt><var>δ</var>(<var>G</var> )</dt><dd>Minimalny stopień wierzchołka grafu <var>G</var>.</dd></div>
-        <div class="graph-definition"><dt><var>Δ</var>(<var>G</var> )</dt><dd>Maksymalny stopień wierzchołka grafu <var>G</var>.</dd></div>
-        <div class="graph-definition"><dt>|<var>w</var> |</dt><dd>Długość słowa <var>w</var>.</dd></div>
-        <div class="graph-definition"><dt><var>k</var></dt><dd>Wspólna krotność wystąpień symboli w niepustym słowie <var>w</var>.</dd></div>
+        <div class="graph-definition"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd>Rząd grafu – liczba jego wierzchołków.</dd></div>
+        <div class="graph-definition"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">‖</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">‖</mo></math></dt><dd>Rozmiar grafu – liczba jego krawędzi.</dd></div>
+        <div class="graph-definition"><dt><math><mi>δ</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></math></dt><dd>Minimalny stopień wierzchołka grafu <var>G</var>.</dd></div>
+        <div class="graph-definition"><dt><math><mi>Δ</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></math></dt><dd>Maksymalny stopień wierzchołka grafu <var>G</var>.</dd></div>
+        <div class="graph-definition"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>w</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd>Długość słowa <var>w</var>.</dd></div>
+        <div class="graph-definition"><dt><math><mi>k</mi></math></dt><dd>Wspólna krotność wystąpień symboli w niepustym słowie <var>w</var>.</dd></div>
       </dl>
     </section>
   </main>
