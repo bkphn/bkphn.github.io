@@ -31,14 +31,21 @@
       box-sizing: border-box;
     }
     .graph-toolbar input:invalid { border-color: #b91c1c; }
-    .graph-board-help {
+    .graph-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
       margin: 0;
       padding: 12px 16px;
       border-top: 1px solid var(--border-color);
-      color: var(--muted-color);
       font-size: .95rem;
       line-height: 1.4;
     }
+    .graph-stat { display: flex; align-items: baseline; gap: 8px; }
+    .graph-stat dt { color: var(--muted-color); }
+    .graph-stat dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
     .graph-viewport {
       position: relative;
       width: 100%;
@@ -115,7 +122,7 @@
           spellcheck="false"
         >
       </div>
-      <div class="graph-viewport" id="graph-viewport" aria-describedby="graph-help">
+      <div class="graph-viewport" id="graph-viewport">
         <div class="graph-world" id="graph-world">
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
           <div class="graph-nodes" id="graph-nodes"></div>
@@ -125,7 +132,15 @@
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
         </div>
       </div>
-      <p class="graph-board-help" id="graph-help">Przeciągnij wierzchołek lub tło · Kółko myszy: przybliżanie i oddalanie.</p>
+      <dl class="graph-stats" aria-label="Statystyki grafu i reprezentacji słownej" aria-live="polite">
+        <div class="graph-stat" title="Rząd grafu — liczba wierzchołków"><dt>|G|</dt><dd id="stat-order">—</dd></div>
+        <div class="graph-stat" title="Rozmiar grafu — liczba krawędzi"><dt>‖G‖</dt><dd id="stat-size">—</dd></div>
+        <div class="graph-stat" title="Minimalny stopień wierzchołka"><dt>δ(G)</dt><dd id="stat-min-degree">—</dd></div>
+        <div class="graph-stat" title="Maksymalny stopień wierzchołka"><dt>Δ(G)</dt><dd id="stat-max-degree">—</dd></div>
+        <div class="graph-stat" title="Długość słowa"><dt>|w|</dt><dd id="stat-word-length">—</dd></div>
+        <div class="graph-stat" title="Jednakowa liczba wystąpień każdego symbolu"><dt>Jednorodność</dt><dd id="stat-uniformity">—</dd></div>
+        <div class="graph-stat" title="Liczba reprezentacji: wartość dokładna lub przedział wynikający z maksymalnej krotności symbolu"><dt>ℛ(G)</dt><dd id="stat-representation">—</dd></div>
+      </dl>
     </section>
   </main>
   <script>
@@ -185,6 +200,60 @@
         }
       }
       return { vertices, edges: graphEdges };
+    }
+
+    function graphStatistics(word, graph) {
+      const n = graph.vertices.length;
+      const m = graph.edges.length;
+      const degrees = new Map(graph.vertices.map(symbol => [symbol, 0]));
+      const counts = new Map(graph.vertices.map(symbol => [symbol, 0]));
+
+      for (const edge of graph.edges) {
+        degrees.set(edge.sourceId, degrees.get(edge.sourceId) + 1);
+        degrees.set(edge.targetId, degrees.get(edge.targetId) + 1);
+      }
+
+      let length = 0;
+      for (const symbol of word) {
+        counts.set(symbol, counts.get(symbol) + 1);
+        length++;
+      }
+
+      let minDegree = Infinity;
+      let maxDegree = 0;
+      let minCount = Infinity;
+      let maxCount = 0;
+
+      for (const degree of degrees.values()) {
+        minDegree = Math.min(minDegree, degree);
+        maxDegree = Math.max(maxDegree, degree);
+      }
+
+      for (const count of counts.values()) {
+        minCount = Math.min(minCount, count);
+        maxCount = Math.max(maxCount, count);
+      }
+
+      const complete = m === n * (n - 1) / 2;
+      const representation = n === 0 ? '—' : complete ? '1' :
+        maxCount === 2 ? '2' : `[2, ${maxCount}]`;
+
+      return {
+        'order': n,
+        'size': m,
+        'min-degree': n ? minDegree : '—',
+        'max-degree': n ? maxDegree : '—',
+        'word-length': length,
+        'uniformity': n === 0 ? '—' : minCount === maxCount ? `${maxCount}-jednorodne` : 'niejednorodne',
+        'representation': representation
+      };
+    }
+
+    function updateStatistics(word, graph, valid) {
+      const statistics = graphStatistics(word, graph);
+      for (const [key, value] of Object.entries(statistics)) {
+        document.getElementById(`stat-${key}`).textContent = valid ? value : '—';
+      }
     }
 
     function circularLayout(vertices, radius) {
@@ -314,14 +383,6 @@
       updateView();
     }
 
-    viewport.addEventListener('wheel', event => {
-      event.preventDefault();
-      const rect = viewport.getBoundingClientRect();
-
-      const factor = Math.exp(-event.deltaY * 0.005);
-      zoomAt(event.clientX - rect.left, event.clientY - rect.top, zoom * factor);
-    }, { passive: false });
-
     function zoomAtCenter(direction) {
       const rect = viewport.getBoundingClientRect();
       zoomAt(rect.width / 2, rect.height / 2, zoom + direction * 0.25);
@@ -331,7 +392,7 @@
 
     const wordInput = document.getElementById('graph-word');
 
-    function generateGraph(word) {
+    function generateGraph(word, valid = true) {
       const graph = wordToGraph(word);
       const n = graph.vertices.length;
       const width = viewport.clientWidth;
@@ -359,13 +420,14 @@
 
       setGraph(graphNodes, graph.edges);
       updateView();
+      updateStatistics(word, graph, valid);
     }
 
     wordInput.addEventListener('input', () => {
-      generateGraph(wordInput.validity.valid ? wordInput.value : '');
+      generateGraph(wordInput.validity.valid ? wordInput.value : '', wordInput.validity.valid);
     });
 
-    generateGraph(wordInput.validity.valid ? wordInput.value : '');
+    generateGraph(wordInput.validity.valid ? wordInput.value : '', wordInput.validity.valid);
   })();
   </script>
 </body>
