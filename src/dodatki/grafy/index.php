@@ -9,7 +9,6 @@
   <link rel="icon" type="image/png" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
   <style>
-    /* Odpowiednik GraphViewport.css i klas Tailwind komponentów grafu. */
     .graph-board { overflow: hidden; }
     .graph-board-help {
       margin: 0;
@@ -80,8 +79,25 @@
         <p class="page-intro">Interaktywna wizualizacja grafów reprezentowalnych przez słowa.</p>
       </div>
     </div>
+      <form id="graph-form">
+      <label for="graph-word">Słowo:</label>
+
+      <input
+        type="text"
+        id="graph-word"
+        value="grzegrzółka"
+        required
+        pattern="\S+"
+        autocomplete="off"
+        spellcheck="false"
+      >
+
+      <button type="submit" class="ui-button">
+        Generuj graf
+      </button>
+    </form>
     <section class="graph-board surface-card" aria-label="Wizualizacja grafu">
-      <p class="graph-board-help" id="graph-help">Graf testowy · Przeciągnij wierzchołek lub tło · Kółko myszy: przybliżanie i oddalanie.</p>
+      <p class="graph-board-help" id="graph-help">Przeciągnij wierzchołek lub tło · Kółko myszy: przybliżanie i oddalanie.</p>
       <div class="graph-viewport" id="graph-viewport" aria-describedby="graph-help">
         <div class="graph-world" id="graph-world">
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
@@ -92,18 +108,15 @@
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
         </div>
       </div>
-      <noscript>Wizualizacja grafu wymaga włączonego JavaScriptu.</noscript>
     </section>
   </main>
   <script>
   (() => {
     'use strict';
 
-    // Kontrakty danych z src/graph/types.ts projektu genealogicznego.
     /** @typedef {{id: string, label: string, x: number, y: number}} GraphNodeData */
     /** @typedef {{id: string, sourceId: string, targetId: string}} GraphEdgeData */
 
-    // 1. Stan grafu i widoku (współrzędne świata są niezależne od zoomu).
     const viewport = document.getElementById('graph-viewport');
     const world = document.getElementById('graph-world');
     const edgeLayer = document.getElementById('graph-edges');
@@ -126,7 +139,51 @@
     const nodeElements = new Map();
     const edgeElements = new Map();
 
-    // 2. GraphWorld: transformacja świata oraz siatki tła.
+    function alternates(word, x, y) {
+    let previous = null;
+    for (const symbol of word) {
+        if (symbol !== x && symbol !== y) continue;
+        if (symbol === previous) return false;
+        previous = symbol;
+      }
+      return true;
+    }
+
+    function wordToGraph(word) {
+    const vertices = [...new Set(word)];
+    const graphEdges = [];
+    for (let i = 0; i < vertices.length; i++) {
+        for (let j = i + 1; j < vertices.length; j++) {
+            const x = vertices[i];
+            const y = vertices[j];
+            if (alternates(word, x, y)) {
+                graphEdges.push({
+                    id: `e-${i}-${j}`,
+                    sourceId: x,
+                    targetId: y
+                });
+              }
+          }
+      }
+      return {
+        vertices,
+        edges: graphEdges
+      };
+    }
+
+    function circularLayout(vertices, radius) {
+    const n = vertices.length;
+    return vertices.map((symbol, i) => {
+        const angle = 2 * Math.PI * i / n - Math.PI / 2;
+        return {
+            id: symbol,
+            label: symbol,
+            x: n === 1 ? 0 : radius * Math.cos(angle),
+            y: n === 1 ? 0 : radius * Math.sin(angle)
+        };
+      });
+    }
+
     function updateView() {
       world.style.transform = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
       viewport.style.backgroundPosition = `${offset.x}px ${offset.y}px`;
@@ -135,7 +192,6 @@
       zoomIn.disabled = zoom >= MAX_ZOOM;
     }
 
-    // 3. GraphNode i GraphEdge: tworzenie elementów oraz aktualizacja geometrii.
     function updateGeometry() {
       for (const node of nodes) {
         const element = nodeElements.get(node.id);
@@ -154,8 +210,6 @@
       }
     }
 
-    // Punkt wejścia dla przyszłego generatora słowa.
-    // Zakłada unikatowe identyfikatory wierzchołków i krawędzi.
     /** @param {GraphNodeData[]} newNodes @param {GraphEdgeData[]} newEdges */
     function setGraph(newNodes, newEdges) {
       if (drag) finishDrag(drag.pointerId);
@@ -185,8 +239,6 @@
       updateGeometry();
     }
 
-    // 4. GraphViewport: Pan i przeciąganie wierzchołków.
-    // Jeden aktywny wskaźnik; rodzaj ruchu ustalamy przy pointerdown.
     viewport.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag || controls.contains(event.target)) return;
       const nodeElement = event.target.closest('.graph-node');
@@ -231,7 +283,6 @@
       viewport.addEventListener(type, event => finishDrag(event.pointerId));
     }
 
-    // 5. Zoom względem dowolnego punktu ekranu (kursor lub środek widoku).
     function zoomAt(x, y, requestedZoom) {
       const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, requestedZoom));
       const ratio = nextZoom / zoom;
@@ -258,20 +309,43 @@
     zoomOut.addEventListener('click', () => zoomAtCenter(-1));
     zoomIn.addEventListener('click', () => zoomAtCenter(1));
 
-    // 6. Tymczasowe dane z App.tsx (bez zależności od genealogii).
-    setGraph([
-      { id: 'a', label: 'A', x: 160, y: 140 },
-      { id: 'b', label: 'B', x: 360, y: 240 }
-    ], [
-      { id: 'ab', sourceId: 'a', targetId: 'b' }
-    ]);
-    // Na wąskim ekranie zmniejszamy początkową skalę, aby A i B były widoczne.
-    if (viewport.clientWidth < 480) {
-      offset = { x: 16, y: 40 };
-      zoom = Math.max(MIN_ZOOM, Math.min(1, (viewport.clientWidth - 32) / 392));
+    const form = document.getElementById('graph-form');
+    const wordInput = document.getElementById('graph-word');
+
+    function generateGraph(word) {
+        const graph = wordToGraph(word);
+
+        const width = viewport.clientWidth;
+        const height = viewport.clientHeight;
+
+        const radius = Math.max(
+            0,
+            Math.min(width, height) / 2 - 48
+        );
+
+        const graphNodes = circularLayout(
+            graph.vertices,
+            radius
+        );
+
+        offset = {
+            x: width / 2,
+            y: height / 2
+        };
+
+        zoom = 1;
+
+        setGraph(graphNodes, graph.edges);
+        updateView();
     }
-    updateView();
-  })();
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        generateGraph(wordInput.value);
+    });
+
+    generateGraph(wordInput.value);
+      })();
   </script>
 </body>
 </html>
