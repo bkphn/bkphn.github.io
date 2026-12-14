@@ -25,7 +25,11 @@
         <span class="game-title">Decipher</span>
         <span class="game-description">Nauka alfabetów</span>
       </a>
-
+      <a class="game-card" href="/dodatki/grafy/">
+        <span class="game-cover"><span class="cover-monogram" aria-hidden="true">G</span></span>
+        <span class="game-title">Grafy słów</span>
+        <span class="game-description">Grafy reprezentowalne przez słowa</span>
+      </a>
       <a class="game-card" href="/dodatki/shuffle/">
         <span class="game-cover"><span class="cover-monogram" aria-hidden="true">ш</span></span>
         <span class="game-title">Przetasowane kwadraty</span>
