@@ -27,7 +27,7 @@ return [
         ['label' => 'Działalność organizacyjna', 'value' => ''],
     ],
     'programming' => [
-        'Python', 'PHP', 'JavaScript', 'C++', 'C#', 'Lean'
+        'Python', 'PHP', 'SQL', 'JavaScript', 'C++', 'C#', 'Lean'
     ],
     'contact' => [
         'email' => 'ad315968@student.polsl.pl',
