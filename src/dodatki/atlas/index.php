@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Atlas matematyki — interaktywna klasyfikacja MSC2020.">
-  <title>Atlas matematyki — MSC2020 | Adam Drażyk</title>
+  <title>Atlas matematyki | Adam Drażyk</title>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="./atlas.css">
