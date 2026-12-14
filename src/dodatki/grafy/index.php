@@ -1,0 +1,277 @@
+<?php $activePage = 'laboratorium'; ?>
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Grafy reprezentowalne przez słowa | Adam Drażyk</title>
+  <link rel="icon" type="image/png" href="/images/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Odpowiednik GraphViewport.css i klas Tailwind komponentów grafu. */
+    .graph-board { overflow: hidden; }
+    .graph-board-help {
+      margin: 0;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--muted-color);
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+    .graph-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(340px, 60vh, 680px);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      background-color: var(--surface-color);
+      background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .graph-world, .graph-edges, .graph-nodes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .graph-world { transform-origin: 0 0; }
+    .graph-edges { width: 100%; height: 100%; overflow: visible; }
+    .graph-edge { stroke: #94a3b8; stroke-width: 2; }
+    .graph-node {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background: var(--surface-color);
+      color: var(--text-color);
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-soft);
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+    .graph-viewport.is-dragging, .graph-viewport.is-dragging .graph-node {
+      cursor: grabbing;
+    }
+    .graph-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 1;
+      display: flex;
+      gap: 8px;
+    }
+    .graph-controls .ui-button { min-width: 44px; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <?php require dirname(__DIR__, 2) . '/header.php'; ?>
+  <main class="site-page site-page--wide">
+    <div class="page-heading">
+      <div>
+        <p class="page-eyebrow">KOMBINATORYKA NA SŁOWACH</p>
+        <h1>Grafy reprezentowalne przez słowa</h1>
+        <p class="page-intro">Interaktywna wizualizacja grafów reprezentowalnych przez słowa.</p>
+      </div>
+    </div>
+    <section class="graph-board surface-card" aria-label="Wizualizacja grafu">
+      <p class="graph-board-help" id="graph-help">Graf testowy · Przeciągnij wierzchołek lub tło · Kółko myszy: przybliżanie i oddalanie.</p>
+      <div class="graph-viewport" id="graph-viewport" aria-describedby="graph-help">
+        <div class="graph-world" id="graph-world">
+          <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
+          <div class="graph-nodes" id="graph-nodes"></div>
+        </div>
+        <div class="graph-controls" id="graph-controls">
+          <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
+          <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
+        </div>
+      </div>
+      <noscript>Wizualizacja grafu wymaga włączonego JavaScriptu.</noscript>
+    </section>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+
+    // Kontrakty danych z src/graph/types.ts projektu genealogicznego.
+    /** @typedef {{id: string, label: string, x: number, y: number}} GraphNodeData */
+    /** @typedef {{id: string, sourceId: string, targetId: string}} GraphEdgeData */
+
+    // 1. Stan grafu i widoku (współrzędne świata są niezależne od zoomu).
+    const viewport = document.getElementById('graph-viewport');
+    const world = document.getElementById('graph-world');
+    const edgeLayer = document.getElementById('graph-edges');
+    const nodeLayer = document.getElementById('graph-nodes');
+    const controls = document.getElementById('graph-controls');
+    const zoomOut = document.getElementById('graph-zoom-out');
+    const zoomIn = document.getElementById('graph-zoom-in');
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 3;
+    const GRID_SIZE = 20;
+
+    let offset = { x: 80, y: 40 };
+    let zoom = 1;
+    let drag = null;
+    /** @type {GraphNodeData[]} */
+    let nodes = [];
+    /** @type {GraphEdgeData[]} */
+    let edges = [];
+    const nodeElements = new Map();
+    const edgeElements = new Map();
+
+    // 2. GraphWorld: transformacja świata oraz siatki tła.
+    function updateView() {
+      world.style.transform = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
+      viewport.style.backgroundPosition = `${offset.x}px ${offset.y}px`;
+      viewport.style.backgroundSize = `${GRID_SIZE * zoom}px ${GRID_SIZE * zoom}px`;
+      zoomOut.disabled = zoom <= MIN_ZOOM;
+      zoomIn.disabled = zoom >= MAX_ZOOM;
+    }
+
+    // 3. GraphNode i GraphEdge: tworzenie elementów oraz aktualizacja geometrii.
+    function updateGeometry() {
+      for (const node of nodes) {
+        const element = nodeElements.get(node.id);
+        element.style.left = `${node.x}px`;
+        element.style.top = `${node.y}px`;
+      }
+      for (const edge of edges) {
+        const source = nodes.find(node => node.id === edge.sourceId);
+        const target = nodes.find(node => node.id === edge.targetId);
+        const line = edgeElements.get(edge.id);
+        if (!source || !target || !line) continue;
+        line.setAttribute('x1', source.x);
+        line.setAttribute('y1', source.y);
+        line.setAttribute('x2', target.x);
+        line.setAttribute('y2', target.y);
+      }
+    }
+
+    // Punkt wejścia dla przyszłego generatora słowa.
+    // Zakłada unikatowe identyfikatory wierzchołków i krawędzi.
+    /** @param {GraphNodeData[]} newNodes @param {GraphEdgeData[]} newEdges */
+    function setGraph(newNodes, newEdges) {
+      if (drag) finishDrag(drag.pointerId);
+      nodes = newNodes.map(node => ({ ...node }));
+      edges = newEdges.map(edge => ({ ...edge }));
+      nodeLayer.replaceChildren();
+      edgeLayer.replaceChildren();
+      nodeElements.clear();
+      edgeElements.clear();
+
+      for (const edge of edges) {
+        if (!nodes.some(node => node.id === edge.sourceId) ||
+            !nodes.some(node => node.id === edge.targetId)) continue;
+        const line = document.createElementNS(SVG_NS, 'line');
+        line.setAttribute('class', 'graph-edge');
+        edgeLayer.append(line);
+        edgeElements.set(edge.id, line);
+      }
+      for (const node of nodes) {
+        const element = document.createElement('div');
+        element.className = 'graph-node';
+        element.dataset.nodeId = node.id;
+        element.textContent = node.label;
+        nodeLayer.append(element);
+        nodeElements.set(node.id, element);
+      }
+      updateGeometry();
+    }
+
+    // 4. GraphViewport: Pan i przeciąganie wierzchołków.
+    // Jeden aktywny wskaźnik; rodzaj ruchu ustalamy przy pointerdown.
+    viewport.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag || controls.contains(event.target)) return;
+      const nodeElement = event.target.closest('.graph-node');
+      drag = {
+        pointerId: event.pointerId,
+        nodeId: nodeElement ? nodeElement.dataset.nodeId : null,
+        x: event.clientX,
+        y: event.clientY
+      };
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+    });
+
+    viewport.addEventListener('pointermove', event => {
+      if (!drag || drag.pointerId !== event.pointerId ||
+          !viewport.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+
+      if (drag.nodeId === null) {
+        offset.x += dx;
+        offset.y += dy;
+        updateView();
+      } else {
+        const node = nodes.find(node => node.id === drag.nodeId);
+        if (!node) return;
+        node.x += dx / zoom;
+        node.y += dy / zoom;
+        updateGeometry();
+      }
+    });
+
+    function finishDrag(pointerId) {
+      if (!drag || drag.pointerId !== pointerId) return;
+      drag = null;
+      viewport.classList.remove('is-dragging');
+      if (viewport.hasPointerCapture(pointerId)) viewport.releasePointerCapture(pointerId);
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      viewport.addEventListener(type, event => finishDrag(event.pointerId));
+    }
+
+    // 5. Zoom względem dowolnego punktu ekranu (kursor lub środek widoku).
+    function zoomAt(x, y, requestedZoom) {
+      const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, requestedZoom));
+      const ratio = nextZoom / zoom;
+      offset = {
+        x: x - (x - offset.x) * ratio,
+        y: y - (y - offset.y) * ratio
+      };
+      zoom = nextZoom;
+      updateView();
+    }
+
+    viewport.addEventListener('wheel', event => {
+      event.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      // Wartość 0.005 pochodzi z GraphViewport.tsx na gałęzi main.
+      const factor = Math.exp(-event.deltaY * 0.005);
+      zoomAt(event.clientX - rect.left, event.clientY - rect.top, zoom * factor);
+    }, { passive: false });
+
+    function zoomAtCenter(direction) {
+      const rect = viewport.getBoundingClientRect();
+      zoomAt(rect.width / 2, rect.height / 2, zoom + direction * 0.25);
+    }
+    zoomOut.addEventListener('click', () => zoomAtCenter(-1));
+    zoomIn.addEventListener('click', () => zoomAtCenter(1));
+
+    // 6. Tymczasowe dane z App.tsx (bez zależności od genealogii).
+    setGraph([
+      { id: 'a', label: 'A', x: 160, y: 140 },
+      { id: 'b', label: 'B', x: 360, y: 240 }
+    ], [
+      { id: 'ab', sourceId: 'a', targetId: 'b' }
+    ]);
+    // Na wąskim ekranie zmniejszamy początkową skalę, aby A i B były widoczne.
+    if (viewport.clientWidth < 480) {
+      offset = { x: 16, y: 40 };
+      zoom = Math.max(MIN_ZOOM, Math.min(1, (viewport.clientWidth - 32) / 392));
+    }
+    updateView();
+  })();
+  </script>
+</body>
+</html>
