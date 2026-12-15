@@ -291,7 +291,7 @@
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
           <div class="graph-nodes" id="graph-nodes"></div>
         </div>
-        <!-- <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div> -->
+        <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div>
         <div class="graph-controls" id="graph-controls">
           <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
@@ -889,7 +889,7 @@
     function generateGraph(word, valid = true) {
       const graph = wordToGraph(word);
       const n = graph.vertices.length;
-      updateClassification(graph, valid);
+      // updateClassification(graph, valid);
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       viewportWidth = width;
