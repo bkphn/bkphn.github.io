@@ -7,6 +7,7 @@
   const CATALOG_BATCH_SIZE = 120;
   const STORAGE_KEY = 'decipher-web-v2';
   const LEGACY_STORAGE_KEY = 'decipher-web-v1';
+  const CATALOG_STORAGE_KEY = 'decipher-catalog-alphabet';
   const view = document.getElementById('view');
   const nav = document.getElementById('app-nav');
   const notice = document.getElementById('notice');
@@ -16,6 +17,27 @@
     catalogAlphabet: '1', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
+  function loadCatalogAlphabet() {
+    try {
+      return localStorage.getItem(CATALOG_STORAGE_KEY) ?? '1';
+    } catch {
+      return '1';
+    }
+  }
+  
+  function saveCatalogAlphabet(id) {
+    state.catalogAlphabet = String(id);
+    try {
+      localStorage.setItem(
+        CATALOG_STORAGE_KEY,
+        state.catalogAlphabet
+      );
+    } catch {
+    }
+  }
+  
+  state.catalogAlphabet = loadCatalogAlphabet();
+  
   const initialStore = () => ({ games: [], errors: {} });
   let store = initialStore();
   try {
@@ -269,6 +291,15 @@
   }
   function renderCatalog(restore = false) {
     cancelPending();
+
+    if (
+      state.catalogAlphabet !== '' &&
+      !state.data.alphabets.some(
+        a => String(a.id) === state.catalogAlphabet
+      )
+    ) {
+      saveCatalogAlphabet('1');
+    }
     state.profileTrail = [];
     const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
     screen('catalog', `
@@ -467,6 +498,13 @@
     `);
     state.currentProfile = id;
     profileFocus();
+    
+    const dagScroll = view.querySelector('.profile-dag-scroll');
+    
+    if (dagScroll) {
+      dagScroll.scrollLeft =
+        (dagScroll.scrollWidth - dagScroll.clientWidth) / 2;
+    }
   }
   function openProfile(id) {
     if (!profileLetter(id)) return;
@@ -499,7 +537,7 @@
   });
   view.addEventListener('change', e => {
     if (e.target.id === 'catalog-alphabet') {
-      state.catalogAlphabet = e.target.value;
+      saveCatalogAlphabet(e.target.value);
       updateCatalog();
     } else if (e.target.matches('[data-alpha]')) {
 
@@ -515,7 +553,7 @@
     const action = target.dataset.action;
     if (action==='open-profile') openProfile(Number(target.dataset.letter));
     else if (action==='catalog-alphabet') {
-      state.catalogAlphabet = target.dataset.alphaId;
+      saveCatalogAlphabet(target.dataset.alphaId);
       state.catalogQuery = '';
       state.catalogScroll = 0;
       state.catalogLetter = null;
@@ -546,12 +584,14 @@
   byId('nav-stats').addEventListener('click',renderStats);
   byId('nav-catalog').addEventListener('click', () => {
     if (state.screen === 'catalog') return;
-    state.catalogAlphabet = '1';
     state.catalogQuery = '';
     state.catalogScroll = 0;
     state.catalogLetter = null;
     renderCatalog();
-    window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
+    window.scrollTo(
+      0,
+      view.getBoundingClientRect().top + window.scrollY - 12
+    );
   });
 
   Promise.all([
