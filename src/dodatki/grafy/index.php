@@ -441,6 +441,78 @@
         });
       }
 
+      function isPetersen(vertices, ds) {
+        if (vertices.length !== 10 || !ds.every(d => d === 3)) return false;
+        const allowed = new Set(vertices);
+        for (let i = 0; i < vertices.length; i++) {
+          const neighbors = adj.get(vertices[i]);
+          for (let j = i + 1; j < vertices.length; j++) {
+            const other = adj.get(vertices[j]);
+            let common = 0;
+            for (const v of neighbors) {
+              tick();
+              if (allowed.has(v) && other.has(v)) common++;
+            }
+            if (common !== (neighbors.has(vertices[j]) ? 0 : 1)) return false;
+          }
+        }
+        return true;
+      }
+
+      function cubeDimension(vertices, ds) {
+        const k = Math.log2(vertices.length);
+        if (!Number.isInteger(k) || k < 3 || !ds.every(d => d === k)) return null;
+        const allowed = new Set(vertices);
+        const local = new Map(vertices.map(v => {
+          const neighbors = [];
+          for (const u of adj.get(v)) {
+            tick();
+            if (allowed.has(u)) neighbors.push(u);
+          }
+          return [v, neighbors];
+        }));
+        function distances(start) {
+          const dist = new Map([[start, 0]]);
+          const queue = [start];
+          for (let i = 0; i < queue.length; i++) {
+            const v = queue[i];
+            for (const u of local.get(v)) {
+              tick();
+              if (dist.has(u)) continue;
+              dist.set(u, dist.get(v) + 1);
+              queue.push(u);
+            }
+          }
+          return dist;
+        }
+        const root = vertices[0];
+        const base = distances(root);
+        const labels = new Map(vertices.map(v => [v, '']));
+        for (const neighbor of local.get(root)) {
+          const dist = distances(neighbor);
+          for (const v of vertices) {
+            tick();
+            const difference = dist.get(v) - base.get(v);
+            if (difference !== -1 && difference !== 1) return null;
+            labels.set(v, labels.get(v) + (difference === -1 ? '1' : '0'));
+          }
+        }
+        if (new Set(labels.values()).size !== vertices.length) return null;
+        for (const v of vertices) {
+          const a = labels.get(v);
+          for (const u of local.get(v)) {
+            tick();
+            const b = labels.get(u);
+            let difference = 0;
+            for (let i = 0; i < k; i++) {
+              if (a[i] !== b[i] && ++difference > 1) return null;
+            }
+            if (difference !== 1) return null;
+          }
+        }
+        return k;
+      }
+
       function articulation(vertices) {
         const allowed = new Set(vertices);
         const discovered = new Map();
@@ -500,6 +572,15 @@
         if (ds.every(d => d === 2)) return atom('C', [n], vertices);
         if (ds.filter(d => d === 1).length === 2 && ds.every(d => d === 1 || d === 2)) return atom('P', [n], vertices);
 
+        if (isPetersen(vertices, ds)) return atom('P', [], vertices);
+        const dimension = cubeDimension(vertices, ds);
+        if (dimension !== null) return atom('Q', [dimension], vertices);
+
+        const co = components(vertices, true);
+        if (co.length > 1 && co.every(group => degrees(group).every(d => d === 0))) {
+          return atom('K', co.map(group => group.length).sort((a, b) => a - b), vertices);
+        }
+
         const universal = vertices.filter((v, i) => ds[i] === n - 1);
         if (universal.length >= 2 && universal.length < n) {
           const common = new Set(universal);
@@ -507,11 +588,6 @@
           if (rest.length > 1 && rest.every(group => degrees(group).every(d => d === group.length - 1))) {
             return glued(vertices, universal, rest, depth);
           }
-        }
-
-        const co = components(vertices, true);
-        if (co.length > 1 && co.every(group => degrees(group).every(d => d === 0))) {
-          return atom('K', co.map(group => group.length).sort((a, b) => a - b), vertices);
         }
 
         const cut = articulation(vertices);
@@ -618,6 +694,7 @@
         return node;
       }
       function subscript(name, indices) {
+        if (!indices.length) return element('mi', name);
         const sub = element('mrow', null);
         indices.forEach((value, i) => {
           if (i) sub.append(element('mo', ','));
@@ -632,7 +709,7 @@
         let node;
         if (token.type === 'atom') {
           node = subscript(token.name, token.indices);
-          accessible.push(`${token.name}_${token.indices.join(',')}`);
+          accessible.push(token.indices.length ? `${token.name}_${token.indices.join(',')}` : token.name);
         } else if (token.type === 'glue') {
           node = element('msub', null, element('mo', '⊕'), subscript('K', [token.size]));
           accessible.push(`⊕_(K_${token.size})`);
@@ -1027,7 +1104,7 @@
     function generateGraph(word, valid = true) {
       const graph = wordToGraph(word);
       const n = graph.vertices.length;
-      // updateClassification(graph, valid);
+      updateClassification(graph, valid);
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       viewportWidth = width;
