@@ -160,7 +160,7 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: flex-end;
-      gap: .15em .4em;
+      gap: .15em .0em;
       max-width: calc(100% - 32px);
       max-height: 28%;
       box-sizing: border-box;
