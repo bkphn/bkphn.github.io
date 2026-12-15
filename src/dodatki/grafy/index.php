@@ -175,6 +175,10 @@
       cursor: default;
     }
     .graph-name[hidden] { display: none; }
+    .graph-unclassified {
+      font-style: italic;
+      color: var(--muted-color);
+    }
     .graph-name math {
       font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", "Asana Math", math;
       font-size: 1em;
@@ -682,7 +686,10 @@
       const tree = classifyGraph(graph);
       const tokens = tree ? classificationTokens(tree) : [];
       if (!tree || tokens.length > 48 || tokens.some(token => token.indices?.length > 20)) {
-        graphName.textContent = 'rosochaty';
+        const label = document.createElement('span');
+        label.className = 'graph-unclassified';
+        label.textContent = 'rosochaty';
+        graphName.append(label);
         graphName.title = 'Nie rozpoznano prostego opisu grafu w przyjętym zakresie obliczeń.';
         return;
       }
