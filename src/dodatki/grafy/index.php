@@ -140,6 +140,59 @@
       gap: 8px;
     }
     .graph-controls .ui-button { min-width: 44px; padding: 8px 12px; }
+    .graph-viewport .graph-fullscreen-button {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        padding: 0;
+        border: 1px solid #b6c5cb;
+        border-radius: 5px;
+        color: var(--accent-color);
+        background: rgba(255, 255, 255, .95);
+        box-shadow: 0 2px 10px rgba(22, 42, 51, .12);
+        cursor: pointer;
+        transition: background .15s ease, border-color .15s ease;
+    }
+    .graph-viewport .graph-fullscreen-button:hover {
+        background: #eaf2f4;
+        border-color: var(--accent-color);
+    }
+    .graph-viewport .graph-fullscreen-button:focus-visible {
+        outline: 2px solid var(--accent-color);
+        outline-offset: 3px;
+    }
+    .graph-viewport .graph-fullscreen-button svg {
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+    }
+    .graph-viewport .graph-fullscreen-button .graph-icon-exit { display: none; }
+    .graph-viewport .graph-fullscreen-button.is-fullscreen .graph-icon-enter { display: none; }
+    .graph-viewport .graph-fullscreen-button.is-fullscreen .graph-icon-exit { display: block; }
+
+
+    .graph-viewport:fullscreen {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background-color: var(--surface-color);
+    }
+    @media (max-width: 510px) {
+        .graph-viewport .graph-fullscreen-button { right: 10px; bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .graph-viewport .graph-fullscreen-button { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -174,6 +227,17 @@
           <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
         </div>
+        <button type="button" id="graph-fullscreen" class="graph-fullscreen-button"
+                title="Pełny ekran planszy" aria-label="Włącz pełny ekran planszy" aria-pressed="false">
+          <svg class="graph-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>
+          </svg>
+          <svg class="graph-icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/>
+          </svg>
+        </button>
       </div>
       <dl class="graph-stats" aria-label="Statystyki grafu i reprezentacji słownej" aria-live="polite">
         <div class="graph-stat" title="Rząd grafu – liczba wierzchołków"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>G</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd id="stat-order">—</dd></div>
@@ -206,6 +270,7 @@
     const controls = document.getElementById('graph-controls');
     const zoomOut = document.getElementById('graph-zoom-out');
     const zoomIn = document.getElementById('graph-zoom-in');
+    const fullscreenButton = document.getElementById('graph-fullscreen');
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const MIN_ZOOM = 0.5;
     const MAX_ZOOM = 3;
@@ -218,6 +283,8 @@
     let zoom = 1;
     let minZoom = MIN_ZOOM;
     let drag = null;
+    let viewportWidth = viewport.clientWidth;
+    let viewportHeight = viewport.clientHeight;
 
     let nodes = [];
 
@@ -376,7 +443,8 @@
     }
 
     viewport.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || drag || controls.contains(event.target)) return;
+      if (event.button !== 0 || drag || controls.contains(event.target) ||
+          fullscreenButton.contains(event.target)) return;
       const nodeElement = event.target.closest('.graph-node');
       drag = {
         pointerId: event.pointerId,
@@ -437,6 +505,50 @@
     zoomOut.addEventListener('click', () => zoomAtCenter(-1));
     zoomIn.addEventListener('click', () => zoomAtCenter(1));
 
+    function resizeViewport() {
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
+      if (width <= 0 || height <= 0) return;
+      if (width === viewportWidth && height === viewportHeight) return;
+
+      if (drag) finishDrag(drag.pointerId);
+      offset.x += (width - viewportWidth) / 2;
+      offset.y += (height - viewportHeight) / 2;
+      viewportWidth = width;
+      viewportHeight = height;
+      updateView();
+    }
+
+    fullscreenButton.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === viewport) {
+          await document.exitFullscreen();
+        } else if (viewport.requestFullscreen) {
+          await viewport.requestFullscreen();
+        } else {
+          window.alert('Ta przeglądarka nie obsługuje pełnego ekranu dla planszy.');
+        }
+      } catch (error) {
+        console.error('Nie udało się przełączyć pełnego ekranu:', error);
+        window.alert('Nie udało się włączyć pełnego ekranu. Sprawdź uprawnienia przeglądarki.');
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const fullscreen = document.fullscreenElement === viewport;
+      const label = fullscreen ? 'Wyłącz pełny ekran planszy' : 'Włącz pełny ekran planszy';
+      fullscreenButton.classList.toggle('is-fullscreen', fullscreen);
+      fullscreenButton.setAttribute('aria-pressed', String(fullscreen));
+      fullscreenButton.setAttribute('aria-label', label);
+      fullscreenButton.title = label;
+      requestAnimationFrame(resizeViewport);
+    });
+
+    window.addEventListener('resize', resizeViewport);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeViewport).observe(viewport);
+    }
+
     const wordInput = document.getElementById('graph-word');
     const WORD_STORAGE_KEY = 'adamdrazyk.grafy.word';
 
@@ -445,6 +557,8 @@
       const n = graph.vertices.length;
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
+      viewportWidth = width;
+      viewportHeight = height;
 
       const availableRadius = Math.max(
         1,
