@@ -11,15 +11,16 @@
   <style>
     .graph-board { overflow: hidden; }
     .graph-toolbar {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: 16px;
       padding: 16px;
       border-bottom: 1px solid var(--border-color);
     }
     .graph-toolbar label { font-weight: 600; }
-    .graph-toolbar input {
-      flex: 1;
+    .graph-toolbar #graph-word {
+      width: 100%;
       min-width: 0;
       padding: 10px 12px;
       border: 1px solid var(--border-color);
@@ -30,7 +31,27 @@
       font-size: 1.15rem;
       box-sizing: border-box;
     }
-    .graph-toolbar input:invalid { border-color: #b91c1c; }
+    .graph-toolbar #graph-word:invalid { border-color: #b91c1c; }
+    .graph-toolbar .graph-case-toggle {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .graph-case-toggle input {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent-color);
+      cursor: pointer;
+    }
+    @media (max-width: 740px) {
+      .graph-toolbar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+      .graph-toolbar .graph-case-toggle { grid-column: 1 / -1; }
+    }
     .graph-stats {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -131,6 +152,47 @@
     .graph-viewport.is-dragging, .graph-viewport.is-dragging .graph-node {
       cursor: grabbing;
     }
+    .graph-name {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: .15em .4em;
+      max-width: calc(100% - 32px);
+      max-height: 28%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--surface-color);
+      color: var(--accent-color);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      overflow: auto;
+      cursor: default;
+    }
+    .graph-name[hidden] { display: none; }
+    .graph-name math {
+      font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", "Asana Math", math;
+      font-size: 1em;
+      font-weight: 400;
+      font-style: normal;
+      font-synthesis: none;
+    }
+    @media (max-width: 740px) {
+      .graph-name {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+    }
     .graph-controls {
       position: absolute;
       bottom: 16px;
@@ -215,14 +277,21 @@
           pattern="\S*"
           title="Wprowadź słowo bez białych znaków"
           autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
           spellcheck="false"
         >
+        <label class="graph-case-toggle" for="graph-case-sensitive">
+          <input type="checkbox" id="graph-case-sensitive">
+          <span>Rozróżniaj wielkość liter</span>
+        </label>
       </div>
       <div class="graph-viewport" id="graph-viewport">
         <div class="graph-world" id="graph-world">
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
           <div class="graph-nodes" id="graph-nodes"></div>
         </div>
+        <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div>
         <div class="graph-controls" id="graph-controls">
           <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
@@ -257,6 +326,7 @@
         <div class="graph-definition"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>w</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd>Długość słowa <var>w</var>.</dd></div>
         <div class="graph-definition"><dt><math><mi>k</mi></math></dt><dd>Wspólna krotność wystąpień symboli w niepustym słowie <var>w</var>.</dd></div>
       </dl>
+      <p class="graph-definition-note">Oznaczenia grafów: <math><msub><mi>K</mi><mi>n</mi></msub></math> – graf pełny, <math><msub><mi>P</mi><mi>n</mi></msub></math> – ścieżka, <math><msub><mi>C</mi><mi>n</mi></msub></math> – cykl, <math><msub><mi>K</mi><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>r</mi></msub></mrow></msub></math> – graf pełny wielodzielny. <math><mo>⊔</mo></math> oznacza sumę rozłączną, <math><mo>∨</mo></math> – złączenie, a <math><msub><mo>⊕</mo><msub><mi>K</mi><mi>r</mi></msub></msub></math> – sklejenie w klice o <var>r</var> wierzchołkach, bez usuwania krawędzi. Przy złożonych sklejeniach podpis opisuje dekompozycję, nie zawsze jednoznacznie określając graf. „Rosochaty” oznacza, że nie znaleziono prostego podpisu w zakresie zastosowanego algorytmu.</p>
     </section>
   </main>
   <script>
@@ -268,6 +338,7 @@
     const edgeLayer = document.getElementById('graph-edges');
     const nodeLayer = document.getElementById('graph-nodes');
     const controls = document.getElementById('graph-controls');
+    const graphName = document.getElementById('graph-name');
     const zoomOut = document.getElementById('graph-zoom-out');
     const zoomIn = document.getElementById('graph-zoom-in');
     const fullscreenButton = document.getElementById('graph-fullscreen');
@@ -319,6 +390,268 @@
         }
       }
       return { vertices, edges: graphEdges };
+    }
+
+    function classifyGraph(graph) {
+      if (!graph.vertices.length) return null;
+      const limit = Symbol('classification-limit');
+      const deadline = performance.now() + 80;
+      let steps = 0;
+      const tick = () => {
+        if (++steps > 400000 || (steps % 256 === 0 && performance.now() > deadline)) throw limit;
+      };
+      const adj = new Map(graph.vertices.map(v => [v, new Set()]));
+      for (const { sourceId, targetId } of graph.edges) {
+        adj.get(sourceId).add(targetId);
+        adj.get(targetId).add(sourceId);
+      }
+      const atom = (name, indices, vertices) => ({ type: 'atom', name, indices, vertices });
+
+      function components(vertices, complement = false) {
+        const remaining = new Set(vertices);
+        const result = [];
+        while (remaining.size) {
+          const first = remaining.values().next().value;
+          remaining.delete(first);
+          const queue = [first];
+          for (let i = 0; i < queue.length; i++) {
+            const neighbors = adj.get(queue[i]);
+            for (const v of complement ? remaining : neighbors) {
+              tick();
+              if (complement ? neighbors.has(v) : !remaining.has(v)) continue;
+              remaining.delete(v);
+              queue.push(v);
+            }
+          }
+          result.push(queue);
+        }
+        return result;
+      }
+
+      function degrees(vertices) {
+        const allowed = new Set(vertices);
+        return vertices.map(v => {
+          let degree = 0;
+          for (const u of adj.get(v)) {
+            tick();
+            if (allowed.has(u)) degree++;
+          }
+          return degree;
+        });
+      }
+
+      function articulation(vertices) {
+        const allowed = new Set(vertices);
+        const discovered = new Map();
+        const low = new Map();
+        let time = 0;
+        const root = vertices[0];
+        const stack = [];
+        function push(v, parent) {
+          discovered.set(v, ++time);
+          low.set(v, time);
+          stack.push({ v, parent, next: adj.get(v).values(), children: 0 });
+        }
+        push(root, null);
+        while (stack.length) {
+          tick();
+          const frame = stack[stack.length - 1];
+          const next = frame.next.next();
+          if (!next.done) {
+            const u = next.value;
+            if (!allowed.has(u) || u === frame.parent) continue;
+            if (!discovered.has(u)) {
+              frame.children++;
+              push(u, frame.v);
+            } else {
+              low.set(frame.v, Math.min(low.get(frame.v), discovered.get(u)));
+            }
+          } else {
+            stack.pop();
+            if (frame.parent === null) {
+              if (frame.children > 1) return frame.v;
+            } else {
+              const parent = stack[stack.length - 1];
+              if (parent.parent !== null && low.get(frame.v) >= discovered.get(parent.v)) return parent.v;
+              low.set(parent.v, Math.min(low.get(parent.v), low.get(frame.v)));
+            }
+          }
+        }
+        return null;
+      }
+
+      function glued(vertices, separator, groups, depth) {
+        const parts = groups.map(group => classify([...separator, ...group], depth + 1));
+        if (parts.some(part => !part)) return null;
+        return { type: 'glue', separator, parts, vertices };
+      }
+
+      function classify(vertices, depth = 0) {
+        if (depth > 32) throw limit;
+        const n = vertices.length;
+        const ds = degrees(vertices);
+        if (ds.every(d => d === n - 1)) return atom('K', [n], vertices);
+        const groups = components(vertices);
+        if (groups.length > 1) {
+          const parts = groups.map(group => classify(group, depth + 1));
+          return parts.every(Boolean) ? { type: 'union', parts, vertices } : null;
+        }
+        if (ds.every(d => d === 2)) return atom('C', [n], vertices);
+        if (ds.filter(d => d === 1).length === 2 && ds.every(d => d === 1 || d === 2)) return atom('P', [n], vertices);
+
+        const universal = vertices.filter((v, i) => ds[i] === n - 1);
+        if (universal.length >= 2 && universal.length < n) {
+          const common = new Set(universal);
+          const rest = components(vertices.filter(v => !common.has(v)));
+          if (rest.length > 1 && rest.every(group => degrees(group).every(d => d === group.length - 1))) {
+            return glued(vertices, universal, rest, depth);
+          }
+        }
+
+        const co = components(vertices, true);
+        if (co.length > 1 && co.every(group => degrees(group).every(d => d === 0))) {
+          return atom('K', co.map(group => group.length).sort((a, b) => a - b), vertices);
+        }
+
+        const cut = articulation(vertices);
+        if (cut !== null) {
+          const separated = components(vertices.filter(v => v !== cut));
+          const result = glued(vertices, [cut], separated, depth);
+          if (result) return result;
+        }
+
+        if (co.length > 1) {
+          const singles = co.filter(group => group.length === 1).flat();
+          const groups = co.filter(group => group.length > 1);
+          if (singles.length) groups.push(singles);
+          const parts = groups.map(group => classify(group, depth + 1));
+          if (parts.every(Boolean)) return { type: 'join', parts, vertices };
+        }
+
+        if (n <= 40) {
+          function search(separator, start, target) {
+            if (separator.length === target) {
+              const common = new Set(separator);
+              const rest = components(vertices.filter(v => !common.has(v)));
+              return rest.length > 1 ? glued(vertices, separator, rest, depth) : null;
+            }
+            for (let i = start; i <= n - (target - separator.length); i++) {
+              tick();
+              const v = vertices[i];
+              if (!separator.every(u => adj.get(u).has(v))) continue;
+              const result = search([...separator, v], i + 1, target);
+              if (result) return result;
+            }
+            return null;
+          }
+          for (let size = 2; size <= Math.min(4, n - 2); size++) {
+            const result = search([], 0, size);
+            if (result) return result;
+          }
+        }
+        return null;
+      }
+      try {
+        return classify(graph.vertices);
+      } catch (error) {
+        if (error === limit) return null;
+        throw error;
+      }
+    }
+
+    function classificationTokens(tree) {
+      const tokens = [];
+      const atomKey = part => part.type === 'atom' ? `${part.name}:${part.indices.join(',')}` : null;
+      function emit(part, nested = false) {
+        if (part.type === 'atom') {
+          tokens.push({ type: 'atom', name: part.name, indices: part.indices });
+          return;
+        }
+        if (nested) tokens.push({ type: 'operator', text: '(' });
+        let parts = part.parts.map(item => ({ item, count: 1 }));
+        if (part.type === 'union') {
+          const grouped = new Map();
+          parts = [];
+          for (const item of part.parts) {
+            const key = atomKey(item);
+            if (key && grouped.has(key)) grouped.get(key).count++;
+            else {
+              const entry = { item, count: 1 };
+              parts.push(entry);
+              if (key) grouped.set(key, entry);
+            }
+          }
+        }
+        parts.sort((a, b) => b.item.vertices.length - a.item.vertices.length);
+        parts.forEach(({ item, count }, i) => {
+          if (i) tokens.push(part.type === 'glue'
+            ? { type: 'glue', size: part.separator.length, separator: part.separator }
+            : { type: 'operator', text: part.type === 'join' ? '∨' : '⊔' });
+          if (count > 1) tokens.push({ type: 'number', text: String(count) });
+          emit(item, true);
+        });
+        if (nested) tokens.push({ type: 'operator', text: ')' });
+      }
+      emit(tree);
+      return tokens;
+    }
+
+    function updateClassification(graph, valid) {
+      graphName.replaceChildren();
+      graphName.hidden = !valid || !graph.vertices.length;
+      graphName.removeAttribute('title');
+      graphName.removeAttribute('aria-label');
+      if (graphName.hidden) return;
+      const tree = classifyGraph(graph);
+      const tokens = tree ? classificationTokens(tree) : [];
+      if (!tree || tokens.length > 48 || tokens.some(token => token.indices?.length > 20)) {
+        graphName.textContent = 'rosochaty';
+        graphName.title = 'Nie rozpoznano prostego opisu grafu w przyjętym zakresie obliczeń.';
+        return;
+      }
+      const ns = 'http://www.w3.org/1998/Math/MathML';
+      function element(tag, text, ...children) {
+        const node = document.createElementNS(ns, tag);
+        if (text !== null) node.textContent = text;
+        node.append(...children);
+        return node;
+      }
+      function subscript(name, indices) {
+        const sub = element('mrow', null);
+        indices.forEach((value, i) => {
+          if (i) sub.append(element('mo', ','));
+          sub.append(element('mn', String(value)));
+        });
+        return element('msub', null, element('mi', name), sub);
+      }
+      const accessible = [];
+      const separators = [];
+      let pending = [];
+      for (const token of tokens) {
+        let node;
+        if (token.type === 'atom') {
+          node = subscript(token.name, token.indices);
+          accessible.push(`${token.name}_${token.indices.join(',')}`);
+        } else if (token.type === 'glue') {
+          node = element('msub', null, element('mo', '⊕'), subscript('K', [token.size]));
+          accessible.push(`⊕_(K_${token.size})`);
+          separators.push(token.separator.map(v => JSON.stringify(v)).join(', '));
+        } else {
+          node = element(token.type === 'number' ? 'mn' : 'mo', token.text);
+          accessible.push(token.text);
+        }
+        const isBreak = token.type === 'glue' || (token.type === 'operator' && ['∨', '⊔'].includes(token.text));
+        if (isBreak && pending.length) {
+          graphName.append(element('math', null, ...pending));
+          pending = [];
+        }
+        pending.push(node);
+      }
+      if (pending.length) graphName.append(element('math', null, ...pending));
+      graphName.setAttribute('aria-label', accessible.join(' '));
+      graphName.title = separators.length
+        ? `Opis dekompozycji; kolejno wspólne kliki: ${separators.join(' / ')}. Sam zapis nie zawsze określa graf jednoznacznie.`
+        : 'Rozpoznana postać grafu';
     }
 
     function graphStatistics(word, graph) {
@@ -444,7 +777,7 @@
 
     viewport.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag || controls.contains(event.target) ||
-          fullscreenButton.contains(event.target)) return;
+          fullscreenButton.contains(event.target) || graphName.contains(event.target)) return;
       const nodeElement = event.target.closest('.graph-node');
       drag = {
         pointerId: event.pointerId,
@@ -550,11 +883,14 @@
     }
 
     const wordInput = document.getElementById('graph-word');
+    const caseSensitive = document.getElementById('graph-case-sensitive');
     const WORD_STORAGE_KEY = 'adamdrazyk.grafy.word';
+    const CASE_STORAGE_KEY = 'adamdrazyk.grafy.caseSensitive';
 
     function generateGraph(word, valid = true) {
       const graph = wordToGraph(word);
       const n = graph.vertices.length;
+      updateClassification(graph, valid);
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       viewportWidth = width;
@@ -562,7 +898,7 @@
 
       const availableRadius = Math.max(
         1,
-        Math.min(width, height) / 2 - VIEW_PADDING
+        Math.min(width / 2 - VIEW_PADDING, height / 2 - Math.max(VIEW_PADDING, graphName.hidden ? 0 : graphName.offsetHeight + 24))
       );
 
       const radius = n < 2 ? 0 : Math.max(
@@ -587,18 +923,29 @@
 
     function refreshGraph() {
       const valid = wordInput.validity.valid;
-      generateGraph(valid ? wordInput.value : '', valid);
+      const word = caseSensitive.checked ? wordInput.value : wordInput.value.toUpperCase();
+      generateGraph(valid ? word : '', valid);
     }
 
     try {
       wordInput.value = localStorage.getItem(WORD_STORAGE_KEY) ?? '';
+      caseSensitive.checked = localStorage.getItem(CASE_STORAGE_KEY) === 'true';
     } catch {
       wordInput.value = '';
+      caseSensitive.checked = false;
     }
 
     wordInput.addEventListener('input', () => {
       try {
         localStorage.setItem(WORD_STORAGE_KEY, wordInput.value);
+      } catch {
+      }
+      refreshGraph();
+    });
+
+    caseSensitive.addEventListener('change', () => {
+      try {
+        localStorage.setItem(CASE_STORAGE_KEY, String(caseSensitive.checked));
       } catch {
       }
       refreshGraph();
