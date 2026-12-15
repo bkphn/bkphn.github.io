@@ -37,8 +37,8 @@
       align-items: center;
       gap: 13px;
       cursor: pointer;
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: inherit;
+      font-weight: 600;
     }
     .graph-case-toggle input {
       flex: 0 0 20px;
@@ -103,7 +103,6 @@
     .graph-definition:first-child { border-top: 1px solid var(--border-color); }
     .graph-definition dt { font-weight: 400; }
     .graph-definition dd { margin: 0; }
-    .graph-definition-note { margin: 12px 0 0; color: var(--muted-color); font-size: .95rem; }
     @media (max-width: 820px) {
       .graph-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -353,6 +352,9 @@
     let zoom = 1;
     let minZoom = MIN_ZOOM;
     let drag = null;
+    const touches = new Map();
+    let pinch = null;
+    let layoutSaveTimer = null;
     let viewportWidth = viewport.clientWidth;
     let viewportHeight = viewport.clientHeight;
 
@@ -747,7 +749,7 @@
     }
 
     function setGraph(newNodes, newEdges) {
-      if (drag) finishDrag(drag.pointerId);
+      cancelGesture();
       nodes = newNodes.map(node => ({ ...node }));
       edges = newEdges.map(edge => ({ ...edge }));
       nodeLayer.replaceChildren();
@@ -774,9 +776,35 @@
       updateGeometry();
     }
 
+    function isFullscreen() {
+      return document.fullscreenElement === viewport;
+    }
+
+    function pinchGeometry() {
+      const [a, b] = touches.values();
+      const rect = viewport.getBoundingClientRect();
+      return {
+        x: (a.x + b.x) / 2 - rect.left,
+        y: (a.y + b.y) / 2 - rect.top,
+        distance: Math.hypot(a.x - b.x, a.y - b.y)
+      };
+    }
+
     viewport.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || drag || controls.contains(event.target) ||
+      if (event.button !== 0 || controls.contains(event.target) ||
           fullscreenButton.contains(event.target) || graphName.contains(event.target)) return;
+      if (event.pointerType === 'touch' && isFullscreen()) {
+        if (drag && !touches.has(drag.pointerId)) return;
+        if (touches.size >= 2) return;
+        touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        viewport.setPointerCapture(event.pointerId);
+        if (touches.size === 2) {
+          drag = null;
+          pinch = pinchGeometry();
+          viewport.classList.add('is-dragging');
+          return;
+        }
+      } else if (drag || touches.size) return;
       const nodeElement = event.target.closest('.graph-node');
       drag = {
         pointerId: event.pointerId,
@@ -789,8 +817,21 @@
     });
 
     viewport.addEventListener('pointermove', event => {
-      if (!drag || drag.pointerId !== event.pointerId ||
-          !viewport.hasPointerCapture(event.pointerId)) return;
+      if (!viewport.hasPointerCapture(event.pointerId)) return;
+      if (touches.has(event.pointerId)) {
+        touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinch && touches.size === 2) {
+          const next = pinchGeometry();
+          const factor = pinch.distance > 0 && next.distance > 0
+            ? next.distance / pinch.distance : 1;
+          offset.x += next.x - pinch.x;
+          offset.y += next.y - pinch.y;
+          zoomAt(next.x, next.y, zoom * factor);
+          pinch = next;
+          return;
+        }
+      }
+      if (!drag || drag.pointerId !== event.pointerId) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       drag.x = event.clientX;
@@ -809,11 +850,35 @@
       }
     });
 
-    function finishDrag(pointerId) {
-      if (!drag || drag.pointerId !== pointerId) return;
+    function cancelGesture() {
+      const ids = new Set(touches.keys());
+      if (drag) ids.add(drag.pointerId);
+      touches.clear();
+      pinch = null;
       drag = null;
       viewport.classList.remove('is-dragging');
+      for (const id of ids) {
+        if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+      }
+    }
+
+    function finishDrag(pointerId) {
+      if (touches.has(pointerId)) {
+        touches.delete(pointerId);
+        if (pinch) {
+          pinch = null;
+          const remaining = touches.entries().next().value;
+          drag = remaining ? {
+            pointerId: remaining[0], nodeId: null,
+            x: remaining[1].x, y: remaining[1].y
+          } : null;
+        } else if (drag?.pointerId === pointerId) drag = null;
+      } else if (drag?.pointerId === pointerId) {
+        drag = null;
+      } else return;
+      if (!drag && !pinch) viewport.classList.remove('is-dragging');
       if (viewport.hasPointerCapture(pointerId)) viewport.releasePointerCapture(pointerId);
+      saveLayout();
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       viewport.addEventListener(type, event => finishDrag(event.pointerId));
@@ -833,9 +898,22 @@
     function zoomAtCenter(direction) {
       const rect = viewport.getBoundingClientRect();
       zoomAt(rect.width / 2, rect.height / 2, zoom + direction * 0.25);
+      saveLayout();
     }
     zoomOut.addEventListener('click', () => zoomAtCenter(-1));
     zoomIn.addEventListener('click', () => zoomAtCenter(1));
+
+    viewport.addEventListener('wheel', event => {
+      if (!isFullscreen() || graphName.contains(event.target)) return;
+      event.preventDefault();
+      if (pinch) return;
+      const rect = viewport.getBoundingClientRect();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
+      const factor = Math.exp(-event.deltaY * unit * 0.005);
+      zoomAt(event.clientX - rect.left, event.clientY - rect.top, zoom * factor);
+      clearTimeout(layoutSaveTimer);
+      layoutSaveTimer = setTimeout(saveLayout, 150);
+    }, { passive: false });
 
     function resizeViewport() {
       const width = viewport.clientWidth;
@@ -843,7 +921,7 @@
       if (width <= 0 || height <= 0) return;
       if (width === viewportWidth && height === viewportHeight) return;
 
-      if (drag) finishDrag(drag.pointerId);
+      cancelGesture();
       offset.x += (width - viewportWidth) / 2;
       offset.y += (height - viewportHeight) / 2;
       viewportWidth = width;
@@ -867,7 +945,8 @@
     });
 
     document.addEventListener('fullscreenchange', () => {
-      const fullscreen = document.fullscreenElement === viewport;
+      cancelGesture();
+      const fullscreen = isFullscreen();
       const label = fullscreen ? 'Wyłącz pełny ekran planszy' : 'Włącz pełny ekran planszy';
       fullscreenButton.classList.toggle('is-fullscreen', fullscreen);
       fullscreenButton.setAttribute('aria-pressed', String(fullscreen));
@@ -885,6 +964,65 @@
     const caseSensitive = document.getElementById('graph-case-sensitive');
     const WORD_STORAGE_KEY = 'adamdrazyk.grafy.word';
     const CASE_STORAGE_KEY = 'adamdrazyk.grafy.caseSensitive';
+    const LAYOUT_STORAGE_KEY = 'adamdrazyk.grafy.layout';
+
+    function saveLayout() {
+      clearTimeout(layoutSaveTimer);
+      layoutSaveTimer = null;
+      if (!wordInput.validity.valid || !nodes.length) return;
+      try {
+        localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify({
+          word: wordInput.value,
+          caseSensitive: caseSensitive.checked,
+          positions: nodes.map(({ id, x, y }) => ({ id, x, y })),
+          zoom,
+          offset: {
+            x: offset.x - viewportWidth / 2,
+            y: offset.y - viewportHeight / 2
+          }
+        }));
+      } catch {
+      }
+    }
+
+    function restoreLayout() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY));
+        if (!saved || saved.word !== wordInput.value ||
+            saved.caseSensitive !== caseSensitive.checked ||
+            !Array.isArray(saved.positions) || saved.positions.length !== nodes.length ||
+            !Number.isFinite(saved.zoom) || saved.zoom <= 0 || saved.zoom > MAX_ZOOM ||
+            !Number.isFinite(saved.offset?.x) || !Number.isFinite(saved.offset?.y)) return;
+        const positions = new Map(saved.positions.map(p => [p.id, p]));
+        if (positions.size !== nodes.length || nodes.some(node => {
+          const p = positions.get(node.id);
+          return !p || !Number.isFinite(p.x) || !Number.isFinite(p.y);
+        })) return;
+        for (const node of nodes) {
+          const { x, y } = positions.get(node.id);
+          node.x = x;
+          node.y = y;
+        }
+        zoom = saved.zoom;
+        minZoom = Math.min(minZoom, zoom);
+        offset = {
+          x: viewportWidth / 2 + saved.offset.x,
+          y: viewportHeight / 2 + saved.offset.y
+        };
+        updateGeometry();
+        updateView();
+      } catch {
+      }
+    }
+
+    function discardLayout() {
+      clearTimeout(layoutSaveTimer);
+      layoutSaveTimer = null;
+      try {
+        localStorage.removeItem(LAYOUT_STORAGE_KEY);
+      } catch {
+      }
+    }
 
     function generateGraph(word, valid = true) {
       const graph = wordToGraph(word);
@@ -935,6 +1073,7 @@
     }
 
     wordInput.addEventListener('input', () => {
+      discardLayout();
       try {
         localStorage.setItem(WORD_STORAGE_KEY, wordInput.value);
       } catch {
@@ -943,6 +1082,7 @@
     });
 
     caseSensitive.addEventListener('change', () => {
+      discardLayout();
       try {
         localStorage.setItem(CASE_STORAGE_KEY, String(caseSensitive.checked));
       } catch {
@@ -951,6 +1091,11 @@
     });
 
     refreshGraph();
+    restoreLayout();
+    window.addEventListener('pagehide', saveLayout);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveLayout();
+    });
   })();
   </script>
 </body>
