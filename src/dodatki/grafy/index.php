@@ -291,7 +291,7 @@
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
           <div class="graph-nodes" id="graph-nodes"></div>
         </div>
-        <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div>
+        <!-- <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div> -->
         <div class="graph-controls" id="graph-controls">
           <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
@@ -326,7 +326,6 @@
         <div class="graph-definition"><dt><math><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>w</mi><mo fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo></math></dt><dd>Długość słowa <var>w</var>.</dd></div>
         <div class="graph-definition"><dt><math><mi>k</mi></math></dt><dd>Wspólna krotność wystąpień symboli w niepustym słowie <var>w</var>.</dd></div>
       </dl>
-      <p class="graph-definition-note">Oznaczenia grafów: <math><msub><mi>K</mi><mi>n</mi></msub></math> – graf pełny, <math><msub><mi>P</mi><mi>n</mi></msub></math> – ścieżka, <math><msub><mi>C</mi><mi>n</mi></msub></math> – cykl, <math><msub><mi>K</mi><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>r</mi></msub></mrow></msub></math> – graf pełny wielodzielny. <math><mo>⊔</mo></math> oznacza sumę rozłączną, <math><mo>∨</mo></math> – złączenie, a <math><msub><mo>⊕</mo><msub><mi>K</mi><mi>r</mi></msub></msub></math> – sklejenie w klice o <var>r</var> wierzchołkach, bez usuwania krawędzi. Przy złożonych sklejeniach podpis opisuje dekompozycję, nie zawsze jednoznacznie określając graf. „Rosochaty” oznacza, że nie znaleziono prostego podpisu w zakresie zastosowanego algorytmu.</p>
     </section>
   </main>
   <script>
