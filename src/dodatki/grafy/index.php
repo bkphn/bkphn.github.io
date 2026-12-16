@@ -190,11 +190,13 @@
       color: inherit;
       font: inherit;
       cursor: pointer;
+      position: relative;
+      z-index: 0;
     }
     .graph-name-token[aria-pressed="true"] { background: #fee2e2; color: #991b1b; }
     @media (hover: hover) {
-      .graph-name-token:hover { background: #fff1f2; }
-      .graph-name-token[aria-pressed="true"]:hover { background: #fee2e2; }
+      .graph-name-token:hover { background: #fff1f2; z-index: 1; }
+      .graph-name-token[aria-pressed="true"]:hover { background: #fee2e2; z-index: 2; }
     }
     .graph-name-token:focus-visible { outline: 2px solid #b91c1c; outline-offset: 2px; }
     .graph-name-operator { margin-inline: .18em; }
