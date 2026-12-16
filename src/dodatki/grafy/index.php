@@ -198,6 +198,7 @@
     }
     .graph-name-token:focus-visible { outline: 2px solid #b91c1c; outline-offset: 2px; }
     .graph-name-operator { margin-inline: .18em; }
+    .graph-name-token.graph-name-operator { margin-inline: calc(.18em - 4px); }
     .graph-node.is-highlighted { background: #fee2e2; border-color: #e6a3a3; }
     .graph-name math {
       font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", "Asana Math", math;
