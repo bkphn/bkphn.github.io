@@ -182,9 +182,10 @@
     .graph-name-token {
       display: inline-flex;
       align-items: center;
-      padding: 8px 0;
+      padding: 8px 4px;
+      margin: 0 -4px;
       border: 0;
-      border-radius: 0;
+      border-radius: 6px;
       background: transparent;
       color: inherit;
       font: inherit;
