@@ -763,7 +763,6 @@
         button.className = 'graph-name-token';
         button.setAttribute('aria-label', label);
         button.setAttribute('aria-pressed', 'false');
-        button.title = `${label}: ${vertices.map(v => JSON.stringify(v)).join(', ')}`;
         button.append(math);
         button.addEventListener('click', () => highlightClassification(button, vertices));
         return button;
@@ -802,9 +801,6 @@
       }
       flush();
       graphName.setAttribute('aria-label', accessible.join(' '));
-      graphName.title = separators.length
-        ? `Opis dekompozycji; kolejno wspólne kliki: ${separators.join(' / ')}. Sam zapis nie zawsze określa graf jednoznacznie.`
-        : 'Rozpoznana postać grafu';
     }
 
     function graphStatistics(word, graph) {
