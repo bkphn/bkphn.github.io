@@ -160,7 +160,7 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: flex-end;
-      gap: .15em .0em;
+      gap: .15em 0;
       max-width: calc(100% - 32px);
       max-height: 28%;
       box-sizing: border-box;
@@ -175,10 +175,27 @@
       cursor: default;
     }
     .graph-name[hidden] { display: none; }
-    .graph-unclassified {
-      font-style: italic;
-      color: var(--muted-color);
+    .graph-unclassified { font-style: italic; color: var(--muted-color); }
+    .graph-name-part { display: inline-flex; align-items: baseline; }
+    .graph-name-token {
+      display: inline-flex;
+      align-items: baseline;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
     }
+    .graph-name-token[aria-pressed="true"] { background: #fee2e2; color: #991b1b; }
+    @media (hover: hover) {
+      .graph-name-token:hover { background: #fff1f2; }
+      .graph-name-token[aria-pressed="true"]:hover { background: #fee2e2; }
+    }
+    .graph-name-token:focus-visible { outline: 2px solid #b91c1c; outline-offset: 2px; }
+    .graph-name-operator { margin-inline: .18em; }
+    .graph-node.is-highlighted { background: #fee2e2; border-color: #e6a3a3; }
     .graph-name math {
       font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", "Asana Math", math;
       font-size: 1em;
@@ -294,7 +311,7 @@
           <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
           <div class="graph-nodes" id="graph-nodes"></div>
         </div>
-        <div class="graph-name" id="graph-name" role="status" aria-live="polite" hidden></div>
+        <div class="graph-name" id="graph-name" role="group" aria-label="Rozpoznana postać grafu" hidden></div>
         <div class="graph-controls" id="graph-controls">
           <button type="button" class="ui-button" id="graph-zoom-out" aria-label="Oddal graf">−</button>
           <button type="button" class="ui-button" id="graph-zoom-in" aria-label="Przybliż graf">+</button>
@@ -367,6 +384,7 @@
     let edges = [];
     const nodeElements = new Map();
     const edgeElements = new Map();
+    let selectedClassification = null;
 
     function alternates(word, x, y) {
       let previous = null;
@@ -643,33 +661,37 @@
     function classificationTokens(tree) {
       const tokens = [];
       const atomKey = part => part.type === 'atom' ? `${part.name}:${part.indices.join(',')}` : null;
-      function emit(part, nested = false) {
+      function emit(part, nested = false, groupedVertices = part.vertices) {
         if (part.type === 'atom') {
-          tokens.push({ type: 'atom', name: part.name, indices: part.indices });
+          tokens.push({ type: 'atom', name: part.name, indices: part.indices, vertices: groupedVertices });
           return;
         }
         if (nested) tokens.push({ type: 'operator', text: '(' });
-        let parts = part.parts.map(item => ({ item, count: 1 }));
+        let parts = part.parts.map(item => ({ item, count: 1, vertices: item.vertices }));
         if (part.type === 'union') {
           const grouped = new Map();
           parts = [];
           for (const item of part.parts) {
             const key = atomKey(item);
-            if (key && grouped.has(key)) grouped.get(key).count++;
+            if (key && grouped.has(key)) {
+              const entry = grouped.get(key);
+              entry.count++;
+              entry.vertices.push(...item.vertices);
+            }
             else {
-              const entry = { item, count: 1 };
+              const entry = { item, count: 1, vertices: [...item.vertices] };
               parts.push(entry);
               if (key) grouped.set(key, entry);
             }
           }
         }
         parts.sort((a, b) => b.item.vertices.length - a.item.vertices.length);
-        parts.forEach(({ item, count }, i) => {
+        parts.forEach(({ item, count, vertices }, i) => {
           if (i) tokens.push(part.type === 'glue'
             ? { type: 'glue', size: part.separator.length, separator: part.separator }
             : { type: 'operator', text: part.type === 'join' ? '∨' : '⊔' });
           if (count > 1) tokens.push({ type: 'number', text: String(count) });
-          emit(item, true);
+          emit(item, true, vertices);
         });
         if (nested) tokens.push({ type: 'operator', text: ')' });
       }
@@ -677,7 +699,19 @@
       return tokens;
     }
 
+    function highlightClassification(button, vertices) {
+      const next = selectedClassification === button ? null : button;
+      if (selectedClassification) selectedClassification.setAttribute('aria-pressed', 'false');
+      selectedClassification = next;
+      if (next) next.setAttribute('aria-pressed', 'true');
+      const highlighted = new Set(next ? vertices : []);
+      for (const [id, node] of nodeElements) {
+        node.classList.toggle('is-highlighted', highlighted.has(id));
+      }
+    }
+
     function updateClassification(graph, valid) {
+      highlightClassification(null, []);
       graphName.replaceChildren();
       graphName.hidden = !valid || !graph.vertices.length;
       graphName.removeAttribute('title');
@@ -712,27 +746,59 @@
       const accessible = [];
       const separators = [];
       let pending = [];
+      let coefficient = null;
+      function flush() {
+        if (!pending.length) return;
+        const part = document.createElement('span');
+        part.className = 'graph-name-part';
+        part.append(...pending);
+        graphName.append(part);
+        pending = [];
+      }
+      function clickable(math, label, vertices) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'graph-name-token';
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-pressed', 'false');
+        button.title = `${label}: ${vertices.map(v => JSON.stringify(v)).join(', ')}`;
+        button.append(math);
+        button.addEventListener('click', () => highlightClassification(button, vertices));
+        return button;
+      }
       for (const token of tokens) {
-        let node;
+        if (token.type === 'number') {
+          coefficient = token.text;
+          accessible.push(token.text);
+          continue;
+        }
         if (token.type === 'atom') {
-          node = subscript(token.name, token.indices);
-          accessible.push(token.indices.length ? `${token.name}_${token.indices.join(',')}` : token.name);
+          const name = token.indices.length ? `${token.name}_${token.indices.join(',')}` : token.name;
+          const math = element('math', null);
+          if (coefficient !== null) math.append(element('mn', coefficient));
+          math.append(subscript(token.name, token.indices));
+          const label = coefficient === null ? name : `${coefficient} ${name}`;
+          pending.push(clickable(math, label, token.vertices));
+          coefficient = null;
+          accessible.push(name);
         } else if (token.type === 'glue') {
-          node = element('msub', null, element('mo', '⊕'), subscript('K', [token.size]));
+          flush();
+          const math = element('math', null, element('msub', null, element('mo', '⊕'), subscript('K', [token.size])));
+          const button = clickable(math, `Wspólna klika K_${token.size}`, token.separator);
+          button.classList.add('graph-name-operator');
+          pending.push(button);
           accessible.push(`⊕_(K_${token.size})`);
           separators.push(token.separator.map(v => JSON.stringify(v)).join(', '));
         } else {
-          node = element(token.type === 'number' ? 'mn' : 'mo', token.text);
+          const isBreak = ['∨', '⊔'].includes(token.text);
+          if (isBreak) flush();
+          const math = element('math', null, element('mo', token.text));
+          if (isBreak) math.classList.add('graph-name-operator');
+          pending.push(math);
           accessible.push(token.text);
         }
-        const isBreak = token.type === 'glue' || (token.type === 'operator' && ['∨', '⊔'].includes(token.text));
-        if (isBreak && pending.length) {
-          graphName.append(element('math', null, ...pending));
-          pending = [];
-        }
-        pending.push(node);
       }
-      if (pending.length) graphName.append(element('math', null, ...pending));
+      flush();
       graphName.setAttribute('aria-label', accessible.join(' '));
       graphName.title = separators.length
         ? `Opis dekompozycji; kolejno wspólne kliki: ${separators.join(' / ')}. Sam zapis nie zawsze określa graf jednoznacznie.`
