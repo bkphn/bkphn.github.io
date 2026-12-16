@@ -158,13 +158,13 @@
       z-index: 2;
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: stretch;
       justify-content: flex-end;
       gap: .15em 0;
       max-width: calc(100% - 32px);
       max-height: 28%;
       box-sizing: border-box;
-      padding: 8px 12px;
+      padding: 0px 12px;
       border: 1px solid var(--border-color);
       border-radius: 6px;
       background: var(--surface-color);
@@ -176,13 +176,15 @@
     }
     .graph-name[hidden] { display: none; }
     .graph-unclassified { font-style: italic; color: var(--muted-color); }
-    .graph-name-part { display: inline-flex; align-items: baseline; }
+    .graph-name-part > math { align-self: center; }
+    .graph-unclassified { padding: 8px 0; }
+    .graph-name-part { display: inline-flex; align-items: stretch; }
     .graph-name-token {
       display: inline-flex;
-      align-items: baseline;
-      padding: 0;
+      align-items: center;
+      padding: 8px 0;
       border: 0;
-      border-radius: 3px;
+      border-radius: 0;
       background: transparent;
       color: inherit;
       font: inherit;
