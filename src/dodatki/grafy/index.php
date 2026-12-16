@@ -746,7 +746,6 @@
         return element('msub', null, element('mi', name), sub);
       }
       const accessible = [];
-      const separators = [];
       let pending = [];
       let coefficient = null;
       function flush() {
@@ -789,7 +788,6 @@
           button.classList.add('graph-name-operator');
           pending.push(button);
           accessible.push(`⊕_(K_${token.size})`);
-          separators.push(token.separator.map(v => JSON.stringify(v)).join(', '));
         } else {
           const isBreak = ['∨', '⊔'].includes(token.text);
           if (isBreak) flush();
