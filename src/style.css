@@ -307,3 +307,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 @media(max-width:520px) { .games-grid { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none!important; } }
+
+@media (min-width: 741px) {
+  .site-header .menu,
+  .site-header .site-language {
+    align-self: baseline;
+  }
+}
