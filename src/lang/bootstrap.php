@@ -37,6 +37,8 @@ function site_route(): string {
 }
 
 function site_render_page(string $html): string {
+    $styleVersion = substr(hash_file('sha256', dirname(__DIR__) . '/style.css'), 0, 12);
+    $html = str_replace('href="/style.css"', 'href="/style.css?v=' . $styleVersion . '"', $html);
     return preg_replace_callback('~<script\b[^>]*>.*?</script>~is', static fn($match) => site_compile_js($match[0]), $html);
 }
 
