@@ -47,7 +47,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 12px;
+  column-gap: clamp(20px, 2.7vw, 40px);
   min-height: 82px;
   padding: 20px clamp(24px, 4.2vw, 64px);
   border-bottom: 1px solid var(--border-color);
@@ -140,7 +140,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--accent-color);
 }
 @media(min-width:741px) and (max-width:900px) {
-  .site-header { column-gap: 10px; }
+  .site-header { column-gap: 12px; }
   .site-header .menu { gap: 10px 12px; }
   .site-header .menu a, .site-header .site-language { font-size: clamp(1rem, 2vw, 1.12rem); }
 }
