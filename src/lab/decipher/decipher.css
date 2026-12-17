@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Kharoshthi&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Meroitic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Old+North+Arabian&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Imperial+Aramaic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Nabataean&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Old+South+Arabian&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Brahmi&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Linear+A&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Samaritan&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Italic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Glagolitic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Cherokee&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Ogham&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Cuneiform&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Phoenician&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Gothic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Linear+B&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Canadian+Aboriginal&display=swap");
+
+.decipher-page { --d-accent:var(--accent-color,#244e60); --d-ink:var(--text-color,#24333a); --d-muted:var(--muted-color,#52636b); --d-line:var(--border-color,#d7e1e4); --d-soft:var(--surface-soft,#edf3f4); --d-success:#267b57; --d-danger:#b94b4b; }
+.decipher-heading { padding-bottom:27px; }
+
+
+.decipher-page *, .decipher-page *::before, .decipher-page *::after { box-sizing:border-box; }
+
+
+.decipher-subnav { display:flex; justify-content:flex-end; gap:8px; padding:17px 0 20px; flex-wrap:wrap; }
+.decipher-subnav[hidden], .decipher-notice[hidden] { display:none!important; }
+.subnav-button { border:0; border-radius:5px; background:transparent; color:var(--d-muted); padding:9px 13px; font-family:inherit; font-size:1.02rem; cursor:pointer; }
+.subnav-button:hover,.subnav-button[aria-current="page"] { color:var(--d-accent); background:#eaf0f1; }
+.decipher-surface { background:#fff; border:1px solid var(--d-line); border-radius:10px; box-shadow:0 8px 30px rgba(29,56,66,.035); padding:clamp(22px,3.3vw,38px); margin-top:24px; min-height:350px; }
+.decipher-subnav:not([hidden]) + .decipher-surface { margin-top:0; }
+.decipher-surface h2 { font-size:clamp(1.55rem,3vw,2.1rem); margin:0 0 10px; line-height:1.2; font-weight:700; color:var(--d-accent); }
+.decipher-lead { margin:0 0 24px; }
+.decipher-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.decipher-btn:focus-visible,.select-tile:focus-within,.choice:focus-visible,.subnav-button:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
+.decipher-btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; border:1px solid var(--d-accent); border-radius:5px; font-family:inherit; font-size:1.04rem; font-weight:700; line-height:1.2; padding:13px 21px; min-height:47px; background:var(--d-accent); color:#fff; cursor:pointer; text-decoration:none; transition:background .12s, transform .12s; }
+.decipher-btn:hover { background:#193e4e; }
+.decipher-btn:active { transform:translateY(1px); }
+.decipher-btn.secondary { background:#fff; color:var(--d-accent); }
+.decipher-btn.secondary:hover { background:var(--d-soft); }
+.decipher-btn.tertiary { color:var(--d-accent); background:var(--d-soft); border-color:var(--d-line); }
+.decipher-btn[disabled] { opacity:.5; cursor:not-allowed; }
+.decipher-toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:24px; }
+.mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.mode-card { border:1px solid var(--d-line); border-radius:9px; padding:30px 26px; text-align:left; background:#f9fbfb; color:var(--d-ink); cursor:pointer; font-family:inherit; }
+.mode-card:hover { border-color:#9fb6be; box-shadow:0 5px 22px rgba(33,69,83,.08); transform:translateY(-2px); }
+.mode-index { color:var(--d-accent); font:700 .9rem/1.2 system-ui,sans-serif; letter-spacing:.1em; display:block; margin-bottom:25px; }
+.mode-card strong { color:var(--d-accent); display:block; font-size:1.65rem; margin-bottom:10px; }
+.mode-card span.mode-description { display:block; color:var(--d-muted); font-size:1.06rem; line-height:1.5; }
+.alphabet-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(167px,1fr)); gap:10px; }
+.select-tile { position:relative; cursor:pointer; display:flex; align-items:center; gap:11px; padding:15px 14px; border:1px solid var(--d-line); border-radius:5px; background:#f9fbfb; min-height:57px; font-size:1.06rem; }
+.select-tile:has(input:checked) { border-color:#7aa0ac; background:#eaf2f4; color:var(--d-accent); font-weight:700; }
+.select-tile input { accent-color:var(--d-accent); width:17px; height:17px; margin:0; flex-shrink:0; }
+.alphabet-actions { display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin:0 0 20px; }
+.selected-count { color:var(--d-muted); margin-left:auto; }
+.quiz-stats { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--d-line); color:var(--d-muted); font-size:1.05rem; }
+.quiz-stats strong { color:var(--d-accent); }
+.quiz-hearts { color:#a64147; font-size:1.45rem; letter-spacing:.13em; white-space:nowrap; }
+.quiz-prompt { text-align:center; padding:28px 0 20px; }
+.quiz-instruction { color:var(--d-muted); font-size:1.04rem; margin:0; }
+.quiz-glyph { display:flex; align-items:center; justify-content:center; min-height:167px; padding:14px; line-height:1.5; overflow-wrap:anywhere; color:var(--d-accent); font-family: "Times New Roman", Times, serif; font-size:clamp(2.55rem,7vw,4.35rem); }
+.choices-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.choice { min-height:76px; border:1px solid var(--d-line); background:#f9fbfb; border-radius:6px; font:inherit; font-size:1.26rem; color:var(--d-ink); cursor:pointer; padding:14px; transition:background .15s; overflow-wrap:anywhere; }
+.choice:hover:not(:disabled) { border-color:#7fa2ad; background:#edf3f4; }
+.choice:disabled { cursor:default; }
+.choice.correct { background:#e7f5ed; border-color:#68a987; color:#1e6544; font-weight:700; }
+.choice.wrong { background:#faeceb; border-color:#d48a88; color:#9b3632; font-weight:700; }
+.quiz-feedback { min-height:32px; text-align:center; padding-top:14px; font-size:1.05rem; font-weight:700; color:var(--d-muted); }
+.quiz-feedback.positive { color:var(--d-success); }
+.quiz-feedback.negative { color:var(--d-danger); }
+.score-display { display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; padding:24px 0 8px; }
+.score-number { font-size:clamp(3rem,7vw,5rem); line-height:1; font-weight:700; color:var(--d-accent); }
+.score-tile { text-align:center; min-width:130px; }
+.score-tile small { display:block; color:var(--d-muted); font-size:.97rem; margin-bottom:10px; }
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+.stats-grid h3 { font-size:1.35rem; color:var(--d-accent); margin:0 0 14px; }
+.stats-table { width:100%; border-collapse:collapse; font-size:1.04rem; }
+.stats-table th { text-align:left; color:var(--d-muted); background:var(--d-soft); font-size:.88rem; text-transform:uppercase; letter-spacing:.05em; }
+.stats-table th,.stats-table td { border-bottom:1px solid var(--d-line); padding:11px 12px; }
+.stats-table td:last-child,.stats-table th:last-child { text-align:right; }
+.stats-glyph { font-family:"Noto Sans","Segoe UI Symbol",sans-serif; font-size:1.17rem; }
+.decipher-empty { color:var(--d-muted); font-style:italic; padding:20px 0; }
+.decipher-notice { padding:11px 16px; border:1px solid #e7caa6; background:#fff8ef; color:#805522; border-radius:6px; margin-top:16px; }
+.decipher-footnote { color:var(--d-muted); margin-top:20px; font-size:.94rem; line-height:1.5; }
+.loading-message { color:var(--d-muted); }
+@media (max-width:750px) { .decipher-heading{align-items:flex-start;flex-direction:column;}  .decipher-subnav{justify-content:flex-start;} .mode-grid,.stats-grid{grid-template-columns:1fr;} .quiz-glyph{min-height:128px;} }
+@media (max-width:520px) { .decipher-page{padding:27px 16px 70px;} .decipher-surface{padding:20px 16px;} .choices-grid{gap:9px;} .choice{font-size:1.08rem;min-height:74px;}  .selected-count{width:100%;} .alphabet-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .select-tile{padding:12px 10px;font-size:.98rem;} }
+@media (prefers-reduced-motion:reduce) { .decipher-page * { transition:none!important; } }
+
+.catalog-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+.catalog-controls label { display:grid; gap:7px; color:var(--d-muted); font-size:1rem; min-width:0; }
+.catalog-controls input,.catalog-controls select { width:100%; min-width:0; min-height:44px; padding:9px 12px; border:1px solid var(--d-line); border-radius:5px; background:#fff; color:var(--d-ink); font:inherit; font-size:1.04rem; }
+.catalog-controls input:focus-visible,.catalog-controls select:focus-visible { outline:2px solid var(--d-accent); outline-offset:2px; }
+.catalog-count { color:var(--d-muted); font-size:.96rem; margin:0 0 24px; }
+.catalog-section + .catalog-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--d-line); }
+.catalog-section h3 { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; color:var(--d-accent); font-size:1.35rem; margin:0 0 14px; }
+.catalog-section h3 span { color:var(--d-muted); font-size:.94rem; font-weight:400; }
+.catalog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:10px; list-style:none; margin:0; padding:0; }
+.catalog-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:108px; min-width:0; padding:12px 8px; border:1px solid var(--d-line); border-radius:5px; background:#f9fbfb; text-align:center; }
+.catalog-glyph { font-family:"Times New Roman",Times,"Noto Sans","Segoe UI Symbol",serif; font-size:1.8rem; line-height:1.45; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
+.catalog-name { font-size:.98rem; line-height:1.3; color:var(--d-ink); overflow-wrap:anywhere; max-width:100%; }
+@media (max-width:520px) { .catalog-controls{grid-template-columns:1fr;} .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));} .catalog-card{min-height:96px;} .catalog-glyph{font-size:1.55rem;} }
+
+.quiz-glyph, .catalog-glyph, .stats-glyph {
+  font-family: "Times New Roman", Times, "Noto Serif", "Noto Sans", "Noto Sans Egyptian Hieroglyphs", "Noto Sans Cuneiform", "Noto Sans Phoenician", "Noto Sans Thai", "Noto Sans Gothic", "Noto Sans Linear B", "Noto Sans Canadian Aboriginal", "Noto Sans Imperial Aramaic", "Noto Sans Nabataean", "Noto Sans Old South Arabian", "Noto Sans Kharoshthi", "Noto Sans Meroitic", "Noto Sans Old North Arabian", "Noto Sans Brahmi", "Noto Sans Linear A", "Noto Sans Samaritan", "Noto Sans Coptic", "Noto Sans Khmer", "Noto Sans Georgian", "Noto Sans JP", "Noto Sans Syriac", "Noto Sans Myanmar", "Noto Sans Old Italic", "Noto Sans Ethiopic", "Noto Sans Runic", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Glagolitic", "Noto Sans Armenian", "Noto Sans Cherokee", "Noto Sans Tifinagh", "Noto Sans Ogham", "Noto Sans KR", "Segoe UI Symbol", serif;
+}
+
+.catalog-reading { font-size:1.04rem; color:var(--d-accent); overflow-wrap:anywhere; max-width:100%; }
+.catalog-code { font-size:.82rem; color:var(--d-muted); overflow-wrap:anywhere; max-width:100%; }
+
+.catalog-link { width:100%; height:100%; font:inherit; cursor:pointer; transition:border-color .15s,background .15s; }
+.catalog-link:hover,.profile-node:hover { border-color:#7fa2ad; background:#edf3f4; }
+.catalog-link:focus-visible,.profile-node:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
+.profile-nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.profile-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:28px; align-items:center; }
+.profile-glyph { display:flex; align-items:center; justify-content:center; text-align:center; background:var(--d-soft); border:1px solid var(--d-line); border-radius:8px; padding:24px 12px; min-height:200px; font-size:clamp(2.4rem,7vw,5rem); }
+.profile-info { min-width:0; }
+.profile-eyebrow { font-size:.8rem; letter-spacing:.12em; color:var(--d-muted); margin:0 0 8px; }
+.profile-info dl { margin:18px 0 0; display:grid; grid-template-columns:minmax(100px,auto) minmax(0,1fr); gap:12px 18px; align-items:start; }
+.profile-info dt { color:var(--d-muted); }
+.profile-info dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+.profile-unicode { display:grid; gap:5px; }
+.profile-unicode div { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+.profile-unicode .catalog-glyph { font-size:1.15rem; }
+.profile-unicode code { font-size:.9rem; overflow-wrap:anywhere; }
+.profile-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--d-line); }
+.profile-section h3 { margin:0 0 16px; font-size:1.35rem; color:var(--d-accent); }
+.profile-node { display:flex; flex-direction:column; gap:5px; align-items:center; text-align:center; justify-content:center; font:inherit; background:#f9fbfb; border:1px solid var(--d-line); border-radius:6px; color:var(--d-ink); padding:10px; min-width:0; overflow-wrap:anywhere; cursor:pointer; }
+.profile-node.current { border:2px solid var(--d-accent); background:#eaf2f4; }
+.profile-node strong { font-weight:400; }
+.profile-node small { color:var(--d-muted); font-size:.83rem; }
+.profile-node .catalog-glyph { font-size:1.6rem; }
+.profile-similar { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:10px; }
+@media (max-width:620px) { .profile-hero { grid-template-columns:1fr; gap:18px; } .profile-glyph { min-height:128px; } .profile-tree > ul { min-width:0; width:100%; } .profile-tree ul { display:block; } .profile-tree li { display:block; } .profile-tree li > ul { padding:8px 0 0 16px; margin-left:12px; border-left:1px solid #9aadb4; } .profile-tree li > ul > li { margin-bottom:8px; } .profile-tree li > ul::before,.profile-tree li > ul > li::after { display:none; } .profile-tree li > ul > li::before { left:-16px; top:24px; width:16px; height:0; border-top:1px solid #9aadb4; border-left:0; } .profile-tree .profile-node { width:100%; flex-direction:row; flex-wrap:wrap; gap:8px; justify-content:flex-start; } .profile-similar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.decipher-standalone { margin:0; background:#f4f7f8; color:#24333a; font:16px/1.5 system-ui,sans-serif; }
+.decipher-standalone .decipher-page { max-width:1200px; margin:auto; padding:32px clamp(12px,4vw,36px); }
+.decipher-standalone .decipher-heading h1 { font-size:clamp(2.4rem,5vw,4rem); line-height:1; margin:12px 0; color:var(--d-accent); }
+.decipher-standalone .decipher-eyebrow { font-weight:700; letter-spacing:.13em; color:var(--d-muted); }
+.profile-dag-scroll { overflow:auto; max-width:100%; padding:4px; background:#f7fafb; border:1px solid var(--d-line); border-radius:8px; }
+.profile-dag-scroll:focus-visible { outline:2px solid var(--d-accent); }
+.profile-dag { position:relative; margin:0 auto; }
+.profile-dag svg { position:absolute; inset:0; pointer-events:none; }
+.dag-edge { fill:none; stroke:#71838b; stroke-width:1.6; }
+.dag-edge.indirect { stroke-dasharray:6 4; }
+.dag-node { position:absolute; }
+.dag-node .profile-node { width:100%; height:100%; padding:5px; gap:3px; line-height:1.15; }
+.dag-node .profile-node strong { font-size:.85rem; }
+.dag-node .profile-node small { font-size:.73rem; }
+.dag-node .profile-node .catalog-glyph { font-size:1.55rem; line-height:1.3; }
+.genealogy-details { margin-top:14px; padding:12px; border:1px solid var(--d-line); border-radius:6px; overflow-wrap:anywhere; }
+.genealogy-details summary { cursor:pointer; font-weight:700; color:var(--d-accent); }
+.genealogy-details li { margin:8px 0; }
+.genealogy-details p { margin:4px 0; }
+.genealogy-details a { color:var(--d-accent); text-decoration:underline; }
+
+.profile-alphabet-link { font:inherit; color:var(--d-accent); background:none; border:0; padding:0; text-align:left; text-decoration:underline; cursor:pointer; }
+.profile-alphabet-link:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }

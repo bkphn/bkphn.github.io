@@ -7,12 +7,12 @@ return [
         ''
     ],
     'interests' => [
-        'Uczenie głębokie',
-        'Sztuczna inteligencja',
-        'Uczenie federacyjne',
-        'Teoria grafów',
-        'Matematyka dyskretna',
-        'Formalizacja matematyki',
+        tr('deep_learning'),
+        tr('ai'),
+        tr('federated_learning'),
+        tr('graph_theory'),
+        tr('discrete_math'),
+        tr('formalization'),
     ],
     'profiles' => [
         ['label' => 'LinkedIn', 'icon' => 'linkedin', 'url' => 'https://www.linkedin.com/in/adam-karol-dra%C5%BCyk-a311b1358/'],
@@ -21,10 +21,10 @@ return [
         ['label' => 'ORCID', 'icon' => 'orcid', 'url' => ''],
     ],
     'details' => [
-        ['label' => 'Afiliacja', 'value' => ''],
-        ['label' => 'Stanowisko', 'value' => ''],
-        ['label' => 'Wykształcenie', 'value' => ''],
-        ['label' => 'Działalność organizacyjna', 'value' => ''],
+        ['label' => tr('affiliation'), 'value' => ''],
+        ['label' => tr('position'), 'value' => ''],
+        ['label' => tr('education'), 'value' => ''],
+        ['label' => tr('organizational'), 'value' => ''],
     ],
     'programming' => [
         'Python', 'PHP', 'SQL', 'JavaScript', 'C++', 'C#', 'Lean'

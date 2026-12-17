@@ -1,3 +1,4 @@
+<?php require_once dirname(__DIR__) . '/lang/bootstrap.php'; site_set_route('/dzialalnosc/'); ?>
 <?php
 $activities = require __DIR__ . '/dzialalnosc-data.php';
 
@@ -45,16 +46,17 @@ foreach ($activities as $activity) {
 krsort($groups, SORT_NUMERIC);
 ?>
 <!doctype html>
-<html lang="pl">
+<html lang="<?= site_language() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>Działalność naukowa | Adam Drażyk</title>
+    <title><?= t('scientific_activity') ?> | Adam Drażyk</title>
     <link rel="icon" type="image/x-icon" href="/images/icon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/publikacje/publikacje.css">
     <link rel="stylesheet" href="/dzialalnosc/dzialalnosc.css">
+  <?php site_head(); ?>
 </head>
 <body>
     <?php
@@ -65,15 +67,15 @@ krsort($groups, SORT_NUMERIC);
     <main class="activities-page publications-page site-page">
         <div class="page-heading">
             <div>
-                <p class="page-eyebrow">DZIAŁALNOŚĆ NAUKOWA</p>
-                <h1>Działalność naukowa</h1>
-                <p class="page-intro">Konferencje, postery, wystąpienia i pozostała działalność naukowa oraz popularnonaukowa.</p>
+                <p class="page-eyebrow"><?= t('research') ?></p>
+                <h1><?= t('scientific_activity') ?></h1>
+                <p class="page-intro"><?= t('activity_intro') ?></p>
             </div>
         </div>
 
         <div class="publications-card surface-card">
             <?php if (!$groups): ?>
-                <p class="publications-empty">Nie dodano jeszcze żadnych wpisów.</p>
+                <p class="publications-empty"><?= t('no_entries') ?></p>
             <?php else: ?>
                 <?php foreach ($groups as $year => $items): ?>
                     <section class="publications-year" aria-labelledby="year-<?= $year ?>">
@@ -117,7 +119,7 @@ krsort($groups, SORT_NUMERIC);
                                         <div class="publication-meta activity-meta">
                                             <h3 class="publication-title activity-title">
                                                 <?php if ($primary): ?>
-                                                    <a class="activity-primary-link" href="<?= activityEscape($primary) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= activityEscape($title . ' (nowa karta)') ?>"><?= activityEscape($title) ?></a>
+                                                    <a class="activity-primary-link" href="<?= activityEscape($primary) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= activityEscape($title . ' (' . tr('new_tab') . ')') ?>"><?= activityEscape($title) ?></a>
                                                 <?php else: ?>
                                                     <?= activityEscape($title) ?>
                                                 <?php endif; ?>
@@ -138,7 +140,7 @@ krsort($groups, SORT_NUMERIC);
                                         <?php if ($links): ?>
                                             <div class="activity-links">
                                                 <?php foreach ($links as $link): ?>
-                                                    <a class="publication-file activity-link" href="<?= activityEscape($link['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= activityEscape($link['label'] . ' — ' . $title . ' (nowa karta)') ?>">
+                                                    <a class="publication-file activity-link" href="<?= activityEscape($link['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= activityEscape($link['label'] . ' — ' . $title . ' (' . tr('new_tab') . ')') ?>">
                                                         <?= activityEscape($link['label']) ?>
                                                         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
                                                     </a>
@@ -153,7 +155,7 @@ krsort($groups, SORT_NUMERIC);
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
-        <p class="publications-note">Odnośniki do materiałów otwierają się w nowej karcie przeglądarki.</p>
+        <p class="publications-note"><?= t('material_note') ?></p>
     </main>
 </body>
 </html>

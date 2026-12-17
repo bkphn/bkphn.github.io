@@ -222,3 +222,73 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 @media(max-width:520px) { .games-grid { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none!important; } }
+
+.site-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+}
+.site-language {
+  position: relative;
+  justify-self: end;
+  font-size: 1rem;
+  z-index: 20;
+}
+.site-language summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-color);
+}
+.site-language summary::-webkit-details-marker { display: none; }
+.site-language summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.site-language[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.site-language-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 7px);
+  min-width: max-content;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-color);
+  box-shadow: var(--shadow-soft);
+}
+.site-language-options a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.site-language-options a:hover,
+.site-language-options a:focus-visible { background: #eaf2f4; color: var(--accent-color); }
+.site-language-options a[aria-current="true"] { font-weight: 700; color: var(--accent-color); }
+@media (max-width: 900px) {
+  .site-header .menu { gap: 10px 16px; }
+  .site-header .menu a { font-size: 1.12rem; }
+}
+@media (max-width: 740px) {
+  .site-header { grid-template-columns: 1fr auto; grid-template-areas: "name language" "menu menu"; gap: 15px 12px; }
+  .site-header .site-name { grid-area: name; justify-self: start; }
+  .site-header .menu { grid-area: menu; justify-content: center; }
+  .site-header .site-language { grid-area: language; }
+}
+@media (min-width: 741px) {
+  .site-header .menu { flex-wrap: nowrap; }
+  .site-header .menu a { white-space: nowrap; }
+}

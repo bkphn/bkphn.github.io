@@ -1,3 +1,4 @@
+<?php require_once dirname(__DIR__) . '/lang/bootstrap.php'; site_set_route('/publikacje/'); ?>
 <?php
 $publications = require __DIR__ . '/publikacje-data.php';
 $papersDirectory = dirname(__DIR__) . '/papers';
@@ -20,15 +21,16 @@ foreach ($publications as $publication) {
 krsort($groups, SORT_NUMERIC);
 ?>
 <!doctype html>
-<html lang="pl">
+<html lang="<?= site_language() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>Publikacje | Adam Drażyk</title>
+    <title><?= t('publications') ?> | Adam Drażyk</title>
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/publikacje/publikacje.css">
+  <?php site_head(); ?>
 </head>
 <body>
     <?php
@@ -39,21 +41,21 @@ krsort($groups, SORT_NUMERIC);
     <main class="publications-page site-page">
         <div class="publications-heading page-heading">
             <div>
-                <p class="publications-eyebrow page-eyebrow">DZIAŁALNOŚĆ NAUKOWA</p>
-                <h1>Publikacje</h1>
-                <p class="publications-intro page-intro">Lista publikacji naukowych w podziale na lata.</p>
+                <p class="publications-eyebrow page-eyebrow"><?= t('research') ?></p>
+                <h1><?= t('publications') ?></h1>
+                <p class="publications-intro page-intro"><?= t('publication_intro') ?></p>
             </div>
         </div>
 
         <div class="publications-card surface-card">
             <?php if (!$groups): ?>
-                <p class="publications-empty">Nie dodano jeszcze żadnych publikacji.</p>
+                <p class="publications-empty"><?= t('no_publications') ?></p>
             <?php else: ?>
                 <?php foreach ($groups as $year => $items): ?>
                     <section class="publications-year" aria-labelledby="year-<?= $year ?>">
                         <div class="publications-year-heading">
                             <h2 id="year-<?= $year ?>"><?= $year ?></h2>
-                            <span class="publications-year-count"><?= count($items) ?> <?= count($items) === 1 ? 'publikacja' : (count($items) >= 2 && count($items) <= 4 ? 'publikacje' : 'publikacji') ?></span>
+                            <span class="publications-year-count"><?= count($items) ?> <?= t(site_plural_key(count($items), 'publication')) ?></span>
                         </div>
                         <ol class="publications-list">
                             <?php foreach ($items as $publication): ?>
@@ -77,7 +79,7 @@ krsort($groups, SORT_NUMERIC);
                                 ?>
                                 <li class="publication-row">
                                     <?php if ($available): ?>
-                                        <a class="publication-link" href="<?= publicationEscape($url) ?>" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="<?= publicationEscape($title) ?> — otwórz PDF w nowej karcie">
+                                        <a class="publication-link" href="<?= publicationEscape($url) ?>" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="<?= publicationEscape($title) ?> — <?= t('open_pdf') ?>">
                                             <span class="publication-meta">
                                                 <b><span class="publication-title"><?= publicationEscape($title) ?></span></b>
                                                 <?php if ($authors !== ''): ?>
@@ -101,7 +103,7 @@ krsort($groups, SORT_NUMERIC);
                                                 <?php endif; ?>
                                             </span>
                                             <?php if ($fileName !== ''): ?>
-                                                <span class="publication-missing">Brak pliku PDF</span>
+                                                <span class="publication-missing"><?= t('missing_pdf') ?></span>
                                             <?php endif; ?>
                                         </div>
                                     <?php endif; ?>
@@ -112,7 +114,7 @@ krsort($groups, SORT_NUMERIC);
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
-        <p class="publications-note">Dostępne pliki PDF otwierają się w nowej karcie przeglądarki.</p>
+        <p class="publications-note"><?= t('publication_note') ?></p>
     </main>
 </body>
 </html>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/lang/bootstrap.php'; site_set_route('/'); ?>
 <?php
 $activePage = 'home';
 $home = require __DIR__ . '/home-data.php';
@@ -25,7 +26,7 @@ function homeIcon($name) {
     ];
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . ($icons[$name] ?? '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 16 16 8m-7 0h7v7" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') . '</svg>';
 }
-$name = homeText($home['name'] ?? '') ?: 'Strona osobista';
+$name = homeText($home['name'] ?? '') ?: tr('personal_site');
 $photo = homeImage($home['photo'] ?? '');
 $affiliation = homeText($home['affiliation'] ?? '');
 $bio = homeList($home['bio'] ?? []);
@@ -40,7 +41,7 @@ $office = homeText($contact['office'] ?? '');
 $address = homeText($contact['address'] ?? '');
 ?>
 <!doctype html>
-<html lang="pl">
+<html lang="<?= site_language() ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,21 +51,22 @@ $address = homeText($contact['address'] ?? '');
   <link rel="icon" type="image/x-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/home.css">
+  <?php site_head(); ?>
 </head>
 <body>
   <?php require __DIR__ . '/header.php'; ?>
   <main class="home-page site-page">
     <div class="home-overview surface-card">
-      <aside class="home-identity" aria-label="Zdjęcie i profile">
+      <aside class="home-identity" aria-label="<?= t('photo_profiles') ?>">
         <?php if ($photo): ?>
           <img class="home-photo" src="<?= homeEscape($photo) ?>" alt="<?= homeEscape($name) ?>">
         <?php else: ?>
           <div class="home-photo home-photo-placeholder" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="27" r="14"/><path d="M13 68c0-15 12-24 27-24s27 9 27 24"/></svg></div>
         <?php endif; ?>
         <?php if ($profiles): ?>
-          <nav class="home-profiles" aria-label="Profile zewnętrzne">
+          <nav class="home-profiles" aria-label="<?= t('external_profiles') ?>">
             <?php foreach ($profiles as $profile): $icon = homeText($profile['icon'] ?? ''); $image = homeImage($icon); ?>
-              <a class="home-profile" href="<?= homeEscape(homeUrl($profile['url'])) ?>" target="_blank" rel="noopener noreferrer" title="<?= homeEscape($profile['label']) ?>" aria-label="<?= homeEscape($profile['label']) ?> (nowa karta)">
+              <a class="home-profile" href="<?= homeEscape(homeUrl($profile['url'])) ?>" target="_blank" rel="noopener noreferrer" title="<?= homeEscape($profile['label']) ?>" aria-label="<?= homeEscape($profile['label']) ?> (<?= t('new_tab') ?>)">
                 <?php if ($image): ?><img src="<?= homeEscape($image) ?>" alt=""><?php else: ?><?= homeIcon($icon) ?><?php endif; ?>
               </a>
             <?php endforeach; ?>
@@ -74,24 +76,24 @@ $address = homeText($contact['address'] ?? '');
       <div class="home-introduction">
         <h1 class="page-title"><?= homeEscape($name) ?></h1>
         <?php if ($affiliation): ?><p class="home-affiliation"><?= homeEscape($affiliation) ?></p><?php endif; ?>
-        <?php if ($bio): ?><section class="home-bio" aria-labelledby="about-title"><h2 id="about-title">O mnie</h2><?php foreach ($bio as $paragraph): ?><p><?= homeEscape($paragraph) ?></p><?php endforeach; ?></section><?php endif; ?>
-        <?php if ($interests): ?><section class="home-interests" aria-labelledby="interests-title"><h2 id="interests-title">Zainteresowania naukowe</h2><ul class="home-interest-list"><?php foreach ($interests as $interest): ?><li><?= homeEscape($interest) ?></li><?php endforeach; ?></ul></section><?php endif; ?>
+        <?php if ($bio): ?><section class="home-bio" aria-labelledby="about-title"><h2 id="about-title"><?= t('about') ?></h2><?php foreach ($bio as $paragraph): ?><p><?= homeEscape($paragraph) ?></p><?php endforeach; ?></section><?php endif; ?>
+        <?php if ($interests): ?><section class="home-interests" aria-labelledby="interests-title"><h2 id="interests-title"><?= t('interests') ?></h2><ul class="home-interest-list"><?php foreach ($interests as $interest): ?><li><?= homeEscape($interest) ?></li><?php endforeach; ?></ul></section><?php endif; ?>
       </div>
     </div>
     <?php if ($details || $programming || $email || $office || $address): ?>
       <div class="home-information surface-card">
         <?php if ($details): ?>
-          <section class="home-section" aria-labelledby="details-title"><h2 id="details-title">Informacje</h2><dl class="home-details">
+          <section class="home-section" aria-labelledby="details-title"><h2 id="details-title"><?= t('details') ?></h2><dl class="home-details">
             <?php foreach ($details as $detail): $url = homeUrl($detail['url'] ?? ''); ?>
               <div><dt><?= homeEscape($detail['label']) ?></dt><dd><?php if ($url): ?><a href="<?= homeEscape($url) ?>" target="_blank" rel="noopener noreferrer"><?= homeEscape($detail['value']) ?></a><?php else: ?><?= homeEscape($detail['value']) ?><?php endif; ?></dd></div>
             <?php endforeach; ?>
           </dl></section>
         <?php endif; ?>
-        <?php if ($programming): ?><section class="home-section" aria-labelledby="programming-title"><h2 id="programming-title">Języki programowania</h2><ul class="home-programming-list"><?php foreach ($programming as $language): ?><li><?= homeEscape($language) ?></li><?php endforeach; ?></ul></section><?php endif; ?>
-        <?php if ($email || $office || $address): ?><section class="home-section" aria-labelledby="contact-title"><h2 id="contact-title">Kontakt</h2><dl class="home-details">
+        <?php if ($programming): ?><section class="home-section" aria-labelledby="programming-title"><h2 id="programming-title"><?= t('programming') ?></h2><ul class="home-programming-list"><?php foreach ($programming as $language): ?><li><?= homeEscape($language) ?></li><?php endforeach; ?></ul></section><?php endif; ?>
+        <?php if ($email || $office || $address): ?><section class="home-section" aria-labelledby="contact-title"><h2 id="contact-title"><?= t('contact') ?></h2><dl class="home-details">
           <?php if ($email): ?><div><dt>E-mail</dt><dd><a href="mailto:<?= homeEscape($email) ?>"><?= homeEscape($email) ?></a></dd></div><?php endif; ?>
-          <?php if ($office): ?><div><dt>Gabinet</dt><dd><?= homeEscape($office) ?></dd></div><?php endif; ?>
-          <?php if ($address): ?><div><dt>Adres</dt><dd class="home-address"><?= homeEscape($address) ?></dd></div><?php endif; ?>
+          <?php if ($office): ?><div><dt><?= t('office') ?></dt><dd><?= homeEscape($office) ?></dd></div><?php endif; ?>
+          <?php if ($address): ?><div><dt><?= t('address') ?></dt><dd class="home-address"><?= homeEscape($address) ?></dd></div><?php endif; ?>
         </dl></section><?php endif; ?>
       </div>
     <?php endif; ?>
