@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .site-language {
   position: relative;
   justify-self: end;
-  font-size: 0.80rem;
+  font-size: 1rem;
   line-height: 1.4;
   z-index: 20;
 }
