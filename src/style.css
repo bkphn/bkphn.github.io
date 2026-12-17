@@ -84,8 +84,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   white-space: nowrap;
   list-style: none;
   cursor: pointer;
-  font-weight: 700;
-  color: var(--accent-color);
+  font-weight: 400;
+  color: var(--text-color);
   text-decoration: none;
 }
 .site-language summary::marker { content: ""; }
