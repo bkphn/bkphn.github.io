@@ -7,11 +7,11 @@ return [
         ''
     ],
     'interests' => [
-        'Matematyka dyskretna',
-        'Przetwarzanie języka naturalnego (NLP)',
-        'Uczenie głębokie (Deep Learning)',
+        'Uczenie głębokie',
+        'Sztuczna inteligencja',
+        'Uczenie federacyjne',
         'Teoria grafów',
-        'Teoria typów',
+        'Matematyka dyskretna',
         'Formalizacja matematyki',
     ],
     'profiles' => [
