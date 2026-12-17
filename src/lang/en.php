@@ -205,7 +205,7 @@ return [
     'already_class' => 'This entry is already a detailed class — see its description below.',
     'no_classes' => 'This group has no further classes.',
     'choose_group' => 'Select a group to view its detailed classes.',
-    'msc_no_results' => 'No results. Try entering an MSC code or an English name.',
+    'msc_no_results' => 'No results.',
     'entries' => 'entries',
     'msc_error' => 'Could not load MSC2020.',
     'alphabet_eyebrow' => 'LEARNING ALPHABETS',
