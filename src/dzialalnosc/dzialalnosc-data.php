@@ -2,7 +2,7 @@
 return [
     [
         'year' => 2026,
-        'title' => tr('night_title'),
+        'title' => '21. Noc Naukowców Politechniki Śląskiej',
         'type' => tr('outreach'),
         'role' => tr('exhibitor'),
         'date' => tr('oct_date'),
@@ -11,7 +11,7 @@ return [
     ],
     [
         'year' => 2026,
-        'title' => tr('school_title'),
+        'title' => '69. Szkoła Matematyki Poglądowej',
         'type' => tr('conference'),
         'role' => tr('organizer'),
         'date' => tr('aug_range'),
@@ -22,7 +22,7 @@ return [
     ],
     [
         'year' => 2026,
-        'title' => tr('poster_title'),
+        'title' => 'Statystyka na tropie brudnych pieniędzy. Prawo Zipfa',
         'type' => 'Poster',
         'event' => '69. SMP',
         'date' => tr('aug_date'),
