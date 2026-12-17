@@ -17,10 +17,10 @@ $navigation = [
     <?php endforeach; ?>
   </nav>
   <details class="site-language" id="site-language">
-    <summary aria-label="<?= t('language') ?>"><span><?= strtoupper(site_language()) ?></span></summary>
+    <summary aria-label="<?= t('language') ?>: <?= htmlspecialchars($languages[site_language()], ENT_QUOTES, 'UTF-8') ?>"><span><?= strtoupper(site_language()) ?></span><span class="site-language-arrow" aria-hidden="true"></span></summary>
     <ul class="site-language-options">
       <?php foreach ($languages as $lang => $label): ?>
-        <li><a href="<?= site_url(site_route(), $lang) ?>" lang="<?= $lang ?>" hreflang="<?= $lang ?>"<?= site_language() === $lang ? ' aria-current="true"' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a></li>
+        <li><a href="<?= site_url(site_route(), $lang) ?>" lang="<?= $lang ?>" hreflang="<?= $lang ?>" aria-label="<?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>"<?= site_language() === $lang ? ' aria-current="true"' : '' ?>><?= strtoupper($lang) ?></a></li>
       <?php endforeach; ?>
     </ul>
   </details>
