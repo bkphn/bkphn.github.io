@@ -1,6 +1,6 @@
 <?php
 return [
-    'home' => 'Głōwnŏ zajta',
+    'home' => 'Przodniŏ zajta',
     'publications' => 'Publikacyje',
     'activity' => 'Działalność',
     'lab' => 'Laboratoryjum',
