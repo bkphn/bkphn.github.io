@@ -226,6 +226,8 @@ return [
     'three_lives' => 'W kożdym trybie zaczynŏsz z trzema życiami. Prawidłowŏ ôdpowiedź dowŏ jedyn punkt.',
     'choose_alphabets' => 'Wybier alfabety',
     'choose_alphabets_info' => 'Możesz sie uczyć jednego alfabetu abo połōnczyć pŏrã w jednyj rozgrywce.',
+    'choose_script_categories' => 'Wybier grupy alfabetōw',
+    'script_category_minimum' => 'Wybier grupy, co majōm nojmynij dwa alfabety.',
     'alphabet_category_european' => 'Ojropa',
     'alphabet_category_caucasian' => 'Kaukaz',
     'alphabet_category_middle_eastern' => 'Bliski Weschōd',

@@ -226,6 +226,8 @@ return [
     'three_lives' => 'In each mode you start with three lives. A correct answer earns one point.',
     'choose_alphabets' => 'Choose alphabets',
     'choose_alphabets_info' => 'Learn one alphabet or combine several in a single game.',
+    'choose_script_categories' => 'Choose alphabet groups',
+    'script_category_minimum' => 'Select groups containing at least two alphabets.',
     'alphabet_category_european' => 'European',
     'alphabet_category_caucasian' => 'Caucasian',
     'alphabet_category_middle_eastern' => 'Middle Eastern',

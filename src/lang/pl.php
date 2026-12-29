@@ -226,6 +226,8 @@ return [
     'three_lives' => 'W każdym trybie zaczynasz z trzema życiami. Prawidłowa odpowiedź daje jeden punkt.',
     'choose_alphabets' => 'Wybierz alfabety',
     'choose_alphabets_info' => 'Możesz uczyć się jednego alfabetu lub połączyć kilka w jednej rozgrywce.',
+    'choose_script_categories' => 'Wybierz grupy alfabetów',
+    'script_category_minimum' => 'Wybierz grupy obejmujące co najmniej dwa alfabety.',
     'alphabet_category_european' => 'Europejskie',
     'alphabet_category_caucasian' => 'Kaukaskie',
     'alphabet_category_middle_eastern' => 'Bliskowschodnie',

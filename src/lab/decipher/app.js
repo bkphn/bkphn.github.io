@@ -27,7 +27,7 @@
   const notice = document.getElementById('notice');
   const state = {
     screen: 'menu', data: null, quiz: null,
-    selectedIds: new Set(), pendingTimer: null, storageOk: true,
+    selectedIds: new Set(), selectedCategories: new Set(), pendingTimer: null, storageOk: true,
     catalogAlphabet: '1', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
@@ -95,6 +95,17 @@
   const alphabetMap = () => state.data.alphabetNames;
   const quizAlphabets = () => state.data.alphabets.filter(a => state.data.quizAlphabetIds.has(a.id));
 
+  const scriptAlphabets = () => quizAlphabets().filter(a => a.name !== 'IPA');
+  const categoryId = alphabet => ALPHABET_CATEGORIES.some(([id]) => id === alphabet.category) ? alphabet.category : 'other';
+  function groupAlphabets(alphabets) {
+    const groups = new Map(ALPHABET_CATEGORIES.map(([id]) => [id, []]));
+    for (const alphabet of alphabets) groups.get(categoryId(alphabet)).push(alphabet);
+    return ALPHABET_CATEGORIES.map(([id, title]) => ({
+      id, title, alphabets: groups.get(id).sort((a,b) => a.name.localeCompare(b.name, 'en'))
+    })).filter(group => group.alphabets.length);
+  }
+  const selectedScriptIds = () => scriptAlphabets().filter(a => state.selectedCategories.has(categoryId(a))).map(a => a.id);
+
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); return true; }
     catch (e) { state.storageOk = false; showNotice('@@storage_error@@'); return false; }
@@ -146,16 +157,8 @@
   }
   function renderAlphabetSelection() {
     cancelPending();
-    const groups = new Map(ALPHABET_CATEGORIES.map(([id]) => [id, []]));
-    for (const alphabet of quizAlphabets()) {
-      const group = groups.get(alphabet.category) ?? groups.get('other');
-      group.push(alphabet);
-    }
-    const selections = ALPHABET_CATEGORIES.map(([id, title]) => {
-      const alphabets = groups.get(id);
-      if (!alphabets.length) return '';
+    const selections = groupAlphabets(quizAlphabets()).map(({id, title, alphabets}) => {
       const tiles = alphabets
-        .sort((a, b) => a.name.localeCompare(b.name, 'en'))
         .map(a => `<label class="select-tile">
           <input type="checkbox" data-alpha="${esc(a.id)}" ${state.selectedIds.has(a.id) ? 'checked' : ''}>
           <span>${esc(a.name)}</span>
@@ -183,16 +186,67 @@
     const counter = byId('selected-count');
     if (counter) counter.textContent = `@@selected@@ ${state.selectedIds.size} @@of@@ ${quizAlphabets().length}`;
   }
+  function renderScriptCategorySelection() {
+    cancelPending();
+    const groups = groupAlphabets(scriptAlphabets());
+    screen('categories', `
+      <h2>@@choose_script_categories@@</h2>
+      <p class="decipher-lead">@@script_category_minimum@@</p>
+      <div class="alphabet-actions">
+        <button class="decipher-btn tertiary" data-action="select-all-categories" type="button">@@select_all@@</button>
+        <button class="decipher-btn tertiary" data-action="select-none-categories" type="button">@@select_none@@</button>
+        <span class="selected-count" id="selected-count"></span>
+      </div>
+      <div class="alphabet-grid">
+        ${groups.map(({id,title,alphabets}) => `<label class="select-tile">
+          <input type="checkbox" data-category="${esc(id)}" ${state.selectedCategories.has(id) ? 'checked' : ''}>
+          <span>${esc(title)} <small class="category-size">(${alphabets.length})</small></span>
+        </label>`).join('')}
+      </div>
+      <div class="decipher-toolbar">
+        <button type="button" class="decipher-btn" id="start-script" data-action="start-script">@@start_quiz@@</button>
+        <button type="button" class="decipher-btn secondary" data-action="back-menu">@@back@@</button>
+      </div>
+    `);
+    updateCategorySelectionCount();
+  }
+  function updateCategorySelectionCount() {
+    const groups = groupAlphabets(scriptAlphabets());
+    const count = groups.filter(group => state.selectedCategories.has(group.id)).length;
+    byId('selected-count').textContent = `@@selected@@ ${count} @@of@@ ${groups.length}`;
+    byId('start-script').disabled = selectedScriptIds().length < 2;
+  }
   function startQuiz(mode, selectedIds = []) {
     cancelPending();
-    const scripts = new Set(state.data.alphabets.filter(a => a.name !== 'IPA').map(a => a.id));
-    const chosen = state.data.letters.filter(l => l.quizEligible !== false && (mode === 'Script' ? scripts.has(l.alphabetId) : selectedIds.includes(l.alphabetId)));
+    const selected = new Set(selectedIds);
+    const scripts = new Set(scriptAlphabets().map(a => a.id));
+    const chosen = state.data.letters.filter(l => l.quizEligible !== false && selected.has(l.alphabetId) && (mode !== 'Script' || scripts.has(l.alphabetId)));
     if (!chosen.length) { showNotice('@@choose_at_least_one@@'); return; }
+    const ids = [...new Set(chosen.map(l => l.alphabetId))];
+    if (mode === 'Script' && ids.length < 2) { showNotice('@@script_category_minimum@@'); return; }
+    const owners = new Map();
+    if (mode === 'Script') {
+      for (const letter of chosen) {
+        for (const glyph of glyphVariants(letter)) {
+          const key = glyph.normalize('NFC');
+          if (!owners.has(key)) owners.set(key, new Set());
+          owners.get(key).add(letter.alphabetId);
+        }
+      }
+    }
     const byAlphabet = new Map();
     for (const letter of chosen) {
+      if (mode === 'Script') {
+        const indistinguishable = new Set();
+        for (const glyph of glyphVariants(letter)) {
+          for (const id of owners.get(glyph.normalize('NFC'))) indistinguishable.add(id);
+        }
+        if (indistinguishable.size >= ids.length) continue;
+      }
       if (!byAlphabet.has(letter.alphabetId)) byAlphabet.set(letter.alphabetId, []);
       byAlphabet.get(letter.alphabetId).push(letter);
     }
+    if (!byAlphabet.size) { showNotice('@@no_characters@@'); return; }
     state.quiz = {mode, selectedIds: selectedIds.slice(), letters:chosen, pools:[...byAlphabet.values()], score:0, lives:3, round:0, current:null, correct:'', answers:[], lock:false};
     nextQuestion();
   }
@@ -268,12 +322,27 @@
     const q = state.quiz;
     if (!q) return;
     const keyIds = q.mode === 'Script' ? [-1] : q.selectedIds;
-    store.games.push({score:q.score, alphabetIds:keyIds, playedAt:new Date().toISOString()});
-    persist();
+    const game = {score:q.score, alphabetIds:keyIds, playedAt:new Date().toISOString()};
     const map = alphabetMap();
-    const nameFromIds = ids => ids.includes(-1) ? 'Script' : ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>a.localeCompare(b)).join(' + ');
-    const key = nameFromIds(keyIds);
-    const best = Math.max(q.score, ...store.games.filter(g=>nameFromIds(g.alphabetIds||[])===key).map(g=>Number(g.score)||0));
+    const nameFromIds = ids => ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>a.localeCompare(b)).join(' + ');
+    let key, matches;
+    if (q.mode === 'Script') {
+      const groups = groupAlphabets(scriptAlphabets());
+      const chosen = new Set(q.selectedIds);
+      const selectedGroups = groups.filter(group => group.alphabets.some(a => chosen.has(a.id)));
+      game.scriptCategories = selectedGroups.map(group => group.id).sort();
+      const all = selectedGroups.length === groups.length;
+      key = all ? '@@all_scripts@@' : selectedGroups.map(group => group.title).join(' + ');
+      matches = g => g.alphabetIds?.includes(-1) && (Array.isArray(g.scriptCategories)
+        ? JSON.stringify([...g.scriptCategories].sort()) === JSON.stringify(game.scriptCategories)
+        : all);
+    } else {
+      key = nameFromIds(keyIds);
+      matches = g => !g.alphabetIds?.includes(-1) && nameFromIds(g.alphabetIds || []) === key;
+    }
+    store.games.push(game);
+    persist();
+    const best = Math.max(q.score, ...store.games.filter(matches).map(g=>Number(g.score)||0));
     screen('score', `
       <h2>@@game_over@@</h2>
       <p class="decipher-lead">@@game_over_info@@</p>
@@ -330,17 +399,37 @@
       saveCatalogAlphabet('1');
     }
     state.profileTrail = [];
-    const options = state.data.alphabets.map(a => `<option value="${esc(a.id)}" ${String(a.id) === state.catalogAlphabet ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+    const current = state.data.alphabets.find(a => String(a.id) === state.catalogAlphabet);
+    const groups = groupAlphabets(state.data.alphabets);
+    const groupButtons = groups.map(({id,title}) => `
+      <button type="button" class="catalog-picker-item catalog-picker-group${current && categoryId(current) === id ? ' is-current-group' : ''}" data-action="catalog-group" data-catalog-group="${esc(id)}" aria-expanded="false" aria-controls="catalog-group-${esc(id)}">
+        <span>${esc(title)}</span><span class="catalog-picker-arrow" aria-hidden="true"></span>
+      </button>`).join('');
+    const panels = groups.map(({id,title,alphabets}) => `
+      <div class="catalog-picker-options" id="catalog-group-${esc(id)}" data-catalog-panel="${esc(id)}" hidden>
+        <button type="button" class="catalog-picker-item catalog-picker-back" data-action="catalog-group-back">← ${esc(title)}</button>
+        ${alphabets.map(a => `<button type="button" class="catalog-picker-item" data-action="catalog-pick" data-alpha-id="${esc(a.id)}"${String(a.id) === state.catalogAlphabet ? ' aria-current="true"' : ''}>${esc(a.name)}</button>`).join('')}
+      </div>`).join('');
     screen('catalog', `
       <h2>@@character_catalog@@</h2>
       <p class="decipher-lead">@@catalog_info@@</p>
       <div class="catalog-controls">
-        <label for="catalog-alphabet">@@writing_system@@
-          <select id="catalog-alphabet">
-            <option value="" ${state.catalogAlphabet === '' ? 'selected' : ''}>@@all_scripts@@</option>
-            ${options}
-          </select>
-        </label>
+        <div class="catalog-picker-control">
+          <span id="catalog-alphabet-title">@@writing_system@@</span>
+          <div class="catalog-picker" id="catalog-picker">
+            <button type="button" class="catalog-picker-trigger" id="catalog-alphabet" data-action="toggle-catalog-picker" aria-expanded="false" aria-controls="catalog-picker-popup" aria-labelledby="catalog-alphabet-title catalog-alphabet-label">
+              <span id="catalog-alphabet-label">${esc(current?.name || '@@all_scripts@@')}</span>
+              <span class="catalog-picker-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="catalog-picker-popup" id="catalog-picker-popup" hidden>
+              <div class="catalog-picker-groups">
+                <button type="button" class="catalog-picker-item" data-action="catalog-pick" data-alpha-id=""${state.catalogAlphabet === '' ? ' aria-current="true"' : ''}>@@all_scripts@@</button>
+                ${groupButtons}
+              </div>
+              ${panels}
+            </div>
+          </div>
+        </div>
         <label for="catalog-search">@@search_character@@
           <input type="search" id="catalog-search" placeholder="@@decipher_example@@" value="${esc(state.catalogQuery)}" autocomplete="off">
         </label>
@@ -351,6 +440,55 @@
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">@@back_menu@@</button></div>
     `);
     updateCatalog(restore === true ? Math.max(CATALOG_BATCH_SIZE, state.catalogLoaded) : CATALOG_BATCH_SIZE, restore !== true);
+  }
+  function showCatalogCategory(id, focusOptions = false) {
+    const popup = byId('catalog-picker-popup');
+    if (!popup || popup.hidden) return;
+    if (id) popup.dataset.activeGroup = id;
+    else delete popup.dataset.activeGroup;
+    popup.querySelectorAll('[data-catalog-group]').forEach(button => {
+      button.setAttribute('aria-expanded', String(button.dataset.catalogGroup === id));
+    });
+    let active = null;
+    popup.querySelectorAll('[data-catalog-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.catalogPanel !== id;
+      if (!panel.hidden) active = panel;
+    });
+    if (focusOptions && active) {
+      (active.querySelector('[aria-current="true"]') || active.querySelector('[data-action="catalog-pick"]'))?.focus({preventScroll:true});
+    }
+  }
+  function openCatalogPicker() {
+    const popup = byId('catalog-picker-popup');
+    if (!popup) return;
+    popup.hidden = false;
+    byId('catalog-alphabet').setAttribute('aria-expanded', 'true');
+    showCatalogCategory(null);
+  }
+  function closeCatalogPicker(restoreFocus = false) {
+    const popup = byId('catalog-picker-popup');
+    if (!popup || popup.hidden) return;
+    showCatalogCategory(null);
+    popup.hidden = true;
+    const trigger = byId('catalog-alphabet');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) trigger.focus({preventScroll:true});
+  }
+  function selectCatalogAlphabet(id) {
+    const alphabet = state.data.alphabets.find(a => String(a.id) === id);
+    if (id !== '' && !alphabet) return;
+    saveCatalogAlphabet(id);
+    byId('catalog-alphabet-label').textContent = alphabet?.name || '@@all_scripts@@';
+    const picker = byId('catalog-picker');
+    picker.querySelectorAll('[data-action="catalog-pick"]').forEach(button => {
+      if (button.dataset.alphaId === id) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    picker.querySelectorAll('[data-catalog-group]').forEach(button => {
+      button.classList.toggle('is-current-group', !!alphabet && button.dataset.catalogGroup === categoryId(alphabet));
+    });
+    closeCatalogPicker(true);
+    updateCatalog();
   }
   function updateCatalog(limit = CATALOG_BATCH_SIZE, observe = true) {
     stopCatalogObserver();
@@ -565,22 +703,60 @@
     }
   });
   view.addEventListener('change', e => {
-    if (e.target.id === 'catalog-alphabet') {
-      saveCatalogAlphabet(e.target.value);
-      updateCatalog();
-    } else if (e.target.matches('[data-alpha]')) {
-
+    if (e.target.matches('[data-alpha]')) {
       const id = Number(e.target.dataset.alpha);
       if (e.target.checked) state.selectedIds.add(id);
       else state.selectedIds.delete(id);
       updateSelectionCount();
+    } else if (e.target.matches('[data-category]')) {
+      const id = e.target.dataset.category;
+      if (e.target.checked) state.selectedCategories.add(id);
+      else state.selectedCategories.delete(id);
+      updateCategorySelectionCount();
     }
+  });
+  view.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || !window.matchMedia('(min-width:641px) and (hover:hover)').matches) return;
+    const group = e.target.closest('[data-catalog-group]');
+    if (group) showCatalogCategory(group.dataset.catalogGroup);
+    else if (e.target.closest('.catalog-picker-groups [data-action="catalog-pick"]')) showCatalogCategory(null);
+  });
+  view.addEventListener('focusout', e => {
+    const picker = byId('catalog-picker');
+    if (picker && picker.contains(e.target) && e.relatedTarget && !picker.contains(e.relatedTarget)) closeCatalogPicker();
+  });
+  view.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && byId('catalog-picker-popup')?.hidden === false) {
+      e.preventDefault();
+      closeCatalogPicker(true);
+    }
+    if (e.key === 'ArrowDown' && e.target.id === 'catalog-alphabet') {
+      e.preventDefault();
+      openCatalogPicker();
+      byId('catalog-picker-popup').querySelector('.catalog-picker-item')?.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('pointerdown', e => {
+    const picker = byId('catalog-picker');
+    if (picker && !picker.contains(e.target)) closeCatalogPicker();
   });
   view.addEventListener('click', e => {
     const target = e.target.closest('[data-action]');
     if (!target) return;
     const action = target.dataset.action;
     if (action==='open-profile') openProfile(Number(target.dataset.letter));
+    else if (action==='toggle-catalog-picker') {
+      if (byId('catalog-picker-popup').hidden) openCatalogPicker();
+      else closeCatalogPicker(true);
+    }
+    else if (action==='catalog-group') showCatalogCategory(target.dataset.catalogGroup, true);
+    else if (action==='catalog-group-back') {
+      const popup = byId('catalog-picker-popup');
+      const group = popup.dataset.activeGroup;
+      showCatalogCategory(null);
+      popup.querySelector(`[data-catalog-group="${group}"]`)?.focus({preventScroll:true});
+    }
+    else if (action==='catalog-pick') selectCatalogAlphabet(target.dataset.alphaId);
     else if (action==='catalog-alphabet') {
       saveCatalogAlphabet(target.dataset.alphaId);
       state.catalogQuery = '';
@@ -592,7 +768,17 @@
     }
     else if (action==='back-catalog') backToCatalog();
     else if (action==='back-profile') { if (state.profileTrail.length) renderProfile(state.profileTrail.pop()); }
-    else if (action==='mode-script') startQuiz('Script');
+    else if (action==='mode-script') renderScriptCategorySelection();
+    else if (action==='select-all-categories' || action==='select-none-categories') {
+      state.selectedCategories = action==='select-all-categories' ? new Set(groupAlphabets(scriptAlphabets()).map(group => group.id)) : new Set();
+      view.querySelectorAll('[data-category]').forEach(el => { el.checked = state.selectedCategories.has(el.dataset.category); });
+      updateCategorySelectionCount();
+    }
+    else if (action==='start-script') {
+      const ids = selectedScriptIds();
+      if (ids.length < 2) { showNotice('@@script_category_minimum@@'); return; }
+      startQuiz('Script', ids);
+    }
     else if (action==='mode-letter') renderAlphabetSelection();
     else if (action==='select-all' || action==='select-none') {
       state.selectedIds = action==='select-all' ? new Set(quizAlphabets().map(a=>a.id)) : new Set();
