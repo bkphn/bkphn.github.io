@@ -441,6 +441,29 @@
     `);
     updateCatalog(restore === true ? Math.max(CATALOG_BATCH_SIZE, state.catalogLoaded) : CATALOG_BATCH_SIZE, restore !== true);
   }
+  function positionCatalogSubmenu() {
+    const popup = byId('catalog-picker-popup');
+    if (!popup || popup.hidden || !popup.dataset.activeGroup) return;
+    const panel = popup.querySelector('[data-catalog-panel]:not([hidden])');
+    if (!panel) return;
+    if (!window.matchMedia('(min-width:641px)').matches) {
+      panel.style.removeProperty('top');
+      return;
+    }
+    const group = popup.querySelector('[data-catalog-group][aria-expanded="true"]');
+    const groups = popup.querySelector('.catalog-picker-groups');
+    if (!group || !groups) return;
+    const row = group.getBoundingClientRect();
+    const list = groups.getBoundingClientRect();
+    const visibleTop = list.top + groups.clientTop;
+    const visibleBottom = visibleTop + groups.clientHeight;
+    if (row.bottom <= visibleTop || row.top >= visibleBottom) {
+      showCatalogCategory(null);
+      return;
+    }
+    panel.style.top = `${Math.max(row.top, visibleTop) - popup.getBoundingClientRect().top}px`;
+  }
+
   function showCatalogCategory(id, focusOptions = false) {
     const popup = byId('catalog-picker-popup');
     if (!popup || popup.hidden) return;
@@ -454,7 +477,8 @@
       panel.hidden = panel.dataset.catalogPanel !== id;
       if (!panel.hidden) active = panel;
     });
-    if (focusOptions && active) {
+    positionCatalogSubmenu();
+    if (focusOptions && active && !active.hidden) {
       (active.querySelector('[aria-current="true"]') || active.querySelector('[data-action="catalog-pick"]'))?.focus({preventScroll:true});
     }
   }
@@ -723,6 +747,11 @@
       updateCategorySelectionCount();
     }
   });
+  view.addEventListener('scroll', e => {
+    if (e.target.matches('.catalog-picker-groups')) positionCatalogSubmenu();
+  }, true);
+  window.addEventListener('resize', positionCatalogSubmenu);
+
   view.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse' || !window.matchMedia('(min-width:641px) and (hover:hover)').matches) return;
     const group = e.target.closest('[data-catalog-group]');
