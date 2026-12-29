@@ -1,194 +1,242 @@
 [
   {
     "id": 10,
-    "name": "Arabic"
+    "name": "Arabic",
+    "category": "middle_eastern"
   },
   {
     "id": 12,
-    "name": "Armenian"
+    "name": "Armenian",
+    "category": "caucasian"
   },
   {
     "id": 37,
-    "name": "Brahmi"
+    "name": "Brahmi",
+    "category": "historical"
   },
   {
     "id": 23,
-    "name": "Braille"
+    "name": "Braille",
+    "category": "specialized"
   },
   {
     "id": 22,
-    "name": "Burmese"
+    "name": "Burmese",
+    "category": "asian"
   },
   {
     "id": 17,
-    "name": "Cherokee"
+    "name": "Cherokee",
+    "category": "american"
   },
   {
     "id": 44,
-    "name": "Coptic"
+    "name": "Coptic",
+    "category": "african"
   },
   {
     "id": 28,
-    "name": "Cuneiform"
+    "name": "Cuneiform",
+    "category": "historical"
   },
   {
     "id": 2,
-    "name": "Cyrillic"
+    "name": "Cyrillic",
+    "category": "european"
   },
   {
     "id": 11,
-    "name": "Devanagari"
+    "name": "Devanagari",
+    "category": "asian"
   },
   {
     "id": 27,
-    "name": "Egyptian Hieroglyphs"
+    "name": "Egyptian Hieroglyphs",
+    "category": "historical"
   },
   {
     "id": 26,
-    "name": "Etruscan"
+    "name": "Etruscan",
+    "category": "historical"
   },
   {
     "id": 18,
-    "name": "Ge'ez"
+    "name": "Ge'ez",
+    "category": "african"
   },
   {
     "id": 40,
-    "name": "Asomtavruli"
+    "name": "Asomtavruli",
+    "category": "caucasian"
   },
   {
     "id": 6,
-    "name": "Mkhedruli"
+    "name": "Mkhedruli",
+    "category": "caucasian"
   },
   {
     "id": 41,
-    "name": "Nuskhuri"
+    "name": "Nuskhuri",
+    "category": "caucasian"
   },
   {
     "id": 7,
-    "name": "Glagolitic"
+    "name": "Glagolitic",
+    "category": "historical"
   },
   {
     "id": 32,
-    "name": "Gothic"
+    "name": "Gothic",
+    "category": "historical"
   },
   {
     "id": 4,
-    "name": "Greek"
+    "name": "Greek",
+    "category": "european"
   },
   {
     "id": 13,
-    "name": "Hangul"
+    "name": "Hangul",
+    "category": "asian"
   },
   {
     "id": 5,
-    "name": "Hebrew"
+    "name": "Hebrew",
+    "category": "middle_eastern"
   },
   {
     "id": 16,
-    "name": "Hiragana"
+    "name": "Hiragana",
+    "category": "asian"
   },
   {
     "id": 34,
-    "name": "Imperial Aramaic"
+    "name": "Imperial Aramaic",
+    "category": "historical"
   },
   {
     "id": 19,
-    "name": "Inuktitut"
+    "name": "Inuktitut",
+    "category": "american"
   },
   {
     "id": 29,
-    "name": "IPA"
+    "name": "IPA",
+    "category": "specialized"
   },
   {
     "id": 15,
-    "name": "Katakana"
+    "name": "Katakana",
+    "category": "asian"
   },
   {
     "id": 45,
-    "name": "Kharoshthi"
+    "name": "Kharoshthi",
+    "category": "historical"
   },
   {
     "id": 42,
-    "name": "Khmer"
+    "name": "Khmer",
+    "category": "asian"
   },
   {
     "id": 1,
-    "name": "Latin"
+    "name": "Latin",
+    "category": "european"
   },
   {
     "id": 39,
-    "name": "Linear A"
+    "name": "Linear A",
+    "category": "historical"
   },
   {
     "id": 33,
-    "name": "Linear B"
+    "name": "Linear B",
+    "category": "historical"
   },
   {
     "id": 47,
-    "name": "Meroitic Cursive"
+    "name": "Meroitic Cursive",
+    "category": "historical"
   },
   {
     "id": 46,
-    "name": "Meroitic Hieroglyphs"
+    "name": "Meroitic Hieroglyphs",
+    "category": "historical"
   },
   {
     "id": 24,
-    "name": "Morse"
+    "name": "Morse",
+    "category": "specialized"
   },
   {
     "id": 35,
-    "name": "Nabataean"
+    "name": "Nabataean",
+    "category": "historical"
   },
   {
     "id": 20,
-    "name": "Ogham"
+    "name": "Ogham",
+    "category": "historical"
   },
   {
     "id": 3,
-    "name": "Old Church Slavonic"
+    "name": "Old Church Slavonic",
+    "category": "historical"
   },
   {
     "id": 48,
-    "name": "Old North Arabian"
+    "name": "Old North Arabian",
+    "category": "historical"
   },
   {
     "id": 36,
-    "name": "Old South Arabian"
+    "name": "Old South Arabian",
+    "category": "historical"
   },
   {
     "id": 30,
-    "name": "Phoenician"
+    "name": "Phoenician",
+    "category": "historical"
   },
   {
     "id": 9,
-    "name": "Runes"
+    "name": "Runes",
+    "category": "historical"
   },
   {
     "id": 43,
-    "name": "Samaritan"
+    "name": "Samaritan",
+    "category": "middle_eastern"
   },
   {
     "id": 25,
-    "name": "Syriac"
+    "name": "Syriac",
+    "category": "middle_eastern"
   },
   {
     "id": 31,
-    "name": "Thai"
+    "name": "Thai",
+    "category": "asian"
   },
   {
     "id": 21,
-    "name": "Tifinagh"
+    "name": "Tifinagh",
+    "category": "african"
   },
   {
     "id": 49,
-    "name": "Man’yōgana"
+    "name": "Man’yōgana",
+    "category": "historical"
   },
   {
     "id": 50,
-    "name": "Moose Cree Syllabics"
+    "name": "Moose Cree Syllabics",
+    "category": "american"
   },
   {
     "id": 51,
-    "name": "American Morse"
+    "name": "American Morse",
+    "category": "specialized"
   }
 ]
