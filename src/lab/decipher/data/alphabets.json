@@ -238,5 +238,10 @@
     "id": 51,
     "name": "American Morse",
     "category": "specialized"
+  },
+  {
+    "id": 52,
+    "name": "Sitelen Pona (Toki Pona)",
+    "category": "constructed"
   }
 ]

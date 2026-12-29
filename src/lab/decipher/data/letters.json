@@ -13263,5 +13263,978 @@
     "glyph": "⋅-⋅⋅",
     "name": "X",
     "alphabetId": 51
+  },
+  {
+    "id": 2318,
+    "glyph": "󱤀",
+    "name": "a",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1900"
+  },
+  {
+    "id": 2319,
+    "glyph": "󱤁",
+    "name": "akesi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1901"
+  },
+  {
+    "id": 2320,
+    "glyph": "󱤂",
+    "name": "ala",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1902"
+  },
+  {
+    "id": 2321,
+    "glyph": "󱤃",
+    "name": "alasa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1903"
+  },
+  {
+    "id": 2322,
+    "glyph": "󱤄",
+    "name": "ale / ali",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1904"
+  },
+  {
+    "id": 2323,
+    "glyph": "󱤅",
+    "name": "anpa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1905"
+  },
+  {
+    "id": 2324,
+    "glyph": "󱤆",
+    "name": "ante",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1906"
+  },
+  {
+    "id": 2325,
+    "glyph": "󱤇",
+    "name": "anu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1907"
+  },
+  {
+    "id": 2326,
+    "glyph": "󱤈",
+    "name": "awen",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1908"
+  },
+  {
+    "id": 2327,
+    "glyph": "󱤉",
+    "name": "e",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1909"
+  },
+  {
+    "id": 2328,
+    "glyph": "󱤊",
+    "name": "en",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190A"
+  },
+  {
+    "id": 2329,
+    "glyph": "󱤋",
+    "name": "esun",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190B"
+  },
+  {
+    "id": 2330,
+    "glyph": "󱤌",
+    "name": "ijo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190C"
+  },
+  {
+    "id": 2331,
+    "glyph": "󱤍",
+    "name": "ike",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190D"
+  },
+  {
+    "id": 2332,
+    "glyph": "󱤎",
+    "name": "ilo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190E"
+  },
+  {
+    "id": 2333,
+    "glyph": "󱤏",
+    "name": "insa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F190F"
+  },
+  {
+    "id": 2334,
+    "glyph": "󱤐",
+    "name": "jaki",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1910"
+  },
+  {
+    "id": 2335,
+    "glyph": "󱤑",
+    "name": "jan",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1911"
+  },
+  {
+    "id": 2336,
+    "glyph": "󱤒",
+    "name": "jelo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1912"
+  },
+  {
+    "id": 2337,
+    "glyph": "󱤓",
+    "name": "jo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1913"
+  },
+  {
+    "id": 2338,
+    "glyph": "󱤔",
+    "name": "kala",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1914"
+  },
+  {
+    "id": 2339,
+    "glyph": "󱤕",
+    "name": "kalama",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1915"
+  },
+  {
+    "id": 2340,
+    "glyph": "󱤖",
+    "name": "kama",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1916"
+  },
+  {
+    "id": 2341,
+    "glyph": "󱤗",
+    "name": "kasi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1917"
+  },
+  {
+    "id": 2342,
+    "glyph": "󱤘",
+    "name": "ken",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1918"
+  },
+  {
+    "id": 2343,
+    "glyph": "󱤙",
+    "name": "kepeken",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1919"
+  },
+  {
+    "id": 2344,
+    "glyph": "󱤚",
+    "name": "kili",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191A"
+  },
+  {
+    "id": 2345,
+    "glyph": "󱤛",
+    "name": "kiwen",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191B"
+  },
+  {
+    "id": 2346,
+    "glyph": "󱤜",
+    "name": "ko",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191C"
+  },
+  {
+    "id": 2347,
+    "glyph": "󱤝",
+    "name": "kon",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191D"
+  },
+  {
+    "id": 2348,
+    "glyph": "󱤞",
+    "name": "kule",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191E"
+  },
+  {
+    "id": 2349,
+    "glyph": "󱤟",
+    "name": "kulupu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F191F"
+  },
+  {
+    "id": 2350,
+    "glyph": "󱤠",
+    "name": "kute",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1920"
+  },
+  {
+    "id": 2351,
+    "glyph": "󱤡",
+    "name": "la",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1921"
+  },
+  {
+    "id": 2352,
+    "glyph": "󱤢",
+    "name": "lape",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1922"
+  },
+  {
+    "id": 2353,
+    "glyph": "󱤣",
+    "name": "laso",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1923"
+  },
+  {
+    "id": 2354,
+    "glyph": "󱤤",
+    "name": "lawa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1924"
+  },
+  {
+    "id": 2355,
+    "glyph": "󱤥",
+    "name": "len",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1925"
+  },
+  {
+    "id": 2356,
+    "glyph": "󱤦",
+    "name": "lete",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1926"
+  },
+  {
+    "id": 2357,
+    "glyph": "󱤧",
+    "name": "li",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1927"
+  },
+  {
+    "id": 2358,
+    "glyph": "󱤨",
+    "name": "lili",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1928"
+  },
+  {
+    "id": 2359,
+    "glyph": "󱤩",
+    "name": "linja",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1929"
+  },
+  {
+    "id": 2360,
+    "glyph": "󱤪",
+    "name": "lipu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192A"
+  },
+  {
+    "id": 2361,
+    "glyph": "󱤫",
+    "name": "loje",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192B"
+  },
+  {
+    "id": 2362,
+    "glyph": "󱤬",
+    "name": "lon",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192C"
+  },
+  {
+    "id": 2363,
+    "glyph": "󱤭",
+    "name": "luka",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192D"
+  },
+  {
+    "id": 2364,
+    "glyph": "󱤮",
+    "name": "lukin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192E"
+  },
+  {
+    "id": 2365,
+    "glyph": "󱤯",
+    "name": "lupa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F192F"
+  },
+  {
+    "id": 2366,
+    "glyph": "󱤰",
+    "name": "ma",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1930"
+  },
+  {
+    "id": 2367,
+    "glyph": "󱤱",
+    "name": "mama",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1931"
+  },
+  {
+    "id": 2368,
+    "glyph": "󱤲",
+    "name": "mani",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1932"
+  },
+  {
+    "id": 2369,
+    "glyph": "󱤳",
+    "name": "meli",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1933"
+  },
+  {
+    "id": 2370,
+    "glyph": "󱤴",
+    "name": "mi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1934"
+  },
+  {
+    "id": 2371,
+    "glyph": "󱤵",
+    "name": "mije",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1935"
+  },
+  {
+    "id": 2372,
+    "glyph": "󱤶",
+    "name": "moku",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1936"
+  },
+  {
+    "id": 2373,
+    "glyph": "󱤷",
+    "name": "moli",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1937"
+  },
+  {
+    "id": 2374,
+    "glyph": "󱤸",
+    "name": "monsi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1938"
+  },
+  {
+    "id": 2375,
+    "glyph": "󱤹",
+    "name": "mu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1939"
+  },
+  {
+    "id": 2376,
+    "glyph": "󱤺",
+    "name": "mun",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193A"
+  },
+  {
+    "id": 2377,
+    "glyph": "󱤻",
+    "name": "musi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193B"
+  },
+  {
+    "id": 2378,
+    "glyph": "󱤼",
+    "name": "mute",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193C"
+  },
+  {
+    "id": 2379,
+    "glyph": "󱤽",
+    "name": "nanpa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193D"
+  },
+  {
+    "id": 2380,
+    "glyph": "󱤾",
+    "name": "nasa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193E"
+  },
+  {
+    "id": 2381,
+    "glyph": "󱤿",
+    "name": "nasin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F193F"
+  },
+  {
+    "id": 2382,
+    "glyph": "󱥀",
+    "name": "nena",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1940"
+  },
+  {
+    "id": 2383,
+    "glyph": "󱥁",
+    "name": "ni",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1941"
+  },
+  {
+    "id": 2384,
+    "glyph": "󱥂",
+    "name": "nimi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1942"
+  },
+  {
+    "id": 2385,
+    "glyph": "󱥃",
+    "name": "noka",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1943"
+  },
+  {
+    "id": 2386,
+    "glyph": "󱥄",
+    "name": "o",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1944"
+  },
+  {
+    "id": 2387,
+    "glyph": "󱥅",
+    "name": "olin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1945"
+  },
+  {
+    "id": 2388,
+    "glyph": "󱥆",
+    "name": "ona",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1946"
+  },
+  {
+    "id": 2389,
+    "glyph": "󱥇",
+    "name": "open",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1947"
+  },
+  {
+    "id": 2390,
+    "glyph": "󱥈",
+    "name": "pakala",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1948"
+  },
+  {
+    "id": 2391,
+    "glyph": "󱥉",
+    "name": "pali",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1949"
+  },
+  {
+    "id": 2392,
+    "glyph": "󱥊",
+    "name": "palisa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194A"
+  },
+  {
+    "id": 2393,
+    "glyph": "󱥋",
+    "name": "pan",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194B"
+  },
+  {
+    "id": 2394,
+    "glyph": "󱥌",
+    "name": "pana",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194C"
+  },
+  {
+    "id": 2395,
+    "glyph": "󱥍",
+    "name": "pi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194D"
+  },
+  {
+    "id": 2396,
+    "glyph": "󱥎",
+    "name": "pilin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194E"
+  },
+  {
+    "id": 2397,
+    "glyph": "󱥏",
+    "name": "pimeja",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F194F"
+  },
+  {
+    "id": 2398,
+    "glyph": "󱥐",
+    "name": "pini",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1950"
+  },
+  {
+    "id": 2399,
+    "glyph": "󱥑",
+    "name": "pipi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1951"
+  },
+  {
+    "id": 2400,
+    "glyph": "󱥒",
+    "name": "poka",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1952"
+  },
+  {
+    "id": 2401,
+    "glyph": "󱥓",
+    "name": "poki",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1953"
+  },
+  {
+    "id": 2402,
+    "glyph": "󱥔",
+    "name": "pona",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1954"
+  },
+  {
+    "id": 2403,
+    "glyph": "󱥕",
+    "name": "pu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1955"
+  },
+  {
+    "id": 2404,
+    "glyph": "󱥖",
+    "name": "sama",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1956"
+  },
+  {
+    "id": 2405,
+    "glyph": "󱥗",
+    "name": "seli",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1957"
+  },
+  {
+    "id": 2406,
+    "glyph": "󱥘",
+    "name": "selo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1958"
+  },
+  {
+    "id": 2407,
+    "glyph": "󱥙",
+    "name": "seme",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1959"
+  },
+  {
+    "id": 2408,
+    "glyph": "󱥚",
+    "name": "sewi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195A"
+  },
+  {
+    "id": 2409,
+    "glyph": "󱥛",
+    "name": "sijelo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195B"
+  },
+  {
+    "id": 2410,
+    "glyph": "󱥜",
+    "name": "sike",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195C"
+  },
+  {
+    "id": 2411,
+    "glyph": "󱥝",
+    "name": "sin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195D"
+  },
+  {
+    "id": 2412,
+    "glyph": "󱥞",
+    "name": "sina",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195E"
+  },
+  {
+    "id": 2413,
+    "glyph": "󱥟",
+    "name": "sinpin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F195F"
+  },
+  {
+    "id": 2414,
+    "glyph": "󱥠",
+    "name": "sitelen",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1960"
+  },
+  {
+    "id": 2415,
+    "glyph": "󱥡",
+    "name": "sona",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1961"
+  },
+  {
+    "id": 2416,
+    "glyph": "󱥢",
+    "name": "soweli",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1962"
+  },
+  {
+    "id": 2417,
+    "glyph": "󱥣",
+    "name": "suli",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1963"
+  },
+  {
+    "id": 2418,
+    "glyph": "󱥤",
+    "name": "suno",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1964"
+  },
+  {
+    "id": 2419,
+    "glyph": "󱥥",
+    "name": "supa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1965"
+  },
+  {
+    "id": 2420,
+    "glyph": "󱥦",
+    "name": "suwi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1966"
+  },
+  {
+    "id": 2421,
+    "glyph": "󱥧",
+    "name": "tan",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1967"
+  },
+  {
+    "id": 2422,
+    "glyph": "󱥨",
+    "name": "taso",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1968"
+  },
+  {
+    "id": 2423,
+    "glyph": "󱥩",
+    "name": "tawa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1969"
+  },
+  {
+    "id": 2424,
+    "glyph": "󱥪",
+    "name": "telo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196A"
+  },
+  {
+    "id": 2425,
+    "glyph": "󱥫",
+    "name": "tenpo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196B"
+  },
+  {
+    "id": 2426,
+    "glyph": "󱥬",
+    "name": "toki",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196C"
+  },
+  {
+    "id": 2427,
+    "glyph": "󱥭",
+    "name": "tomo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196D"
+  },
+  {
+    "id": 2428,
+    "glyph": "󱥮",
+    "name": "tu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196E"
+  },
+  {
+    "id": 2429,
+    "glyph": "󱥯",
+    "name": "unpa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F196F"
+  },
+  {
+    "id": 2430,
+    "glyph": "󱥰",
+    "name": "uta",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1970"
+  },
+  {
+    "id": 2431,
+    "glyph": "󱥱",
+    "name": "utala",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1971"
+  },
+  {
+    "id": 2432,
+    "glyph": "󱥲",
+    "name": "walo",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1972"
+  },
+  {
+    "id": 2433,
+    "glyph": "󱥳",
+    "name": "wan",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1973"
+  },
+  {
+    "id": 2434,
+    "glyph": "󱥴",
+    "name": "waso",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1974"
+  },
+  {
+    "id": 2435,
+    "glyph": "󱥵",
+    "name": "wawa",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1975"
+  },
+  {
+    "id": 2436,
+    "glyph": "󱥶",
+    "name": "weka",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1976"
+  },
+  {
+    "id": 2437,
+    "glyph": "󱥷",
+    "name": "wile",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1977"
+  },
+  {
+    "id": 2438,
+    "glyph": "󱥸",
+    "name": "namako",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1978"
+  },
+  {
+    "id": 2439,
+    "glyph": "󱥹",
+    "name": "kin",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1979"
+  },
+  {
+    "id": 2440,
+    "glyph": "󱥺",
+    "name": "oko",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197A"
+  },
+  {
+    "id": 2441,
+    "glyph": "󱥻",
+    "name": "kipisi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197B"
+  },
+  {
+    "id": 2442,
+    "glyph": "󱥼",
+    "name": "leko",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197C"
+  },
+  {
+    "id": 2443,
+    "glyph": "󱥽",
+    "name": "monsuta",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197D"
+  },
+  {
+    "id": 2444,
+    "glyph": "󱥾",
+    "name": "tonsi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197E"
+  },
+  {
+    "id": 2445,
+    "glyph": "󱥿",
+    "name": "jasima",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F197F"
+  },
+  {
+    "id": 2446,
+    "glyph": "󱦀",
+    "name": "kijetesantakalu",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1980"
+  },
+  {
+    "id": 2447,
+    "glyph": "󱦁",
+    "name": "soko",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1981"
+  },
+  {
+    "id": 2448,
+    "glyph": "󱦂",
+    "name": "meso",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1982"
+  },
+  {
+    "id": 2449,
+    "glyph": "󱦃",
+    "name": "epiku",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1983"
+  },
+  {
+    "id": 2450,
+    "glyph": "󱦅",
+    "name": "lanpan",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1985"
+  },
+  {
+    "id": 2451,
+    "glyph": "󱦆",
+    "name": "n",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1986"
+  },
+  {
+    "id": 2452,
+    "glyph": "󱦇",
+    "name": "misikeke",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1987"
+  },
+  {
+    "id": 2453,
+    "glyph": "󱦈",
+    "name": "ku",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F1988"
+  },
+  {
+    "id": 2454,
+    "glyph": "󱦢",
+    "name": "majuna",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F19A2"
+  },
+  {
+    "id": 2455,
+    "glyph": "󱦤",
+    "name": "linluwi",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F19A4"
+  },
+  {
+    "id": 2456,
+    "glyph": "󱦦",
+    "name": "su",
+    "alphabetId": 52,
+    "catalogCode": "UCSUR F19A6"
   }
 ]
