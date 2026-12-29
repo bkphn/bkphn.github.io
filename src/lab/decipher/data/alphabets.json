@@ -268,22 +268,6 @@
     "fontMapping": "Aurebesh AF Canon"
   },
   {
-    "id": 56,
-    "name": "Mandalorian",
-    "category": "fictional",
-    "fontCredit": "Mando AF — AurekFonts (CC0)",
-    "fontSource": "https://aurekfonts.github.io/?font=MandoAF",
-    "fontMapping": "Mando AF"
-  },
-  {
-    "id": 57,
-    "name": "Ur-Kittât",
-    "category": "fictional",
-    "fontCredit": "Ur-Kittat — Luke Daley (CC BY-ND 4.0)",
-    "fontSource": "https://aurekfonts.github.io/index.html?font=UrKittat",
-    "fontMapping": "Ur-Kittat"
-  },
-  {
     "id": 58,
     "name": "Standard Galactic Alphabet",
     "category": "fictional",

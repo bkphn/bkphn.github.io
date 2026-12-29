@@ -14780,318 +14780,6 @@
     "transliteration": "Z"
   },
   {
-    "id": 2543,
-    "glyph": "a",
-    "name": "A",
-    "alphabetId": 56
-  },
-  {
-    "id": 2544,
-    "glyph": "b",
-    "name": "B",
-    "alphabetId": 56
-  },
-  {
-    "id": 2545,
-    "glyph": "c",
-    "name": "C",
-    "alphabetId": 56
-  },
-  {
-    "id": 2546,
-    "glyph": "d",
-    "name": "D",
-    "alphabetId": 56
-  },
-  {
-    "id": 2547,
-    "glyph": "e",
-    "name": "E",
-    "alphabetId": 56
-  },
-  {
-    "id": 2548,
-    "glyph": "f",
-    "name": "F",
-    "alphabetId": 56
-  },
-  {
-    "id": 2549,
-    "glyph": "g",
-    "name": "G",
-    "alphabetId": 56
-  },
-  {
-    "id": 2550,
-    "glyph": "h",
-    "name": "H",
-    "alphabetId": 56
-  },
-  {
-    "id": 2551,
-    "glyph": "i",
-    "name": "I",
-    "alphabetId": 56
-  },
-  {
-    "id": 2552,
-    "glyph": "j",
-    "name": "J",
-    "alphabetId": 56
-  },
-  {
-    "id": 2553,
-    "glyph": "k",
-    "name": "K",
-    "alphabetId": 56
-  },
-  {
-    "id": 2554,
-    "glyph": "l",
-    "name": "L",
-    "alphabetId": 56
-  },
-  {
-    "id": 2555,
-    "glyph": "m",
-    "name": "M",
-    "alphabetId": 56
-  },
-  {
-    "id": 2556,
-    "glyph": "n",
-    "name": "N",
-    "alphabetId": 56
-  },
-  {
-    "id": 2557,
-    "glyph": "o",
-    "name": "O",
-    "alphabetId": 56
-  },
-  {
-    "id": 2558,
-    "glyph": "p",
-    "name": "P",
-    "alphabetId": 56
-  },
-  {
-    "id": 2559,
-    "glyph": "q",
-    "name": "Q",
-    "alphabetId": 56
-  },
-  {
-    "id": 2560,
-    "glyph": "r",
-    "name": "R",
-    "alphabetId": 56
-  },
-  {
-    "id": 2561,
-    "glyph": "s",
-    "name": "S",
-    "alphabetId": 56
-  },
-  {
-    "id": 2562,
-    "glyph": "t",
-    "name": "T",
-    "alphabetId": 56
-  },
-  {
-    "id": 2563,
-    "glyph": "u",
-    "name": "U",
-    "alphabetId": 56
-  },
-  {
-    "id": 2564,
-    "glyph": "v",
-    "name": "V",
-    "alphabetId": 56
-  },
-  {
-    "id": 2565,
-    "glyph": "w",
-    "name": "W",
-    "alphabetId": 56
-  },
-  {
-    "id": 2566,
-    "glyph": "x",
-    "name": "X",
-    "alphabetId": 56
-  },
-  {
-    "id": 2567,
-    "glyph": "y",
-    "name": "Y",
-    "alphabetId": 56
-  },
-  {
-    "id": 2568,
-    "glyph": "z",
-    "name": "Z",
-    "alphabetId": 56
-  },
-  {
-    "id": 2569,
-    "glyph": "a",
-    "name": "A",
-    "alphabetId": 57
-  },
-  {
-    "id": 2570,
-    "glyph": "b",
-    "name": "B",
-    "alphabetId": 57
-  },
-  {
-    "id": 2571,
-    "glyph": "c",
-    "name": "C",
-    "alphabetId": 57
-  },
-  {
-    "id": 2572,
-    "glyph": "d",
-    "name": "D",
-    "alphabetId": 57
-  },
-  {
-    "id": 2573,
-    "glyph": "e",
-    "name": "E",
-    "alphabetId": 57
-  },
-  {
-    "id": 2574,
-    "glyph": "f",
-    "name": "F",
-    "alphabetId": 57
-  },
-  {
-    "id": 2575,
-    "glyph": "g",
-    "name": "G",
-    "alphabetId": 57
-  },
-  {
-    "id": 2576,
-    "glyph": "h",
-    "name": "H",
-    "alphabetId": 57
-  },
-  {
-    "id": 2577,
-    "glyph": "i",
-    "name": "I",
-    "alphabetId": 57
-  },
-  {
-    "id": 2578,
-    "glyph": "j",
-    "name": "J",
-    "alphabetId": 57
-  },
-  {
-    "id": 2579,
-    "glyph": "k",
-    "name": "K",
-    "alphabetId": 57
-  },
-  {
-    "id": 2580,
-    "glyph": "l",
-    "name": "L",
-    "alphabetId": 57
-  },
-  {
-    "id": 2581,
-    "glyph": "m",
-    "name": "M",
-    "alphabetId": 57
-  },
-  {
-    "id": 2582,
-    "glyph": "n",
-    "name": "N",
-    "alphabetId": 57
-  },
-  {
-    "id": 2583,
-    "glyph": "o",
-    "name": "O",
-    "alphabetId": 57
-  },
-  {
-    "id": 2584,
-    "glyph": "p",
-    "name": "P",
-    "alphabetId": 57
-  },
-  {
-    "id": 2585,
-    "glyph": "q",
-    "name": "Q",
-    "alphabetId": 57
-  },
-  {
-    "id": 2586,
-    "glyph": "r",
-    "name": "R",
-    "alphabetId": 57
-  },
-  {
-    "id": 2587,
-    "glyph": "s",
-    "name": "S",
-    "alphabetId": 57
-  },
-  {
-    "id": 2588,
-    "glyph": "t",
-    "name": "T",
-    "alphabetId": 57
-  },
-  {
-    "id": 2589,
-    "glyph": "u",
-    "name": "U",
-    "alphabetId": 57
-  },
-  {
-    "id": 2590,
-    "glyph": "v",
-    "name": "V",
-    "alphabetId": 57
-  },
-  {
-    "id": 2591,
-    "glyph": "w",
-    "name": "W",
-    "alphabetId": 57
-  },
-  {
-    "id": 2592,
-    "glyph": "x",
-    "name": "X",
-    "alphabetId": 57
-  },
-  {
-    "id": 2593,
-    "glyph": "y",
-    "name": "Y",
-    "alphabetId": 57
-  },
-  {
-    "id": 2594,
-    "glyph": "z",
-    "name": "Z",
-    "alphabetId": 57
-  },
-  {
     "id": 2595,
     "glyph": "",
     "name": "A",
@@ -15297,7 +14985,7 @@
   {
     "id": 2624,
     "glyph": "",
-    "name": "Quesse",
+    "name": "Quessë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E003"
   },
@@ -15325,14 +15013,14 @@
   {
     "id": 2628,
     "glyph": "",
-    "name": "Ungwe",
+    "name": "Ungwë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E007"
   },
   {
     "id": 2629,
     "glyph": "",
-    "name": "Thuule (Suule)",
+    "name": "Thúlë (Súlë)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E008"
   },
@@ -15381,14 +15069,14 @@
   {
     "id": 2636,
     "glyph": "",
-    "name": "Unque",
+    "name": "Unquë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E00F"
   },
   {
     "id": 2637,
     "glyph": "",
-    "name": "Nuumen",
+    "name": "Númen",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E010"
   },
@@ -15409,14 +15097,14 @@
   {
     "id": 2640,
     "glyph": "",
-    "name": "Nwalme (Ngwalme)",
+    "name": "Nwalmë (Ngwalmë)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E013"
   },
   {
     "id": 2641,
     "glyph": "",
-    "name": "Oore",
+    "name": "Órë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E014"
   },
@@ -15465,7 +15153,7 @@
   {
     "id": 2648,
     "glyph": "",
-    "name": "Extended Quesse",
+    "name": "Extended Quessë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E01B"
   },
@@ -15493,14 +15181,14 @@
   {
     "id": 2652,
     "glyph": "",
-    "name": "Extended Ungwe",
+    "name": "Extended Ungwë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E01F"
   },
   {
     "id": 2653,
     "glyph": "",
-    "name": "Roomen",
+    "name": "Rómen",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E020"
   },
@@ -15514,7 +15202,7 @@
   {
     "id": 2655,
     "glyph": "",
-    "name": "Lambe",
+    "name": "Lambë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E022"
   },
@@ -15528,28 +15216,28 @@
   {
     "id": 2657,
     "glyph": "",
-    "name": "Silme",
+    "name": "Silmë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E024"
   },
   {
     "id": 2658,
     "glyph": "",
-    "name": "Silme Nuquerna",
+    "name": "Silmë Nuquerna",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E025"
   },
   {
     "id": 2659,
     "glyph": "",
-    "name": "Aare (Aaze, Esse)",
+    "name": "Árë (Ázë, Essë)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E026"
   },
   {
     "id": 2660,
     "glyph": "",
-    "name": "Aare Nuquerna (Aaze N., Esse N.)",
+    "name": "Árë Nuquerna (Ázë Nuquerna, Essë Nuquerna)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E027"
   },
@@ -15577,14 +15265,14 @@
   {
     "id": 2664,
     "glyph": "",
-    "name": "Uure",
+    "name": "Úrë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E02B"
   },
   {
     "id": 2665,
     "glyph": "",
-    "name": "Long Carrier",
+    "name": "Ára (Long Carrier)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E02C"
   },
@@ -15598,14 +15286,14 @@
   {
     "id": 2667,
     "glyph": "",
-    "name": "Short Carrier",
+    "name": "Telco (Short Carrier)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E02E"
   },
   {
     "id": 2668,
     "glyph": "",
-    "name": "Reversed Osse",
+    "name": "Reversed Ossë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E030"
   },
@@ -15619,7 +15307,7 @@
   {
     "id": 2670,
     "glyph": "",
-    "name": "Osse",
+    "name": "Ossë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E032"
   },
@@ -15682,28 +15370,28 @@
   {
     "id": 2679,
     "glyph": "",
-    "name": "Uure With Slash",
+    "name": "Úrë With Slash",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E082"
   },
   {
     "id": 2680,
     "glyph": "",
-    "name": "Uure With Slash Alt",
+    "name": "Úrë With Slash Alt",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E083"
   },
   {
     "id": 2681,
     "glyph": "",
-    "name": "Long Carrier Alt",
+    "name": "Ára (Long Carrier Alt)",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E084"
   },
   {
     "id": 2682,
     "glyph": "",
-    "name": "Osse With Tick",
+    "name": "Ossë With Tick",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E085"
   },
@@ -15717,7 +15405,7 @@
   {
     "id": 2684,
     "glyph": "",
-    "name": "Lambe Small",
+    "name": "Lambë Small",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E087"
   },
@@ -15768,7 +15456,8 @@
     "glyph": "",
     "name": "MB",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E086"
+    "catalogCode": "UCSUR E086",
+    "transliteration": "mh (Elvish); mb (Moria, Erebor)"
   },
   {
     "id": 2692,
@@ -15803,7 +15492,8 @@
     "glyph": "",
     "name": "N",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E08B"
+    "catalogCode": "UCSUR E08B",
+    "transliteration": "n (Daeron); r (Moria, Erebor)"
   },
   {
     "id": 2697,
@@ -15817,7 +15507,8 @@
     "glyph": "",
     "name": "J",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E08D"
+    "catalogCode": "UCSUR E08D",
+    "transliteration": "j (Daeron, Erebor)"
   },
   {
     "id": 2699,
@@ -15831,14 +15522,16 @@
     "glyph": "",
     "name": "ZH",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E08F"
+    "catalogCode": "UCSUR E08F",
+    "transliteration": "zh (Daeron, Erebor)"
   },
   {
     "id": 2701,
     "glyph": "",
     "name": "NJ",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E090"
+    "catalogCode": "UCSUR E090",
+    "transliteration": "nj (Daeron); z (Moria); ks / x (Erebor)"
   },
   {
     "id": 2702,
@@ -15873,7 +15566,8 @@
     "glyph": "",
     "name": "ENG",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E095"
+    "catalogCode": "UCSUR E095",
+    "transliteration": "ŋ (Daeron); n (Moria, Erebor)"
   },
   {
     "id": 2707,
@@ -15922,14 +15616,16 @@
     "glyph": "",
     "name": "R",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E09C"
+    "catalogCode": "UCSUR E09C",
+    "transliteration": "r (Daeron); j (Moria); g (Erebor)"
   },
   {
     "id": 2714,
     "glyph": "",
     "name": "RH",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E09D"
+    "catalogCode": "UCSUR E09D",
+    "transliteration": "rh (Daeron); zh (Moria); gh (Erebor)"
   },
   {
     "id": 2715,
@@ -15950,28 +15646,32 @@
     "glyph": "",
     "name": "NG",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0A0"
+    "catalogCode": "UCSUR E0A0",
+    "transliteration": "ng (Daeron); nd (Moria, Erebor)"
   },
   {
     "id": 2718,
     "glyph": "",
     "name": "S",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0A1"
+    "catalogCode": "UCSUR E0A1",
+    "transliteration": "s (Daeron); h (Moria, Erebor)"
   },
   {
     "id": 2719,
     "glyph": "",
     "name": "KHUZDUL GLOTTAL STOP",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0A2"
+    "catalogCode": "UCSUR E0A2",
+    "transliteration": "s (Daeron); ʔ (Moria)"
   },
   {
     "id": 2720,
     "glyph": "",
     "name": "Z",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0A3"
+    "catalogCode": "UCSUR E0A3",
+    "transliteration": "ss / z (Elvish); ng (Moria, Erebor)"
   },
   {
     "id": 2721,
@@ -15985,7 +15685,8 @@
     "glyph": "",
     "name": "ND",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0A5"
+    "catalogCode": "UCSUR E0A5",
+    "transliteration": "nd (Daeron); nj (Moria)"
   },
   {
     "id": 2723,
@@ -16027,7 +15728,8 @@
     "glyph": "",
     "name": "UU",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0AB"
+    "catalogCode": "UCSUR E0AB",
+    "transliteration": "ū (Daeron, Moria); z (Erebor)"
   },
   {
     "id": 2729,
@@ -16125,7 +15827,8 @@
     "glyph": "",
     "name": "H",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0B9"
+    "catalogCode": "UCSUR E0B9",
+    "transliteration": "h (Daeron); s (Moria)"
   },
   {
     "id": 2743,
@@ -16160,14 +15863,16 @@
     "glyph": "",
     "name": "KHUZDUL PS",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0BE"
+    "catalogCode": "UCSUR E0BE",
+    "transliteration": "ps (Erebor)"
   },
   {
     "id": 2748,
     "glyph": "",
     "name": "KHUZDUL TS",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0BF"
+    "catalogCode": "UCSUR E0BF",
+    "transliteration": "ts (Erebor)"
   },
   {
     "id": 2749,
@@ -16354,9 +16059,10 @@
   {
     "id": 2775,
     "glyph": "",
-    "name": "NOLDORIN OE",
+    "name": "NOLDORIN OE (E0DC)",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0DC"
+    "catalogCode": "UCSUR E0DC",
+    "transliteration": "oe"
   },
   {
     "id": 2776,
@@ -16389,9 +16095,10 @@
   {
     "id": 2780,
     "glyph": "",
-    "name": "NOLDORIN OE",
+    "name": "NOLDORIN OE (E0E5)",
     "alphabetId": 60,
-    "catalogCode": "UCSUR E0E5"
+    "catalogCode": "UCSUR E0E5",
+    "transliteration": "oe"
   },
   {
     "id": 2781,
@@ -16403,184 +16110,210 @@
   {
     "id": 2782,
     "glyph": "",
-    "name": "a",
+    "name": "'at",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D0"
+    "catalogCode": "CSUR F8D0",
+    "transliteration": "a"
   },
   {
     "id": 2783,
     "glyph": "",
-    "name": "b",
+    "name": "bay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D1"
+    "catalogCode": "CSUR F8D1",
+    "transliteration": "b"
   },
   {
     "id": 2784,
     "glyph": "",
-    "name": "ch",
+    "name": "chay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D2"
+    "catalogCode": "CSUR F8D2",
+    "transliteration": "ch"
   },
   {
     "id": 2785,
     "glyph": "",
-    "name": "D",
+    "name": "Day",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D3"
+    "catalogCode": "CSUR F8D3",
+    "transliteration": "D"
   },
   {
     "id": 2786,
     "glyph": "",
-    "name": "e",
+    "name": "'et",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D4"
+    "catalogCode": "CSUR F8D4",
+    "transliteration": "e"
   },
   {
     "id": 2787,
     "glyph": "",
-    "name": "gh",
+    "name": "ghay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D5"
+    "catalogCode": "CSUR F8D5",
+    "transliteration": "gh"
   },
   {
     "id": 2788,
     "glyph": "",
-    "name": "H",
+    "name": "Hay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D6"
+    "catalogCode": "CSUR F8D6",
+    "transliteration": "H"
   },
   {
     "id": 2789,
     "glyph": "",
-    "name": "I",
+    "name": "'It",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D7"
+    "catalogCode": "CSUR F8D7",
+    "transliteration": "I"
   },
   {
     "id": 2790,
     "glyph": "",
-    "name": "j",
+    "name": "jay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D8"
+    "catalogCode": "CSUR F8D8",
+    "transliteration": "j"
   },
   {
     "id": 2791,
     "glyph": "",
-    "name": "l",
+    "name": "lay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8D9"
+    "catalogCode": "CSUR F8D9",
+    "transliteration": "l"
   },
   {
     "id": 2792,
     "glyph": "",
-    "name": "m",
+    "name": "may",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DA"
+    "catalogCode": "CSUR F8DA",
+    "transliteration": "m"
   },
   {
     "id": 2793,
     "glyph": "",
-    "name": "n",
+    "name": "nay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DB"
+    "catalogCode": "CSUR F8DB",
+    "transliteration": "n"
   },
   {
     "id": 2794,
     "glyph": "",
-    "name": "ng",
+    "name": "ngay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DC"
+    "catalogCode": "CSUR F8DC",
+    "transliteration": "ng"
   },
   {
     "id": 2795,
     "glyph": "",
-    "name": "o",
+    "name": "'ot",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DD"
+    "catalogCode": "CSUR F8DD",
+    "transliteration": "o"
   },
   {
     "id": 2796,
     "glyph": "",
-    "name": "p",
+    "name": "pay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DE"
+    "catalogCode": "CSUR F8DE",
+    "transliteration": "p"
   },
   {
     "id": 2797,
     "glyph": "",
-    "name": "q",
+    "name": "qay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8DF"
+    "catalogCode": "CSUR F8DF",
+    "transliteration": "q"
   },
   {
     "id": 2798,
     "glyph": "",
-    "name": "Q",
+    "name": "Qay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E0"
+    "catalogCode": "CSUR F8E0",
+    "transliteration": "Q"
   },
   {
     "id": 2799,
     "glyph": "",
-    "name": "r",
+    "name": "ray",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E1"
+    "catalogCode": "CSUR F8E1",
+    "transliteration": "r"
   },
   {
     "id": 2800,
     "glyph": "",
-    "name": "S",
+    "name": "Say",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E2"
+    "catalogCode": "CSUR F8E2",
+    "transliteration": "S"
   },
   {
     "id": 2801,
     "glyph": "",
-    "name": "t",
+    "name": "tay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E3"
+    "catalogCode": "CSUR F8E3",
+    "transliteration": "t"
   },
   {
     "id": 2802,
     "glyph": "",
-    "name": "tlh",
+    "name": "tlhay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E4"
+    "catalogCode": "CSUR F8E4",
+    "transliteration": "tlh"
   },
   {
     "id": 2803,
     "glyph": "",
-    "name": "u",
+    "name": "'ut",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E5"
+    "catalogCode": "CSUR F8E5",
+    "transliteration": "u"
   },
   {
     "id": 2804,
     "glyph": "",
-    "name": "v",
+    "name": "vay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E6"
+    "catalogCode": "CSUR F8E6",
+    "transliteration": "v"
   },
   {
     "id": 2805,
     "glyph": "",
-    "name": "w",
+    "name": "way",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E7"
+    "catalogCode": "CSUR F8E7",
+    "transliteration": "w"
   },
   {
     "id": 2806,
     "glyph": "",
-    "name": "y",
+    "name": "yay",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E8"
+    "catalogCode": "CSUR F8E8",
+    "transliteration": "y"
   },
   {
     "id": 2807,
     "glyph": "",
-    "name": "'",
+    "name": "qaghwI'",
     "alphabetId": 61,
-    "catalogCode": "CSUR F8E9"
+    "catalogCode": "CSUR F8E9",
+    "transliteration": "'"
   },
   {
     "id": 2808,

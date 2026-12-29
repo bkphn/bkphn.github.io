@@ -250,26 +250,6 @@
 :is(.quiz-glyph,.catalog-glyph,.stats-glyph)[data-alphabet-id="55"] { font-family: "Decipher Script 55", serif; font-weight: 400; font-style: normal; font-synthesis: none; }
 
 @font-face {
-  font-family: "Decipher Script 56";
-  src: url("fonts/MandoAF-Regular.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-}
-
-:is(.quiz-glyph,.catalog-glyph,.stats-glyph)[data-alphabet-id="56"] { font-family: "Decipher Script 56", serif; font-weight: 400; font-style: normal; font-synthesis: none; }
-
-@font-face {
-  font-family: "Decipher Script 57";
-  src: url("fonts/Ur-Kittat.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-}
-
-:is(.quiz-glyph,.catalog-glyph,.stats-glyph)[data-alphabet-id="57"] { font-family: "Decipher Script 57", serif; font-weight: 400; font-style: normal; font-synthesis: none; }
-
-@font-face {
   font-family: "Decipher Script 58";
   src: url("fonts/Decipher-SGA.ttf") format("truetype");
   font-style: normal;
