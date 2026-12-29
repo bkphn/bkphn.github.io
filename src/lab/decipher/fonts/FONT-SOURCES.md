@@ -2,13 +2,13 @@
 
 These are independently published font files used for educational recognition of writing systems. They are not official game or studio fonts. The font licenses are the licenses declared by their authors; they do not imply endorsement by any franchise owner or grant separate rights to its trademarks or works. No graphic assets were extracted from films or games.
 
-All fonts are original, unmodified releases except Decipher SGA, which is an OFL subset of Fairfax HD. The JavaScript and CSS associate the font with the alphabet ID, not with the character's raw Unicode value, so Latin-encoded symbol fonts do not alter Latin text and encodings in other fonts do not collide. PUA or font-specific codes are not official Unicode assignments for those scripts.
+All fonts are original, unmodified releases except Decipher SGA (an OFL subset of Fairfax HD) and the Aurebesh AF Canon UCSUR mapping (eight existing digraph glyphs have been assigned PUA codepoints; no outlines were redrawn). The JavaScript and CSS associate the font with the alphabet ID, not with the character's raw Unicode value, so Latin-encoded symbol fonts do not alter Latin text and encodings in other fonts do not collide. PUA or font-specific codes are not official Unicode assignments for those scripts.
 
 | Alphabet | Local file | Source / author | License | Reference for the selected inventory |
 | --- | --- | --- | --- | --- |
 | Ithkuil | IthkuilBasic.ttf | [Ithkuil Basic](https://github.com/shankarsivarajan/IthkuilBasic); Shankar Sivarajan, based on glyphs by Kevin McCurdy and Zachary Sakowitz; numbers by Pan Kamil | SIL OFL 1.1; license notice extracted from the font name table | [Font character mapping, first page, consonants](https://github.com/shankarsivarajan/IthkuilBasic/blob/master/documentation/character_mapping.pdf); [John Quijada, Script for New Ithkuil, p. 6, Secondary Characters](https://ithkuil.net/Script_for_New_Ithkuil.pdf) |
 | Medefaidrin | NotoSansMedefaidrin.ttf | [Noto Project Authors](https://github.com/notofonts/medefaidrin); [Google Fonts distribution](https://github.com/google/fonts/tree/main/ofl/notosansmedefaidrin) | SIL OFL 1.1 | [Unicode 17.0 Medefaidrin code chart, uppercase and lowercase letters](https://www.unicode.org/Public/17.0.0/charts/PDF/U16E40.pdf) |
-| Aurebesh | AurebeshAF-Canon.otf | [Aurebesh AF](https://aurekfonts.github.io/?font=AurebeshAF), AurekFonts | CC0 1.0, as declared in the font metadata | [Aurebesh UCSUR proposal](https://www.kreativekorp.com/ucsur/charts/aurebesh.htm), U+E890–E8A9 for the 26 basic letter names; font itself uses Latin input |
+| Aurebesh | AurebeshAF-Canon-UCSUR.otf | [Aurebesh AF](https://aurekfonts.github.io/?font=AurebeshAF), AurekFonts | CC0 1.0, as declared in the font metadata | [Aurebesh UCSUR proposal](https://www.kreativekorp.com/ucsur/charts/aurebesh.htm), U+E890–E8B1 for all 34 letter names; the original font uses Latin input for the basic 26, with added UCSUR mappings E8AA–E8B1 for the eight already-present digraph glyphs |
 | Mandalorian | MandoAF-Regular.otf | [Mando AF](https://aurekfonts.github.io/?font=MandoAF), AurekFonts | CC0 1.0, as declared in the font metadata | Font author's description: based on the Visual Dictionary; 26 Latin-equivalent letters, no fan-added punctuation included |
 | Sith (Ur-Kittât) | Ur-Kittat.otf | [Ur Kittat](https://aurekfonts.github.io/index.html?font=UrKittat), Luke Daley | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/); distributed without modification | Font author's character table: Old Tongue based on Galaxy's Edge merchandise; lowercase input, 26 letters; logos and punctuation excluded |
 | Standard Galactic Alphabet | Decipher-SGA.ttf | [Fairfax HD](https://www.kreativekorp.com/software/fonts/fairfaxhd/), Kreative Software | SIL OFL 1.1 | [UCSUR proposal](https://www.kreativekorp.com/ucsur/charts/sga.html), EB40–EB59 |
@@ -31,7 +31,7 @@ Only standalone letters/cores are taught. Numbers, punctuation, combining marks,
 
 - Ithkuil: 28 core secondary consonantal characters of New Ithkuil, not a complete writing system.
 - Medefaidrin: 32 pairs of uppercase/lowercase letters (64 Unicode characters).
-- Aurebesh: 26 primary canon letters, without older digraphs or additional typographic variants.
+- Aurebesh: 34 letters (26 basic letters plus the eight traditional digraph characters CH, AE, EO, KH, NG, OO, SH, TH). The latter are included as elements of the full documented inventory, without claiming that all are commonly used in current canon productions. The original glyph outlines and basic Latin-input mappings are unchanged.
 - Mandalorian: 26 basic letter shapes; font is the fan interpretation based on the Visual Dictionary.
 - Sith: 26 basic letters in the Ur-Kittât font, not the Legends Sith Kittât script.
 - Standard Galactic Alphabet: 26 UCSUR-encoded letters.

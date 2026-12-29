@@ -16707,5 +16707,69 @@
     "glyph": "Y",
     "name": "Y",
     "alphabetId": 62
+  },
+  {
+    "id": 2829,
+    "glyph": "",
+    "name": "Cherek",
+    "alphabetId": 55,
+    "transliteration": "CH",
+    "catalogCode": "UCSUR E8AA"
+  },
+  {
+    "id": 2830,
+    "glyph": "",
+    "name": "Enth",
+    "alphabetId": 55,
+    "transliteration": "AE",
+    "catalogCode": "UCSUR E8AB"
+  },
+  {
+    "id": 2831,
+    "glyph": "",
+    "name": "Onith",
+    "alphabetId": 55,
+    "transliteration": "EO",
+    "catalogCode": "UCSUR E8AC"
+  },
+  {
+    "id": 2832,
+    "glyph": "",
+    "name": "Krenth",
+    "alphabetId": 55,
+    "transliteration": "KH",
+    "catalogCode": "UCSUR E8AD"
+  },
+  {
+    "id": 2833,
+    "glyph": "",
+    "name": "Nen",
+    "alphabetId": 55,
+    "transliteration": "NG",
+    "catalogCode": "UCSUR E8AE"
+  },
+  {
+    "id": 2834,
+    "glyph": "",
+    "name": "Orenth",
+    "alphabetId": 55,
+    "transliteration": "OO",
+    "catalogCode": "UCSUR E8AF"
+  },
+  {
+    "id": 2835,
+    "glyph": "",
+    "name": "Shen",
+    "alphabetId": 55,
+    "transliteration": "SH",
+    "catalogCode": "UCSUR E8B0"
+  },
+  {
+    "id": 2836,
+    "glyph": "",
+    "name": "Thesh",
+    "alphabetId": 55,
+    "transliteration": "TH",
+    "catalogCode": "UCSUR E8B1"
   }
 ]
