@@ -228,7 +228,7 @@
     if (mode === 'Script') {
       for (const letter of chosen) {
         for (const glyph of glyphVariants(letter)) {
-          const key = glyph.normalize('NFC');
+          const key = glyphKey(letter, glyph);
           if (!owners.has(key)) owners.set(key, new Set());
           owners.get(key).add(letter.alphabetId);
         }
@@ -239,7 +239,7 @@
       if (mode === 'Script') {
         const indistinguishable = new Set();
         for (const glyph of glyphVariants(letter)) {
-          for (const id of owners.get(glyph.normalize('NFC'))) indistinguishable.add(id);
+          for (const id of owners.get(glyphKey(letter, glyph))) indistinguishable.add(id);
         }
         if (indistinguishable.size >= ids.length) continue;
       }
@@ -259,8 +259,8 @@
     const map = alphabetMap();
     q.correct = q.mode === 'Script' ? map.get(q.current.alphabetId) : q.current.name;
     const allAnswers = q.mode === 'Script' ? [...new Set(q.letters.map(l=>map.get(l.alphabetId)))] : [...new Set(q.letters.map(l=>l.name))];
-    const shown = new Set(glyphVariants(q.current).map(v => v.normalize('NFC')));
-    const sameGlyph = new Set(q.letters.filter(l => glyphVariants(l).some(v => shown.has(v.normalize('NFC')))).map(l => q.mode === 'Script' ? map.get(l.alphabetId) : l.name));
+    const shown = new Set(glyphVariants(q.current).map(v => glyphKey(q.current, v)));
+    const sameGlyph = new Set(q.letters.filter(l => glyphVariants(l).some(v => shown.has(glyphKey(l, v)))).map(l => q.mode === 'Script' ? map.get(l.alphabetId) : l.name));
     q.answers = shuffle([q.correct, ...shuffle(allAnswers.filter(x=>!sameGlyph.has(x))).slice(0,3)]);
     q.lock = false;
     renderQuestion();
@@ -275,7 +275,7 @@
       </div>
       <div class="quiz-prompt">
         <p class="quiz-instruction">${q.mode==='Script'?'@@script_question@@':'@@letter_question@@'}</p>
-        <div class="quiz-glyph" id="quiz-glyph">${esc(q.current.glyph)}</div>
+        <div class="quiz-glyph" id="quiz-glyph" data-alphabet-id="${esc(q.current.alphabetId)}">${esc(q.current.glyph)}</div>
       </div>
       <div class="choices-grid" role="group" aria-label="@@answers@@">
         ${q.answers.map((a,i)=>`<button class="choice" type="button" data-action="answer" data-answer="${i}">${esc(a)}</button>`).join('')}
@@ -381,7 +381,7 @@
         </section>
         <section aria-label="@@most_errors@@">
           <h3>@@hardest_characters@@</h3>
-          ${weak.length?`<table class="stats-table"><thead><tr><th>@@character_name@@</th><th>@@errors@@</th></tr></thead><tbody>${weak.map(({letter,count})=>`<tr><td><span class="stats-glyph">${esc(letter.glyph)}</span> <span style="color:var(--d-muted)">· ${esc(letter.name)}</span></td><td><strong>${count}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">@@no_errors@@</p>'}
+          ${weak.length?`<table class="stats-table"><thead><tr><th>@@character_name@@</th><th>@@errors@@</th></tr></thead><tbody>${weak.map(({letter,count})=>`<tr><td><span class="stats-glyph" data-alphabet-id="${esc(letter.alphabetId)}">${esc(letter.glyph)}</span> <span style="color:var(--d-muted)">· ${esc(letter.name)}</span></td><td><strong>${count}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">@@no_errors@@</p>'}
         </section>
       </div>
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">@@back_menu@@</button></div>
@@ -523,7 +523,7 @@
         results.insertAdjacentHTML('beforeend', `<section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}"><h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3><ul class="catalog-grid" id="catalog-grid-${esc(alphabet.id)}"></ul></section>`);
         grid = byId(`catalog-grid-${alphabet.id}`);
       }
-      grid.insertAdjacentHTML('beforeend', batch.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join(''));
+      grid.insertAdjacentHTML('beforeend', batch.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join(''));
       remaining -= batch.length;
       state.catalogLoaded += batch.length;
       catalogGroupOffset = end;
@@ -549,6 +549,12 @@
     observer.observe(sentinel);
   }
   const glyphVariants = letter => letter.glyph.split(',').map(v => v.trim()).filter(Boolean);
+  const glyphKey = (letter, glyph) => {
+    const normalized = glyph.normalize('NFC');
+    return state.data.alphabetById.get(letter.alphabetId)?.fontMapping
+      ? `font:${letter.alphabetId}:${normalized}`
+      : normalized;
+  };
   const unicodeCode = ch => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}`;
   const profileLetter = id => state.data.letterById.get(id);
   const profileFocus = () => {
@@ -559,7 +565,7 @@
   function profileNode(letter, selected) {
     const name = alphabetMap().get(letter.alphabetId) || '';
     return `<button type="button" class="profile-node${letter.id === selected ? ' current' : ''}" data-action="open-profile" data-letter="${esc(letter.id)}" ${letter.id === selected ? 'aria-current="true"' : ''}>
-      <span class="catalog-glyph" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small></button>`;
+      <span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</span><strong dir="auto">${esc(letter.name)}</strong><small>${esc(name)}</small></button>`;
   }
   function initializeRelations(r) {
     if (!r || r.schemaVersion !== 4 || !Array.isArray(r.edges) || !r.similar || typeof r.similar !== 'object' || Array.isArray(r.similar)) throw new Error('Wymagany format genealogii v4.');
@@ -649,14 +655,16 @@
     cancelPending();
     const alphabet = alphabetMap().get(letter.alphabetId) || '';
     const variants = glyphVariants(letter);
+    const writingSystem = state.data.alphabetById.get(letter.alphabetId);
     screen('profile', `
       <div class="profile-nav"><button type="button" class="decipher-btn secondary" data-action="back-catalog">@@back_catalog_arrow@@</button>${state.profileTrail.length ? '<button type="button" class="decipher-btn tertiary" data-action="back-profile">@@previous_char@@</button>' : ''}</div>
       <div class="profile-hero">
-        <div class="profile-glyph catalog-glyph" dir="auto">${esc(letter.glyph)}</div>
+        <div class="profile-glyph catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</div>
         <div class="profile-info"><p class="profile-eyebrow">@@character_profile@@</p><h2 id="profile-heading" tabindex="-1" dir="auto">${esc(letter.name)}</h2>
-          <dl><dt>@@writing_notation@@</dt><dd><button type="button" class="profile-alphabet-link" data-action="catalog-alphabet" data-alpha-id="${esc(letter.alphabetId)}">${esc(alphabet)}</button></dd><dt>Unicode</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
-          ${letter.catalogCode ? `<dt>@@catalog_code@@</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>@@transliteration@@</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}</dl>
+          <dl><dt>@@writing_notation@@</dt><dd><button type="button" class="profile-alphabet-link" data-action="catalog-alphabet" data-alpha-id="${esc(letter.alphabetId)}">${esc(alphabet)}</button></dd><dt>${writingSystem?.fontMapping ? `@@catalog_code@@ (${esc(writingSystem.fontMapping)})` : 'Unicode'}</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
+          ${letter.catalogCode && !writingSystem?.fontMapping ? `<dt>@@catalog_code@@</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>@@transliteration@@</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}</dl>
           ${letter.alphabetId === 24 ? '<p class="decipher-footnote">@@morse_note@@</p>' : ''}
+          ${writingSystem?.fontCredit ? `<p class="decipher-footnote"><a href="${esc(writingSystem.fontSource)}" target="_blank" rel="noopener noreferrer">${esc(writingSystem.fontCredit)}</a></p>` : ''}
         </div>
       </div>
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>@@genealogy@@</h3>${content}</section>` : ''; })()}
@@ -815,7 +823,7 @@
     fetch(dataUrl('letter-relations.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('@@relation_fetch@@ '+r.status);return r.json();}).catch(error=>{state.relationsError = '@@relation_error@@ ' + error.message; console.warn(state.relationsError); return null;})
   ]).then(([alphabets,letters,relations])=>{
     if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('@@incomplete_data@@');
-    state.data={alphabets,letters,alphabetNames:new Map(alphabets.map(a=>[a.id,a.name])),letterById:new Map(letters.map(l=>[l.id,l])),quizAlphabetIds:new Set(letters.filter(l=>l.quizEligible!==false).map(l=>l.alphabetId))};
+    state.data={alphabets,letters,alphabetById:new Map(alphabets.map(a=>[a.id,a])),alphabetNames:new Map(alphabets.map(a=>[a.id,a.name])),letterById:new Map(letters.map(l=>[l.id,l])),quizAlphabetIds:new Set(letters.filter(l=>l.quizEligible!==false).map(l=>l.alphabetId))};
     try { state.relations=initializeRelations(relations); } catch(error) { state.relations=null; state.relationsError=state.relationsError || error.message; }
     if (!state.relations && !state.relationsError) state.relationsError = '@@invalid_relations@@';
     renderMenu();

@@ -243,5 +243,84 @@
     "id": 52,
     "name": "Sitelen Pona",
     "category": "constructed"
+  },
+  {
+    "id": 53,
+    "name": "Ithkuil",
+    "category": "constructed",
+    "fontCredit": "Ithkuil Basic — Shankar Sivarajan; glyphs by Kevin McCurdy and Zachary Sakowitz",
+    "fontSource": "https://github.com/shankarsivarajan/IthkuilBasic",
+    "fontMapping": "Ithkuil Basic"
+  },
+  {
+    "id": 54,
+    "name": "Medefaidrin",
+    "category": "constructed",
+    "fontCredit": "Noto Sans Medefaidrin — The Noto Project Authors",
+    "fontSource": "https://github.com/notofonts/medefaidrin"
+  },
+  {
+    "id": 55,
+    "name": "Aurebesh",
+    "category": "fictional",
+    "fontCredit": "Aurebesh AF Canon — AurekFonts (CC0)",
+    "fontSource": "https://aurekfonts.github.io/?font=AurebeshAF",
+    "fontMapping": "Aurebesh AF Canon"
+  },
+  {
+    "id": 56,
+    "name": "Mandalorian",
+    "category": "fictional",
+    "fontCredit": "Mando AF — AurekFonts (CC0)",
+    "fontSource": "https://aurekfonts.github.io/?font=MandoAF",
+    "fontMapping": "Mando AF"
+  },
+  {
+    "id": 57,
+    "name": "Sith (Ur-Kittât)",
+    "category": "fictional",
+    "fontCredit": "Ur-Kittat — Luke Daley (CC BY-ND 4.0)",
+    "fontSource": "https://aurekfonts.github.io/index.html?font=UrKittat",
+    "fontMapping": "Ur-Kittat"
+  },
+  {
+    "id": 58,
+    "name": "Standard Galactic Alphabet",
+    "category": "fictional",
+    "fontCredit": "Decipher SGA — subset of Fairfax HD by Kreative Software (OFL 1.1)",
+    "fontSource": "https://www.kreativekorp.com/software/fonts/fairfaxhd/",
+    "fontMapping": "UCSUR"
+  },
+  {
+    "id": 59,
+    "name": "Tengwar",
+    "category": "fictional",
+    "fontCredit": "Alcarin Tengwar — Toshi Omagari (OFL 1.1)",
+    "fontSource": "https://github.com/Tosche/Alcarin-Tengwar",
+    "fontMapping": "Alcarin PUA"
+  },
+  {
+    "id": 60,
+    "name": "Cirth",
+    "category": "fictional",
+    "fontCredit": "Constructium — Kreative Software (OFL 1.1)",
+    "fontSource": "https://www.kreativekorp.com/software/fonts/constructium/",
+    "fontMapping": "UCSUR"
+  },
+  {
+    "id": 61,
+    "name": "pIqaD",
+    "category": "fictional",
+    "fontCredit": "Klingon pIqaD HaSta — Mike Neff and Michael Everson (OFL 1.1)",
+    "fontSource": "https://www.evertype.com/fonts/tlh/",
+    "fontMapping": "CSUR"
+  },
+  {
+    "id": 62,
+    "name": "Hylian (Breath of the Wild)",
+    "category": "fictional",
+    "fontCredit": "Original script by Nintendo for The Legend of Zelda: Breath of the Wild. Font by Adrián Jiménez Pascual (dirdam.github.io). CC BY 4.0.",
+    "fontSource": "https://github.com/aryanpingle/dirdam-fonts/tree/main/zelda",
+    "fontMapping": "Hylian font mapping"
   }
 ]

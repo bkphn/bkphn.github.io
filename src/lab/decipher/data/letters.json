@@ -14236,5 +14236,2476 @@
     "name": "su",
     "alphabetId": 52,
     "catalogCode": "UCSUR F19A6"
+  },
+  {
+    "id": 2457,
+    "glyph": "p",
+    "name": "p",
+    "alphabetId": 53
+  },
+  {
+    "id": 2458,
+    "glyph": "b",
+    "name": "b",
+    "alphabetId": 53
+  },
+  {
+    "id": 2459,
+    "glyph": "f",
+    "name": "f",
+    "alphabetId": 53
+  },
+  {
+    "id": 2460,
+    "glyph": "v",
+    "name": "v",
+    "alphabetId": 53
+  },
+  {
+    "id": 2461,
+    "glyph": "s",
+    "name": "s",
+    "alphabetId": 53
+  },
+  {
+    "id": 2462,
+    "glyph": "z",
+    "name": "z",
+    "alphabetId": 53
+  },
+  {
+    "id": 2463,
+    "glyph": "c",
+    "name": "c",
+    "alphabetId": 53
+  },
+  {
+    "id": 2464,
+    "glyph": "ż",
+    "name": "ż",
+    "alphabetId": 53
+  },
+  {
+    "id": 2465,
+    "glyph": "t",
+    "name": "t",
+    "alphabetId": 53
+  },
+  {
+    "id": 2466,
+    "glyph": "d",
+    "name": "d",
+    "alphabetId": 53
+  },
+  {
+    "id": 2467,
+    "glyph": "ţ",
+    "name": "ţ",
+    "alphabetId": 53
+  },
+  {
+    "id": 2468,
+    "glyph": "ḍ",
+    "name": "ḍ",
+    "alphabetId": 53
+  },
+  {
+    "id": 2469,
+    "glyph": "š",
+    "name": "š",
+    "alphabetId": 53
+  },
+  {
+    "id": 2470,
+    "glyph": "ž",
+    "name": "ž",
+    "alphabetId": 53
+  },
+  {
+    "id": 2471,
+    "glyph": "č",
+    "name": "č",
+    "alphabetId": 53
+  },
+  {
+    "id": 2472,
+    "glyph": "j",
+    "name": "j",
+    "alphabetId": 53
+  },
+  {
+    "id": 2473,
+    "glyph": "k",
+    "name": "k",
+    "alphabetId": 53
+  },
+  {
+    "id": 2474,
+    "glyph": "g",
+    "name": "g",
+    "alphabetId": 53
+  },
+  {
+    "id": 2475,
+    "glyph": "x",
+    "name": "x",
+    "alphabetId": 53
+  },
+  {
+    "id": 2476,
+    "glyph": "l",
+    "name": "l",
+    "alphabetId": 53
+  },
+  {
+    "id": 2477,
+    "glyph": "r",
+    "name": "r",
+    "alphabetId": 53
+  },
+  {
+    "id": 2478,
+    "glyph": "ļ",
+    "name": "ļ",
+    "alphabetId": 53
+  },
+  {
+    "id": 2479,
+    "glyph": "ř",
+    "name": "ř",
+    "alphabetId": 53
+  },
+  {
+    "id": 2480,
+    "glyph": "m",
+    "name": "m",
+    "alphabetId": 53
+  },
+  {
+    "id": 2481,
+    "glyph": "n",
+    "name": "n",
+    "alphabetId": 53
+  },
+  {
+    "id": 2482,
+    "glyph": "ň",
+    "name": "ň",
+    "alphabetId": 53
+  },
+  {
+    "id": 2483,
+    "glyph": "ç",
+    "name": "ç",
+    "alphabetId": 53
+  },
+  {
+    "id": 2484,
+    "glyph": "h",
+    "name": "h",
+    "alphabetId": 53
+  },
+  {
+    "id": 2485,
+    "glyph": "𖹀, 𖹠",
+    "name": "M",
+    "alphabetId": 54
+  },
+  {
+    "id": 2486,
+    "glyph": "𖹁, 𖹡",
+    "name": "S",
+    "alphabetId": 54
+  },
+  {
+    "id": 2487,
+    "glyph": "𖹂, 𖹢",
+    "name": "V",
+    "alphabetId": 54
+  },
+  {
+    "id": 2488,
+    "glyph": "𖹃, 𖹣",
+    "name": "W",
+    "alphabetId": 54
+  },
+  {
+    "id": 2489,
+    "glyph": "𖹄, 𖹤",
+    "name": "ATIU",
+    "alphabetId": 54
+  },
+  {
+    "id": 2490,
+    "glyph": "𖹅, 𖹥",
+    "name": "Z",
+    "alphabetId": 54
+  },
+  {
+    "id": 2491,
+    "glyph": "𖹆, 𖹦",
+    "name": "KP",
+    "alphabetId": 54
+  },
+  {
+    "id": 2492,
+    "glyph": "𖹇, 𖹧",
+    "name": "P",
+    "alphabetId": 54
+  },
+  {
+    "id": 2493,
+    "glyph": "𖹈, 𖹨",
+    "name": "T",
+    "alphabetId": 54
+  },
+  {
+    "id": 2494,
+    "glyph": "𖹉, 𖹩",
+    "name": "G",
+    "alphabetId": 54
+  },
+  {
+    "id": 2495,
+    "glyph": "𖹊, 𖹪",
+    "name": "F",
+    "alphabetId": 54
+  },
+  {
+    "id": 2496,
+    "glyph": "𖹋, 𖹫",
+    "name": "I",
+    "alphabetId": 54
+  },
+  {
+    "id": 2497,
+    "glyph": "𖹌, 𖹬",
+    "name": "K",
+    "alphabetId": 54
+  },
+  {
+    "id": 2498,
+    "glyph": "𖹍, 𖹭",
+    "name": "A",
+    "alphabetId": 54
+  },
+  {
+    "id": 2499,
+    "glyph": "𖹎, 𖹮",
+    "name": "J",
+    "alphabetId": 54
+  },
+  {
+    "id": 2500,
+    "glyph": "𖹏, 𖹯",
+    "name": "E",
+    "alphabetId": 54
+  },
+  {
+    "id": 2501,
+    "glyph": "𖹐, 𖹰",
+    "name": "B",
+    "alphabetId": 54
+  },
+  {
+    "id": 2502,
+    "glyph": "𖹑, 𖹱",
+    "name": "C",
+    "alphabetId": 54
+  },
+  {
+    "id": 2503,
+    "glyph": "𖹒, 𖹲",
+    "name": "U",
+    "alphabetId": 54
+  },
+  {
+    "id": 2504,
+    "glyph": "𖹓, 𖹳",
+    "name": "YU",
+    "alphabetId": 54
+  },
+  {
+    "id": 2505,
+    "glyph": "𖹔, 𖹴",
+    "name": "L",
+    "alphabetId": 54
+  },
+  {
+    "id": 2506,
+    "glyph": "𖹕, 𖹵",
+    "name": "Q",
+    "alphabetId": 54
+  },
+  {
+    "id": 2507,
+    "glyph": "𖹖, 𖹶",
+    "name": "HP",
+    "alphabetId": 54
+  },
+  {
+    "id": 2508,
+    "glyph": "𖹗, 𖹷",
+    "name": "NY",
+    "alphabetId": 54
+  },
+  {
+    "id": 2509,
+    "glyph": "𖹘, 𖹸",
+    "name": "X",
+    "alphabetId": 54
+  },
+  {
+    "id": 2510,
+    "glyph": "𖹙, 𖹹",
+    "name": "D",
+    "alphabetId": 54
+  },
+  {
+    "id": 2511,
+    "glyph": "𖹚, 𖹺",
+    "name": "OE",
+    "alphabetId": 54
+  },
+  {
+    "id": 2512,
+    "glyph": "𖹛, 𖹻",
+    "name": "N",
+    "alphabetId": 54
+  },
+  {
+    "id": 2513,
+    "glyph": "𖹜, 𖹼",
+    "name": "R",
+    "alphabetId": 54
+  },
+  {
+    "id": 2514,
+    "glyph": "𖹝, 𖹽",
+    "name": "O",
+    "alphabetId": 54
+  },
+  {
+    "id": 2515,
+    "glyph": "𖹞, 𖹾",
+    "name": "AI",
+    "alphabetId": 54
+  },
+  {
+    "id": 2516,
+    "glyph": "𖹟, 𖹿",
+    "name": "Y",
+    "alphabetId": 54
+  },
+  {
+    "id": 2517,
+    "glyph": "a",
+    "name": "Aurek",
+    "alphabetId": 55,
+    "transliteration": "A"
+  },
+  {
+    "id": 2518,
+    "glyph": "b",
+    "name": "Besh",
+    "alphabetId": 55,
+    "transliteration": "B"
+  },
+  {
+    "id": 2519,
+    "glyph": "c",
+    "name": "Cresh",
+    "alphabetId": 55,
+    "transliteration": "C"
+  },
+  {
+    "id": 2520,
+    "glyph": "d",
+    "name": "Dorn",
+    "alphabetId": 55,
+    "transliteration": "D"
+  },
+  {
+    "id": 2521,
+    "glyph": "e",
+    "name": "Esk",
+    "alphabetId": 55,
+    "transliteration": "E"
+  },
+  {
+    "id": 2522,
+    "glyph": "f",
+    "name": "Forn",
+    "alphabetId": 55,
+    "transliteration": "F"
+  },
+  {
+    "id": 2523,
+    "glyph": "g",
+    "name": "Grek",
+    "alphabetId": 55,
+    "transliteration": "G"
+  },
+  {
+    "id": 2524,
+    "glyph": "h",
+    "name": "Herf",
+    "alphabetId": 55,
+    "transliteration": "H"
+  },
+  {
+    "id": 2525,
+    "glyph": "i",
+    "name": "Isk",
+    "alphabetId": 55,
+    "transliteration": "I"
+  },
+  {
+    "id": 2526,
+    "glyph": "j",
+    "name": "Jenth",
+    "alphabetId": 55,
+    "transliteration": "J"
+  },
+  {
+    "id": 2527,
+    "glyph": "k",
+    "name": "Krill",
+    "alphabetId": 55,
+    "transliteration": "K"
+  },
+  {
+    "id": 2528,
+    "glyph": "l",
+    "name": "Leth",
+    "alphabetId": 55,
+    "transliteration": "L"
+  },
+  {
+    "id": 2529,
+    "glyph": "m",
+    "name": "Mern",
+    "alphabetId": 55,
+    "transliteration": "M"
+  },
+  {
+    "id": 2530,
+    "glyph": "n",
+    "name": "Nern",
+    "alphabetId": 55,
+    "transliteration": "N"
+  },
+  {
+    "id": 2531,
+    "glyph": "o",
+    "name": "Osk",
+    "alphabetId": 55,
+    "transliteration": "O"
+  },
+  {
+    "id": 2532,
+    "glyph": "p",
+    "name": "Peth",
+    "alphabetId": 55,
+    "transliteration": "P"
+  },
+  {
+    "id": 2533,
+    "glyph": "q",
+    "name": "Qek",
+    "alphabetId": 55,
+    "transliteration": "Q"
+  },
+  {
+    "id": 2534,
+    "glyph": "r",
+    "name": "Resh",
+    "alphabetId": 55,
+    "transliteration": "R"
+  },
+  {
+    "id": 2535,
+    "glyph": "s",
+    "name": "Senth",
+    "alphabetId": 55,
+    "transliteration": "S"
+  },
+  {
+    "id": 2536,
+    "glyph": "t",
+    "name": "Trill",
+    "alphabetId": 55,
+    "transliteration": "T"
+  },
+  {
+    "id": 2537,
+    "glyph": "u",
+    "name": "Usk",
+    "alphabetId": 55,
+    "transliteration": "U"
+  },
+  {
+    "id": 2538,
+    "glyph": "v",
+    "name": "Vev",
+    "alphabetId": 55,
+    "transliteration": "V"
+  },
+  {
+    "id": 2539,
+    "glyph": "w",
+    "name": "Wesk",
+    "alphabetId": 55,
+    "transliteration": "W"
+  },
+  {
+    "id": 2540,
+    "glyph": "x",
+    "name": "Xesh",
+    "alphabetId": 55,
+    "transliteration": "X"
+  },
+  {
+    "id": 2541,
+    "glyph": "y",
+    "name": "Yirt",
+    "alphabetId": 55,
+    "transliteration": "Y"
+  },
+  {
+    "id": 2542,
+    "glyph": "z",
+    "name": "Zerek",
+    "alphabetId": 55,
+    "transliteration": "Z"
+  },
+  {
+    "id": 2543,
+    "glyph": "a",
+    "name": "A",
+    "alphabetId": 56
+  },
+  {
+    "id": 2544,
+    "glyph": "b",
+    "name": "B",
+    "alphabetId": 56
+  },
+  {
+    "id": 2545,
+    "glyph": "c",
+    "name": "C",
+    "alphabetId": 56
+  },
+  {
+    "id": 2546,
+    "glyph": "d",
+    "name": "D",
+    "alphabetId": 56
+  },
+  {
+    "id": 2547,
+    "glyph": "e",
+    "name": "E",
+    "alphabetId": 56
+  },
+  {
+    "id": 2548,
+    "glyph": "f",
+    "name": "F",
+    "alphabetId": 56
+  },
+  {
+    "id": 2549,
+    "glyph": "g",
+    "name": "G",
+    "alphabetId": 56
+  },
+  {
+    "id": 2550,
+    "glyph": "h",
+    "name": "H",
+    "alphabetId": 56
+  },
+  {
+    "id": 2551,
+    "glyph": "i",
+    "name": "I",
+    "alphabetId": 56
+  },
+  {
+    "id": 2552,
+    "glyph": "j",
+    "name": "J",
+    "alphabetId": 56
+  },
+  {
+    "id": 2553,
+    "glyph": "k",
+    "name": "K",
+    "alphabetId": 56
+  },
+  {
+    "id": 2554,
+    "glyph": "l",
+    "name": "L",
+    "alphabetId": 56
+  },
+  {
+    "id": 2555,
+    "glyph": "m",
+    "name": "M",
+    "alphabetId": 56
+  },
+  {
+    "id": 2556,
+    "glyph": "n",
+    "name": "N",
+    "alphabetId": 56
+  },
+  {
+    "id": 2557,
+    "glyph": "o",
+    "name": "O",
+    "alphabetId": 56
+  },
+  {
+    "id": 2558,
+    "glyph": "p",
+    "name": "P",
+    "alphabetId": 56
+  },
+  {
+    "id": 2559,
+    "glyph": "q",
+    "name": "Q",
+    "alphabetId": 56
+  },
+  {
+    "id": 2560,
+    "glyph": "r",
+    "name": "R",
+    "alphabetId": 56
+  },
+  {
+    "id": 2561,
+    "glyph": "s",
+    "name": "S",
+    "alphabetId": 56
+  },
+  {
+    "id": 2562,
+    "glyph": "t",
+    "name": "T",
+    "alphabetId": 56
+  },
+  {
+    "id": 2563,
+    "glyph": "u",
+    "name": "U",
+    "alphabetId": 56
+  },
+  {
+    "id": 2564,
+    "glyph": "v",
+    "name": "V",
+    "alphabetId": 56
+  },
+  {
+    "id": 2565,
+    "glyph": "w",
+    "name": "W",
+    "alphabetId": 56
+  },
+  {
+    "id": 2566,
+    "glyph": "x",
+    "name": "X",
+    "alphabetId": 56
+  },
+  {
+    "id": 2567,
+    "glyph": "y",
+    "name": "Y",
+    "alphabetId": 56
+  },
+  {
+    "id": 2568,
+    "glyph": "z",
+    "name": "Z",
+    "alphabetId": 56
+  },
+  {
+    "id": 2569,
+    "glyph": "a",
+    "name": "A",
+    "alphabetId": 57
+  },
+  {
+    "id": 2570,
+    "glyph": "b",
+    "name": "B",
+    "alphabetId": 57
+  },
+  {
+    "id": 2571,
+    "glyph": "c",
+    "name": "C",
+    "alphabetId": 57
+  },
+  {
+    "id": 2572,
+    "glyph": "d",
+    "name": "D",
+    "alphabetId": 57
+  },
+  {
+    "id": 2573,
+    "glyph": "e",
+    "name": "E",
+    "alphabetId": 57
+  },
+  {
+    "id": 2574,
+    "glyph": "f",
+    "name": "F",
+    "alphabetId": 57
+  },
+  {
+    "id": 2575,
+    "glyph": "g",
+    "name": "G",
+    "alphabetId": 57
+  },
+  {
+    "id": 2576,
+    "glyph": "h",
+    "name": "H",
+    "alphabetId": 57
+  },
+  {
+    "id": 2577,
+    "glyph": "i",
+    "name": "I",
+    "alphabetId": 57
+  },
+  {
+    "id": 2578,
+    "glyph": "j",
+    "name": "J",
+    "alphabetId": 57
+  },
+  {
+    "id": 2579,
+    "glyph": "k",
+    "name": "K",
+    "alphabetId": 57
+  },
+  {
+    "id": 2580,
+    "glyph": "l",
+    "name": "L",
+    "alphabetId": 57
+  },
+  {
+    "id": 2581,
+    "glyph": "m",
+    "name": "M",
+    "alphabetId": 57
+  },
+  {
+    "id": 2582,
+    "glyph": "n",
+    "name": "N",
+    "alphabetId": 57
+  },
+  {
+    "id": 2583,
+    "glyph": "o",
+    "name": "O",
+    "alphabetId": 57
+  },
+  {
+    "id": 2584,
+    "glyph": "p",
+    "name": "P",
+    "alphabetId": 57
+  },
+  {
+    "id": 2585,
+    "glyph": "q",
+    "name": "Q",
+    "alphabetId": 57
+  },
+  {
+    "id": 2586,
+    "glyph": "r",
+    "name": "R",
+    "alphabetId": 57
+  },
+  {
+    "id": 2587,
+    "glyph": "s",
+    "name": "S",
+    "alphabetId": 57
+  },
+  {
+    "id": 2588,
+    "glyph": "t",
+    "name": "T",
+    "alphabetId": 57
+  },
+  {
+    "id": 2589,
+    "glyph": "u",
+    "name": "U",
+    "alphabetId": 57
+  },
+  {
+    "id": 2590,
+    "glyph": "v",
+    "name": "V",
+    "alphabetId": 57
+  },
+  {
+    "id": 2591,
+    "glyph": "w",
+    "name": "W",
+    "alphabetId": 57
+  },
+  {
+    "id": 2592,
+    "glyph": "x",
+    "name": "X",
+    "alphabetId": 57
+  },
+  {
+    "id": 2593,
+    "glyph": "y",
+    "name": "Y",
+    "alphabetId": 57
+  },
+  {
+    "id": 2594,
+    "glyph": "z",
+    "name": "Z",
+    "alphabetId": 57
+  },
+  {
+    "id": 2595,
+    "glyph": "",
+    "name": "A",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB40"
+  },
+  {
+    "id": 2596,
+    "glyph": "",
+    "name": "B",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB41"
+  },
+  {
+    "id": 2597,
+    "glyph": "",
+    "name": "C",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB42"
+  },
+  {
+    "id": 2598,
+    "glyph": "",
+    "name": "D",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB43"
+  },
+  {
+    "id": 2599,
+    "glyph": "",
+    "name": "E",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB44"
+  },
+  {
+    "id": 2600,
+    "glyph": "",
+    "name": "F",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB45"
+  },
+  {
+    "id": 2601,
+    "glyph": "",
+    "name": "G",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB46"
+  },
+  {
+    "id": 2602,
+    "glyph": "",
+    "name": "H",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB47"
+  },
+  {
+    "id": 2603,
+    "glyph": "",
+    "name": "I",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB48"
+  },
+  {
+    "id": 2604,
+    "glyph": "",
+    "name": "J",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB49"
+  },
+  {
+    "id": 2605,
+    "glyph": "",
+    "name": "K",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4A"
+  },
+  {
+    "id": 2606,
+    "glyph": "",
+    "name": "L",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4B"
+  },
+  {
+    "id": 2607,
+    "glyph": "",
+    "name": "M",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4C"
+  },
+  {
+    "id": 2608,
+    "glyph": "",
+    "name": "N",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4D"
+  },
+  {
+    "id": 2609,
+    "glyph": "",
+    "name": "O",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4E"
+  },
+  {
+    "id": 2610,
+    "glyph": "",
+    "name": "P",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB4F"
+  },
+  {
+    "id": 2611,
+    "glyph": "",
+    "name": "Q",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB50"
+  },
+  {
+    "id": 2612,
+    "glyph": "",
+    "name": "R",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB51"
+  },
+  {
+    "id": 2613,
+    "glyph": "",
+    "name": "S",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB52"
+  },
+  {
+    "id": 2614,
+    "glyph": "",
+    "name": "T",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB53"
+  },
+  {
+    "id": 2615,
+    "glyph": "",
+    "name": "U",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB54"
+  },
+  {
+    "id": 2616,
+    "glyph": "",
+    "name": "V",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB55"
+  },
+  {
+    "id": 2617,
+    "glyph": "",
+    "name": "W",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB56"
+  },
+  {
+    "id": 2618,
+    "glyph": "",
+    "name": "X",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB57"
+  },
+  {
+    "id": 2619,
+    "glyph": "",
+    "name": "Y",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB58"
+  },
+  {
+    "id": 2620,
+    "glyph": "",
+    "name": "Z",
+    "alphabetId": 58,
+    "catalogCode": "UCSUR EB59"
+  },
+  {
+    "id": 2621,
+    "glyph": "",
+    "name": "Tinco",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E000"
+  },
+  {
+    "id": 2622,
+    "glyph": "",
+    "name": "Parma",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E001"
+  },
+  {
+    "id": 2623,
+    "glyph": "",
+    "name": "Calma",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E002"
+  },
+  {
+    "id": 2624,
+    "glyph": "",
+    "name": "Quesse",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E003"
+  },
+  {
+    "id": 2625,
+    "glyph": "",
+    "name": "Ando",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E004"
+  },
+  {
+    "id": 2626,
+    "glyph": "",
+    "name": "Umbar",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E005"
+  },
+  {
+    "id": 2627,
+    "glyph": "",
+    "name": "Anga",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E006"
+  },
+  {
+    "id": 2628,
+    "glyph": "",
+    "name": "Ungwe",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E007"
+  },
+  {
+    "id": 2629,
+    "glyph": "",
+    "name": "Thuule (Suule)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E008"
+  },
+  {
+    "id": 2630,
+    "glyph": "",
+    "name": "Formen",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E009"
+  },
+  {
+    "id": 2631,
+    "glyph": "",
+    "name": "Harma (Aha)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00A"
+  },
+  {
+    "id": 2632,
+    "glyph": "",
+    "name": "Hwesta",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00B"
+  },
+  {
+    "id": 2633,
+    "glyph": "",
+    "name": "Anto",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00C"
+  },
+  {
+    "id": 2634,
+    "glyph": "",
+    "name": "Ampa",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00D"
+  },
+  {
+    "id": 2635,
+    "glyph": "",
+    "name": "Anca",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00E"
+  },
+  {
+    "id": 2636,
+    "glyph": "",
+    "name": "Unque",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E00F"
+  },
+  {
+    "id": 2637,
+    "glyph": "",
+    "name": "Nuumen",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E010"
+  },
+  {
+    "id": 2638,
+    "glyph": "",
+    "name": "Malta",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E011"
+  },
+  {
+    "id": 2639,
+    "glyph": "",
+    "name": "Noldo (Ngoldo)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E012"
+  },
+  {
+    "id": 2640,
+    "glyph": "",
+    "name": "Nwalme (Ngwalme)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E013"
+  },
+  {
+    "id": 2641,
+    "glyph": "",
+    "name": "Oore",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E014"
+  },
+  {
+    "id": 2642,
+    "glyph": "",
+    "name": "Vala",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E015"
+  },
+  {
+    "id": 2643,
+    "glyph": "",
+    "name": "Anna",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E016"
+  },
+  {
+    "id": 2644,
+    "glyph": "",
+    "name": "Vilya (Wilya)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E017"
+  },
+  {
+    "id": 2645,
+    "glyph": "",
+    "name": "Extended Tinco",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E018"
+  },
+  {
+    "id": 2646,
+    "glyph": "",
+    "name": "Extended Parma",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E019"
+  },
+  {
+    "id": 2647,
+    "glyph": "",
+    "name": "Extended Calma",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01A"
+  },
+  {
+    "id": 2648,
+    "glyph": "",
+    "name": "Extended Quesse",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01B"
+  },
+  {
+    "id": 2649,
+    "glyph": "",
+    "name": "Extended Ando",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01C"
+  },
+  {
+    "id": 2650,
+    "glyph": "",
+    "name": "Extended Umbar",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01D"
+  },
+  {
+    "id": 2651,
+    "glyph": "",
+    "name": "Extended Anga",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01E"
+  },
+  {
+    "id": 2652,
+    "glyph": "",
+    "name": "Extended Ungwe",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E01F"
+  },
+  {
+    "id": 2653,
+    "glyph": "",
+    "name": "Roomen",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E020"
+  },
+  {
+    "id": 2654,
+    "glyph": "",
+    "name": "Arda",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E021"
+  },
+  {
+    "id": 2655,
+    "glyph": "",
+    "name": "Lambe",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E022"
+  },
+  {
+    "id": 2656,
+    "glyph": "",
+    "name": "Alda",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E023"
+  },
+  {
+    "id": 2657,
+    "glyph": "",
+    "name": "Silme",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E024"
+  },
+  {
+    "id": 2658,
+    "glyph": "",
+    "name": "Silme Nuquerna",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E025"
+  },
+  {
+    "id": 2659,
+    "glyph": "",
+    "name": "Aare (Aaze, Esse)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E026"
+  },
+  {
+    "id": 2660,
+    "glyph": "",
+    "name": "Aare Nuquerna (Aaze N., Esse N.)",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E027"
+  },
+  {
+    "id": 2661,
+    "glyph": "",
+    "name": "Hyarmen",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E028"
+  },
+  {
+    "id": 2662,
+    "glyph": "",
+    "name": "Hwesta Sindarinwa",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E029"
+  },
+  {
+    "id": 2663,
+    "glyph": "",
+    "name": "Yanta",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E02A"
+  },
+  {
+    "id": 2664,
+    "glyph": "",
+    "name": "Uure",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E02B"
+  },
+  {
+    "id": 2665,
+    "glyph": "",
+    "name": "Long Carrier",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E02C"
+  },
+  {
+    "id": 2666,
+    "glyph": "",
+    "name": "Halla",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E02D"
+  },
+  {
+    "id": 2667,
+    "glyph": "",
+    "name": "Short Carrier",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E02E"
+  },
+  {
+    "id": 2668,
+    "glyph": "",
+    "name": "Reversed Osse",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E030"
+  },
+  {
+    "id": 2669,
+    "glyph": "",
+    "name": "Bombadil W",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E031"
+  },
+  {
+    "id": 2670,
+    "glyph": "",
+    "name": "Osse",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E032"
+  },
+  {
+    "id": 2671,
+    "glyph": "",
+    "name": "Ligating Short Carrier",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E034"
+  },
+  {
+    "id": 2672,
+    "glyph": "",
+    "name": "Open Anna",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E036"
+  },
+  {
+    "id": 2673,
+    "glyph": "",
+    "name": "Christopher Qu",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E037"
+  },
+  {
+    "id": 2674,
+    "glyph": "",
+    "name": "Bombadil Hw",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E039"
+  },
+  {
+    "id": 2675,
+    "glyph": "",
+    "name": "Mh",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E03A"
+  },
+  {
+    "id": 2676,
+    "glyph": "",
+    "name": "Beleriandic Mh",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E03B"
+  },
+  {
+    "id": 2677,
+    "glyph": "",
+    "name": "Lowdham Hw",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E03C"
+  },
+  {
+    "id": 2678,
+    "glyph": "",
+    "name": "Vaiya",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E03D"
+  },
+  {
+    "id": 2679,
+    "glyph": "",
+    "name": "Uure With Slash",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E082"
+  },
+  {
+    "id": 2680,
+    "glyph": "",
+    "name": "Uure With Slash Alt",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E083"
+  },
+  {
+    "id": 2681,
+    "glyph": "",
+    "name": "Long Carrier Alt",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E084"
+  },
+  {
+    "id": 2682,
+    "glyph": "",
+    "name": "Osse With Tick",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E085"
+  },
+  {
+    "id": 2683,
+    "glyph": "",
+    "name": "Fronrian Yanta",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E086"
+  },
+  {
+    "id": 2684,
+    "glyph": "",
+    "name": "Lambe Small",
+    "alphabetId": 59,
+    "catalogCode": "Alcarin PUA E087"
+  },
+  {
+    "id": 2685,
+    "glyph": "",
+    "name": "P",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E080"
+  },
+  {
+    "id": 2686,
+    "glyph": "",
+    "name": "B",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E081"
+  },
+  {
+    "id": 2687,
+    "glyph": "",
+    "name": "F",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E082"
+  },
+  {
+    "id": 2688,
+    "glyph": "",
+    "name": "V",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E083"
+  },
+  {
+    "id": 2689,
+    "glyph": "",
+    "name": "HW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E084"
+  },
+  {
+    "id": 2690,
+    "glyph": "",
+    "name": "M",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E085"
+  },
+  {
+    "id": 2691,
+    "glyph": "",
+    "name": "MB",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E086"
+  },
+  {
+    "id": 2692,
+    "glyph": "",
+    "name": "T",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E087"
+  },
+  {
+    "id": 2693,
+    "glyph": "",
+    "name": "D",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E088"
+  },
+  {
+    "id": 2694,
+    "glyph": "",
+    "name": "TH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E089"
+  },
+  {
+    "id": 2695,
+    "glyph": "",
+    "name": "DH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08A"
+  },
+  {
+    "id": 2696,
+    "glyph": "",
+    "name": "N",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08B"
+  },
+  {
+    "id": 2697,
+    "glyph": "",
+    "name": "CH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08C"
+  },
+  {
+    "id": 2698,
+    "glyph": "",
+    "name": "J",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08D"
+  },
+  {
+    "id": 2699,
+    "glyph": "",
+    "name": "SH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08E"
+  },
+  {
+    "id": 2700,
+    "glyph": "",
+    "name": "ZH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E08F"
+  },
+  {
+    "id": 2701,
+    "glyph": "",
+    "name": "NJ",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E090"
+  },
+  {
+    "id": 2702,
+    "glyph": "",
+    "name": "K",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E091"
+  },
+  {
+    "id": 2703,
+    "glyph": "",
+    "name": "G",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E092"
+  },
+  {
+    "id": 2704,
+    "glyph": "",
+    "name": "KH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E093"
+  },
+  {
+    "id": 2705,
+    "glyph": "",
+    "name": "GH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E094"
+  },
+  {
+    "id": 2706,
+    "glyph": "",
+    "name": "ENG",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E095"
+  },
+  {
+    "id": 2707,
+    "glyph": "",
+    "name": "KW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E096"
+  },
+  {
+    "id": 2708,
+    "glyph": "",
+    "name": "GW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E097"
+  },
+  {
+    "id": 2709,
+    "glyph": "",
+    "name": "KHW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E098"
+  },
+  {
+    "id": 2710,
+    "glyph": "",
+    "name": "GHW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E099"
+  },
+  {
+    "id": 2711,
+    "glyph": "",
+    "name": "NGW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09A"
+  },
+  {
+    "id": 2712,
+    "glyph": "",
+    "name": "NW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09B"
+  },
+  {
+    "id": 2713,
+    "glyph": "",
+    "name": "R",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09C"
+  },
+  {
+    "id": 2714,
+    "glyph": "",
+    "name": "RH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09D"
+  },
+  {
+    "id": 2715,
+    "glyph": "",
+    "name": "L",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09E"
+  },
+  {
+    "id": 2716,
+    "glyph": "",
+    "name": "LH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E09F"
+  },
+  {
+    "id": 2717,
+    "glyph": "",
+    "name": "NG",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A0"
+  },
+  {
+    "id": 2718,
+    "glyph": "",
+    "name": "S",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A1"
+  },
+  {
+    "id": 2719,
+    "glyph": "",
+    "name": "KHUZDUL GLOTTAL STOP",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A2"
+  },
+  {
+    "id": 2720,
+    "glyph": "",
+    "name": "Z",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A3"
+  },
+  {
+    "id": 2721,
+    "glyph": "",
+    "name": "KHUZDUL NG",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A4"
+  },
+  {
+    "id": 2722,
+    "glyph": "",
+    "name": "ND",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A5"
+  },
+  {
+    "id": 2723,
+    "glyph": "",
+    "name": "EI",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A6"
+  },
+  {
+    "id": 2724,
+    "glyph": "",
+    "name": "I",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A7"
+  },
+  {
+    "id": 2725,
+    "glyph": "",
+    "name": "KHUZDUL Y",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A8"
+  },
+  {
+    "id": 2726,
+    "glyph": "",
+    "name": "KHUZDUL HY",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0A9"
+  },
+  {
+    "id": 2727,
+    "glyph": "",
+    "name": "U",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AA"
+  },
+  {
+    "id": 2728,
+    "glyph": "",
+    "name": "UU",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AB"
+  },
+  {
+    "id": 2729,
+    "glyph": "",
+    "name": "W",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AC"
+  },
+  {
+    "id": 2730,
+    "glyph": "",
+    "name": "UE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AD"
+  },
+  {
+    "id": 2731,
+    "glyph": "",
+    "name": "UI",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AE"
+  },
+  {
+    "id": 2732,
+    "glyph": "",
+    "name": "E",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0AF"
+  },
+  {
+    "id": 2733,
+    "glyph": "",
+    "name": "EE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B0"
+  },
+  {
+    "id": 2734,
+    "glyph": "",
+    "name": "A",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B1"
+  },
+  {
+    "id": 2735,
+    "glyph": "",
+    "name": "AA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B2"
+  },
+  {
+    "id": 2736,
+    "glyph": "",
+    "name": "O",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B3"
+  },
+  {
+    "id": 2737,
+    "glyph": "",
+    "name": "OO",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B4"
+  },
+  {
+    "id": 2738,
+    "glyph": "",
+    "name": "VARIANT OO",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B5"
+  },
+  {
+    "id": 2739,
+    "glyph": "",
+    "name": "OE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B6"
+  },
+  {
+    "id": 2740,
+    "glyph": "",
+    "name": "VARIANT OE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B7"
+  },
+  {
+    "id": 2741,
+    "glyph": "",
+    "name": "KHUZDUL N",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B8"
+  },
+  {
+    "id": 2742,
+    "glyph": "",
+    "name": "H",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0B9"
+  },
+  {
+    "id": 2743,
+    "glyph": "",
+    "name": "KHUZDUL REVERSED SCHWA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BA"
+  },
+  {
+    "id": 2744,
+    "glyph": "",
+    "name": "SHORT REVERSED SCHWA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BB"
+  },
+  {
+    "id": 2745,
+    "glyph": "",
+    "name": "KHUZDUL SCHWA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BC"
+  },
+  {
+    "id": 2746,
+    "glyph": "",
+    "name": "SHORT SCHWA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BD"
+  },
+  {
+    "id": 2747,
+    "glyph": "",
+    "name": "KHUZDUL PS",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BE"
+  },
+  {
+    "id": 2748,
+    "glyph": "",
+    "name": "KHUZDUL TS",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0BF"
+  },
+  {
+    "id": 2749,
+    "glyph": "",
+    "name": "SP",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C2"
+  },
+  {
+    "id": 2750,
+    "glyph": "",
+    "name": "SB",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C3"
+  },
+  {
+    "id": 2751,
+    "glyph": "",
+    "name": "SC",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C4"
+  },
+  {
+    "id": 2752,
+    "glyph": "",
+    "name": "SG",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C5"
+  },
+  {
+    "id": 2753,
+    "glyph": "",
+    "name": "NDZH",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C6"
+  },
+  {
+    "id": 2754,
+    "glyph": "",
+    "name": "DORIATHRIN KW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C7"
+  },
+  {
+    "id": 2755,
+    "glyph": "",
+    "name": "DORIATHRIN GW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C8"
+  },
+  {
+    "id": 2756,
+    "glyph": "",
+    "name": "DORIATHRIN KHW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0C9"
+  },
+  {
+    "id": 2757,
+    "glyph": "",
+    "name": "DORIATHRIN GHW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CA"
+  },
+  {
+    "id": 2758,
+    "glyph": "",
+    "name": "DORIATHRIN L",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CB"
+  },
+  {
+    "id": 2759,
+    "glyph": "",
+    "name": "ENGLISH ND",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CC"
+  },
+  {
+    "id": 2760,
+    "glyph": "",
+    "name": "DORIATHRIN Z",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CD"
+  },
+  {
+    "id": 2761,
+    "glyph": "",
+    "name": "LL",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CE"
+  },
+  {
+    "id": 2762,
+    "glyph": "",
+    "name": "IU",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0CF"
+  },
+  {
+    "id": 2763,
+    "glyph": "",
+    "name": "AI",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D0"
+  },
+  {
+    "id": 2764,
+    "glyph": "",
+    "name": "AU",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D1"
+  },
+  {
+    "id": 2765,
+    "glyph": "",
+    "name": "AY",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D2"
+  },
+  {
+    "id": 2766,
+    "glyph": "",
+    "name": "AE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D3"
+  },
+  {
+    "id": 2767,
+    "glyph": "",
+    "name": "EA",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D4"
+  },
+  {
+    "id": 2768,
+    "glyph": "",
+    "name": "EW",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D5"
+  },
+  {
+    "id": 2769,
+    "glyph": "",
+    "name": "NOLDORIN O",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D6"
+  },
+  {
+    "id": 2770,
+    "glyph": "",
+    "name": "VARIANT NOLDORIN O",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D7"
+  },
+  {
+    "id": 2771,
+    "glyph": "",
+    "name": "NOLDORIN OO",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D8"
+  },
+  {
+    "id": 2772,
+    "glyph": "",
+    "name": "IO",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0D9"
+  },
+  {
+    "id": 2773,
+    "glyph": "",
+    "name": "EU",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0DA"
+  },
+  {
+    "id": 2774,
+    "glyph": "",
+    "name": "OU",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0DB"
+  },
+  {
+    "id": 2775,
+    "glyph": "",
+    "name": "NOLDORIN OE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0DC"
+  },
+  {
+    "id": 2776,
+    "glyph": "",
+    "name": "DORIATHRIN O",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0DD"
+  },
+  {
+    "id": 2777,
+    "glyph": "",
+    "name": "Y",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0E1"
+  },
+  {
+    "id": 2778,
+    "glyph": "",
+    "name": "VARIANT Y",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0E2"
+  },
+  {
+    "id": 2779,
+    "glyph": "",
+    "name": "YY",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0E4"
+  },
+  {
+    "id": 2780,
+    "glyph": "",
+    "name": "NOLDORIN OE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0E5"
+  },
+  {
+    "id": 2781,
+    "glyph": "",
+    "name": "NOLDORIN OOE",
+    "alphabetId": 60,
+    "catalogCode": "UCSUR E0E6"
+  },
+  {
+    "id": 2782,
+    "glyph": "",
+    "name": "a",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D0"
+  },
+  {
+    "id": 2783,
+    "glyph": "",
+    "name": "b",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D1"
+  },
+  {
+    "id": 2784,
+    "glyph": "",
+    "name": "ch",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D2"
+  },
+  {
+    "id": 2785,
+    "glyph": "",
+    "name": "D",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D3"
+  },
+  {
+    "id": 2786,
+    "glyph": "",
+    "name": "e",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D4"
+  },
+  {
+    "id": 2787,
+    "glyph": "",
+    "name": "gh",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D5"
+  },
+  {
+    "id": 2788,
+    "glyph": "",
+    "name": "H",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D6"
+  },
+  {
+    "id": 2789,
+    "glyph": "",
+    "name": "I",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D7"
+  },
+  {
+    "id": 2790,
+    "glyph": "",
+    "name": "j",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D8"
+  },
+  {
+    "id": 2791,
+    "glyph": "",
+    "name": "l",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8D9"
+  },
+  {
+    "id": 2792,
+    "glyph": "",
+    "name": "m",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DA"
+  },
+  {
+    "id": 2793,
+    "glyph": "",
+    "name": "n",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DB"
+  },
+  {
+    "id": 2794,
+    "glyph": "",
+    "name": "ng",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DC"
+  },
+  {
+    "id": 2795,
+    "glyph": "",
+    "name": "o",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DD"
+  },
+  {
+    "id": 2796,
+    "glyph": "",
+    "name": "p",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DE"
+  },
+  {
+    "id": 2797,
+    "glyph": "",
+    "name": "q",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8DF"
+  },
+  {
+    "id": 2798,
+    "glyph": "",
+    "name": "Q",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E0"
+  },
+  {
+    "id": 2799,
+    "glyph": "",
+    "name": "r",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E1"
+  },
+  {
+    "id": 2800,
+    "glyph": "",
+    "name": "S",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E2"
+  },
+  {
+    "id": 2801,
+    "glyph": "",
+    "name": "t",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E3"
+  },
+  {
+    "id": 2802,
+    "glyph": "",
+    "name": "tlh",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E4"
+  },
+  {
+    "id": 2803,
+    "glyph": "",
+    "name": "u",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E5"
+  },
+  {
+    "id": 2804,
+    "glyph": "",
+    "name": "v",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E6"
+  },
+  {
+    "id": 2805,
+    "glyph": "",
+    "name": "w",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E7"
+  },
+  {
+    "id": 2806,
+    "glyph": "",
+    "name": "y",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E8"
+  },
+  {
+    "id": 2807,
+    "glyph": "",
+    "name": "'",
+    "alphabetId": 61,
+    "catalogCode": "CSUR F8E9"
+  },
+  {
+    "id": 2808,
+    "glyph": "A",
+    "name": "A",
+    "alphabetId": 62
+  },
+  {
+    "id": 2809,
+    "glyph": "B",
+    "name": "B",
+    "alphabetId": 62
+  },
+  {
+    "id": 2810,
+    "glyph": "C",
+    "name": "C",
+    "alphabetId": 62
+  },
+  {
+    "id": 2811,
+    "glyph": "D",
+    "name": "D / G",
+    "alphabetId": 62
+  },
+  {
+    "id": 2812,
+    "glyph": "E",
+    "name": "E / W",
+    "alphabetId": 62
+  },
+  {
+    "id": 2813,
+    "glyph": "F",
+    "name": "F / R",
+    "alphabetId": 62
+  },
+  {
+    "id": 2814,
+    "glyph": "H",
+    "name": "H",
+    "alphabetId": 62
+  },
+  {
+    "id": 2815,
+    "glyph": "I",
+    "name": "I",
+    "alphabetId": 62
+  },
+  {
+    "id": 2816,
+    "glyph": "J",
+    "name": "J / T",
+    "alphabetId": 62
+  },
+  {
+    "id": 2817,
+    "glyph": "K",
+    "name": "K",
+    "alphabetId": 62
+  },
+  {
+    "id": 2818,
+    "glyph": "L",
+    "name": "L",
+    "alphabetId": 62
+  },
+  {
+    "id": 2819,
+    "glyph": "M",
+    "name": "M",
+    "alphabetId": 62
+  },
+  {
+    "id": 2820,
+    "glyph": "N",
+    "name": "N",
+    "alphabetId": 62
+  },
+  {
+    "id": 2821,
+    "glyph": "O",
+    "name": "O / Z",
+    "alphabetId": 62
+  },
+  {
+    "id": 2822,
+    "glyph": "P",
+    "name": "P",
+    "alphabetId": 62
+  },
+  {
+    "id": 2823,
+    "glyph": "Q",
+    "name": "Q",
+    "alphabetId": 62
+  },
+  {
+    "id": 2824,
+    "glyph": "S",
+    "name": "S",
+    "alphabetId": 62
+  },
+  {
+    "id": 2825,
+    "glyph": "U",
+    "name": "U",
+    "alphabetId": 62
+  },
+  {
+    "id": 2826,
+    "glyph": "V",
+    "name": "V",
+    "alphabetId": 62
+  },
+  {
+    "id": 2827,
+    "glyph": "X",
+    "name": "X",
+    "alphabetId": 62
+  },
+  {
+    "id": 2828,
+    "glyph": "Y",
+    "name": "Y",
+    "alphabetId": 62
   }
 ]
