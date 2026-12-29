@@ -5,6 +5,20 @@
   const assetVersion = document.currentScript?.dataset.version || '';
   const dataUrl = name => '/lab/decipher/data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
   const CATALOG_BATCH_SIZE = 120;
+  const ALPHABET_CATEGORIES = [
+    ['european', '@@alphabet_category_european@@'],
+    ['caucasian', '@@alphabet_category_caucasian@@'],
+    ['middle_eastern', '@@alphabet_category_middle_eastern@@'],
+    ['asian', '@@alphabet_category_asian@@'],
+    ['african', '@@alphabet_category_african@@'],
+    ['american', '@@alphabet_category_american@@'],
+    ['oceanian', '@@alphabet_category_oceanian@@'],
+    ['historical', '@@alphabet_category_historical@@'],
+    ['constructed', '@@alphabet_category_constructed@@'],
+    ['fictional', '@@alphabet_category_fictional@@'],
+    ['specialized', '@@alphabet_category_specialized@@'],
+    ['other', '@@alphabet_category_other@@'],
+  ];
   const STORAGE_KEY = 'decipher-web-v2';
   const LEGACY_STORAGE_KEY = 'decipher-web-v1';
   const CATALOG_STORAGE_KEY = 'decipher-catalog-alphabet';
@@ -132,10 +146,25 @@
   }
   function renderAlphabetSelection() {
     cancelPending();
-    const selections = quizAlphabets().map(a => `<label class="select-tile">
-      <input type="checkbox" data-alpha="${a.id}" ${state.selectedIds.has(a.id)?'checked':''}>
-      <span>${esc(a.name)}</span>
-    </label>`).join('');
+    const groups = new Map(ALPHABET_CATEGORIES.map(([id]) => [id, []]));
+    for (const alphabet of quizAlphabets()) {
+      const group = groups.get(alphabet.category) ?? groups.get('other');
+      group.push(alphabet);
+    }
+    const selections = ALPHABET_CATEGORIES.map(([id, title]) => {
+      const alphabets = groups.get(id);
+      if (!alphabets.length) return '';
+      const tiles = alphabets
+        .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+        .map(a => `<label class="select-tile">
+          <input type="checkbox" data-alpha="${esc(a.id)}" ${state.selectedIds.has(a.id) ? 'checked' : ''}>
+          <span>${esc(a.name)}</span>
+        </label>`).join('');
+      return `<section class="alphabet-section" aria-labelledby="alphabet-heading-${id}">
+        <h3 id="alphabet-heading-${id}">${esc(title)}</h3>
+        <div class="alphabet-grid">${tiles}</div>
+      </section>`;
+    }).join('');
     screen('alphabets', `
       <h2>@@choose_alphabets@@</h2>
       <p class="decipher-lead">@@choose_alphabets_info@@</p>
@@ -144,7 +173,7 @@
         <button class="decipher-btn tertiary" data-action="select-none" type="button">@@select_none@@</button>
         <span class="selected-count" id="selected-count"></span>
       </div>
-      <div class="alphabet-grid">${selections}</div>
+      <div class="alphabet-sections">${selections}</div>
       <div class="decipher-toolbar"><button type="button" class="decipher-btn" data-action="start-letter">@@start_quiz@@</button>
       <button type="button" class="decipher-btn secondary" data-action="back-menu">@@back@@</button></div>
     `);

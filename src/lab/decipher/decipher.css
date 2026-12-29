@@ -66,8 +66,13 @@
 .mode-index { color:var(--d-accent); font:700 .9rem/1.2 system-ui,sans-serif; letter-spacing:.1em; display:block; margin-bottom:25px; }
 .mode-card strong { color:var(--d-accent); display:block; font-size:1.65rem; margin-bottom:10px; }
 .mode-card span.mode-description { display:block; color:var(--d-muted); font-size:1.06rem; line-height:1.5; }
+.alphabet-sections { display:grid; gap:24px; }
+.alphabet-section { min-width:0; }
+.alphabet-section + .alphabet-section { border-top:1px solid var(--d-line); padding-top:20px; }
+.alphabet-section h3 { font-size:1.35rem; line-height:1.3; font-weight:700; color:var(--d-ink); margin:0 0 12px; }
 .alphabet-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(167px,1fr)); gap:10px; }
 .select-tile { position:relative; cursor:pointer; display:flex; align-items:center; gap:11px; padding:15px 14px; border:1px solid var(--d-line); border-radius:5px; background:#f9fbfb; min-height:57px; font-size:1.06rem; }
+.select-tile span { min-width:0; overflow-wrap:anywhere; }
 .select-tile:has(input:checked) { border-color:#7aa0ac; background:#eaf2f4; color:var(--d-accent); font-weight:700; }
 .select-tile input { accent-color:var(--d-accent); width:17px; height:17px; margin:0; flex-shrink:0; }
 .alphabet-actions { display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin:0 0 20px; }
@@ -175,3 +180,9 @@
 
 .profile-alphabet-link { font:inherit; color:var(--d-accent); background:none; border:0; padding:0; text-align:left; text-decoration:underline; cursor:pointer; }
 .profile-alphabet-link:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
+
+@media (max-width:520px) {
+  .alphabet-sections { gap:18px; }
+  .alphabet-section + .alphabet-section { padding-top:16px; }
+  .alphabet-section h3 { font-size:1.2rem; }
+}
