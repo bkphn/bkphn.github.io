@@ -35,6 +35,26 @@
     'japanese-sans': 'Sans-serif',
     'korean-serif': 'Serif',
     'korean-sans': 'Sans-serif',
+    'latin-fraktur': '@@typeface_fraktur@@',
+    'latin-uncial': '@@typeface_uncial@@',
+    'cyrillic-bulgarian': '@@typeface_bulgarian@@',
+    'cyrillic-serbian-italic': '@@typeface_serbian_italic@@',
+    'ocs-ustav': 'Ustav / Poluustav',
+    'ocs-synodal': '@@typeface_synodal@@',
+    'glagolitic-round': '@@typeface_round@@',
+    'glagolitic-angular': '@@typeface_angular@@',
+    'arabic-ruqah': 'Ruqʿah',
+    'arabic-nastaliq': 'Nastaʿlīq',
+    'syriac-estrangelo': 'Estrangelo',
+    'syriac-serto': 'Serto',
+    'syriac-madnhaya': 'Madnhaya',
+    'khmer-moul': 'Moul',
+    'japanese-hand': '@@typeface_handwritten@@',
+    'korean-brush': '@@typeface_brush@@',
+    'devanagari-hand': '@@typeface_handwritten@@',
+    'ipa-serif': 'Serif',
+    'ipa-sans': 'Sans-serif',
+    'sitelen-hand': '@@typeface_handwritten@@',
   });
   const ALPHABET_CATEGORIES = [
     ['european', '@@alphabet_category_european@@'],
@@ -636,7 +656,7 @@
       grid.insertAdjacentHTML('beforeend', batch.map(letter => {
         const name = catalogCardName(letter);
         const typeface = state.catalogTypeface;
-        const sample = typeface ? typefaceGlyphSample(letter) : esc(letter.glyph);
+        const sample = typeface ? typefaceGlyphSample(letter, typeface) : esc(letter.glyph);
         return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
       }).join(''));
       remaining -= batch.length;
@@ -769,20 +789,26 @@
     if (!Array.isArray(keys)) return [];
     return [...new Set(keys)].filter(key => typeof key === 'string' && Object.hasOwn(PROFILE_TYPEFACE_LABELS, key));
   }
-  function typefaceGlyphSample(letter) {
-    return glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto">${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
+  function typefaceGlyphSample(letter, typeface) {
+    const locales = {
+      'cyrillic-bulgarian': 'bg',
+      'cyrillic-serbian-italic': 'sr',
+      'japanese-hand': 'ja',
+      'korean-brush': 'ko',
+    };
+    const lang = locales[typeface] ? ` lang="${locales[typeface]}"` : '';
+    return glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto"${lang}>${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
   }
   function profileTypefaces(letter, writingSystem) {
     const types = letterTypefaces(letter, writingSystem);
     if (!types.length) return '';
-    const sample = typefaceGlyphSample(letter);
     return `
       <section class="profile-section profile-typeface-section" aria-labelledby="profile-typefaces-heading">
         <h3 id="profile-typefaces-heading">@@profile_typefaces@@</h3>
         <div class="profile-typefaces" tabindex="0" role="region" aria-labelledby="profile-typefaces-heading">
           ${types.map(key => `
             <button type="button" class="profile-typeface" data-action="catalog-typeface" data-typeface="${esc(key)}" aria-label="@@browse_typeface@@: ${esc(PROFILE_TYPEFACE_LABELS[key])}">
-              <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${sample}</span></span>
+              <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${typefaceGlyphSample(letter, key)}</span></span>
               <span class="profile-typeface-caption">${esc(PROFILE_TYPEFACE_LABELS[key])}</span>
             </button>`).join('')}
         </div>

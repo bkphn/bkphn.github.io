@@ -5,7 +5,9 @@
     "category": "middle_eastern",
     "typefaces": [
       "arabic-naskh",
-      "arabic-kufi"
+      "arabic-kufi",
+      "arabic-ruqah",
+      "arabic-nastaliq"
     ]
   },
   {
@@ -59,7 +61,8 @@
       "western-italic",
       "western-sans",
       "western-mono",
-      "western-bold"
+      "western-bold",
+      "cyrillic-bulgarian"
     ]
   },
   {
@@ -68,7 +71,8 @@
     "category": "asian",
     "typefaces": [
       "devanagari-serif",
-      "devanagari-sans"
+      "devanagari-sans",
+      "devanagari-hand"
     ]
   },
   {
@@ -120,7 +124,11 @@
   {
     "id": 7,
     "name": "Glagolitic",
-    "category": "historical"
+    "category": "historical",
+    "typefaces": [
+      "glagolitic-round",
+      "glagolitic-angular"
+    ]
   },
   {
     "id": 32,
@@ -144,7 +152,8 @@
     "category": "asian",
     "typefaces": [
       "korean-serif",
-      "korean-sans"
+      "korean-sans",
+      "korean-brush"
     ]
   },
   {
@@ -164,7 +173,8 @@
     "category": "asian",
     "typefaces": [
       "japanese-serif",
-      "japanese-sans"
+      "japanese-sans",
+      "japanese-hand"
     ]
   },
   {
@@ -180,7 +190,11 @@
   {
     "id": 29,
     "name": "IPA",
-    "category": "specialized"
+    "category": "specialized",
+    "typefaces": [
+      "ipa-serif",
+      "ipa-sans"
+    ]
   },
   {
     "id": 15,
@@ -188,7 +202,8 @@
     "category": "asian",
     "typefaces": [
       "japanese-serif",
-      "japanese-sans"
+      "japanese-sans",
+      "japanese-hand"
     ]
   },
   {
@@ -202,7 +217,8 @@
     "category": "asian",
     "typefaces": [
       "khmer-serif",
-      "khmer-sans"
+      "khmer-sans",
+      "khmer-moul"
     ]
   },
   {
@@ -213,7 +229,9 @@
       "western-italic",
       "western-sans",
       "western-mono",
-      "western-bold"
+      "western-bold",
+      "latin-fraktur",
+      "latin-uncial"
     ]
   },
   {
@@ -254,7 +272,11 @@
   {
     "id": 3,
     "name": "Old Church Slavonic",
-    "category": "historical"
+    "category": "historical",
+    "typefaces": [
+      "ocs-ustav",
+      "ocs-synodal"
+    ]
   },
   {
     "id": 48,
@@ -284,7 +306,12 @@
   {
     "id": 25,
     "name": "Syriac",
-    "category": "middle_eastern"
+    "category": "middle_eastern",
+    "typefaces": [
+      "syriac-estrangelo",
+      "syriac-serto",
+      "syriac-madnhaya"
+    ]
   },
   {
     "id": 31,
@@ -303,7 +330,12 @@
   {
     "id": 49,
     "name": "Man’yōgana",
-    "category": "historical"
+    "category": "historical",
+    "typefaces": [
+      "japanese-hand",
+      "japanese-serif",
+      "japanese-sans"
+    ]
   },
   {
     "id": 50,
@@ -318,7 +350,10 @@
   {
     "id": 52,
     "name": "Sitelen Pona",
-    "category": "constructed"
+    "category": "constructed",
+    "typefaces": [
+      "sitelen-hand"
+    ]
   },
   {
     "id": 53,

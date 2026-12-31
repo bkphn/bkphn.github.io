@@ -659,7 +659,7 @@
 
 @font-face {
   font-family: "Decipher Typeface Japanese Serif";
-  src: url("fonts/typefaces/japanese-serif.woff") format("woff");
+  src: url("fonts/typefaces/japanese-serif.woff?v=2") format("woff");
   font-style: normal;
   font-weight: 400;
   font-display: block;
@@ -672,7 +672,7 @@
 
 @font-face {
   font-family: "Decipher Typeface Japanese Sans";
-  src: url("fonts/typefaces/japanese-sans.woff") format("woff");
+  src: url("fonts/typefaces/japanese-sans.woff?v=2") format("woff");
   font-style: normal;
   font-weight: 400;
   font-display: block;
@@ -705,6 +705,272 @@
 }
 :is(.profile-typeface,.catalog-glyph)[data-typeface="korean-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Korean Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+
+@font-face {
+  font-family: "Decipher Typeface Latin Fraktur";
+  src: url("fonts/typefaces/latin-fraktur.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="latin-fraktur"] .profile-typeface-char {
+  font-family: "Decipher Typeface Latin Fraktur", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Latin Uncial";
+  src: url("fonts/typefaces/latin-uncial.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="latin-uncial"] .profile-typeface-char {
+  font-family: "Decipher Typeface Latin Uncial", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Cyrillic Bulgarian";
+  src: url("fonts/typefaces/cyrillic-bulgarian.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="cyrillic-bulgarian"] .profile-typeface-char {
+  font-family: "Decipher Typeface Cyrillic Bulgarian", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="cyrillic-serbian-italic"] .profile-typeface-char {
+  font-family: "Decipher Typeface Western Italic", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ocs Ustav";
+  src: url("fonts/typefaces/ocs-ustav.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ocs-ustav"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ocs Ustav", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ocs Synodal";
+  src: url("fonts/typefaces/ocs-synodal.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ocs-synodal"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ocs Synodal", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Glagolitic Shafarik";
+  src: url("fonts/typefaces/glagolitic-shafarik.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="glagolitic-round"] .profile-typeface-char {
+  font-family: "Decipher Typeface Glagolitic Shafarik", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="glagolitic-angular"] .profile-typeface-char {
+  font-family: "Decipher Typeface Glagolitic Shafarik", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-feature-settings: "ss03" 1;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Arabic Ruqah";
+  src: url("fonts/typefaces/arabic-ruqah.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="arabic-ruqah"] .profile-typeface-char {
+  font-family: "Decipher Typeface Arabic Ruqah", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Arabic Nastaliq";
+  src: url("fonts/typefaces/arabic-nastaliq.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="arabic-nastaliq"] .profile-typeface-char {
+  font-family: "Decipher Typeface Arabic Nastaliq", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Syriac Estrangelo";
+  src: url("fonts/typefaces/syriac-estrangelo.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="syriac-estrangelo"] .profile-typeface-char {
+  font-family: "Decipher Typeface Syriac Estrangelo", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Syriac Serto";
+  src: url("fonts/typefaces/syriac-serto.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="syriac-serto"] .profile-typeface-char {
+  font-family: "Decipher Typeface Syriac Serto", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Syriac Madnhaya";
+  src: url("fonts/typefaces/syriac-madnhaya.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="syriac-madnhaya"] .profile-typeface-char {
+  font-family: "Decipher Typeface Syriac Madnhaya", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Khmer Moul";
+  src: url("fonts/typefaces/khmer-moul.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="khmer-moul"] .profile-typeface-char {
+  font-family: "Decipher Typeface Khmer Moul", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Japanese Hand";
+  src: url("fonts/typefaces/japanese-hand.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="japanese-hand"] .profile-typeface-char {
+  font-family: "Decipher Typeface Japanese Hand", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Korean Brush";
+  src: url("fonts/typefaces/korean-brush.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="korean-brush"] .profile-typeface-char {
+  font-family: "Decipher Typeface Korean Brush", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Devanagari Hand";
+  src: url("fonts/typefaces/devanagari-hand.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="devanagari-hand"] .profile-typeface-char {
+  font-family: "Decipher Typeface Devanagari Hand", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ipa Serif";
+  src: url("fonts/typefaces/ipa-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ipa-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ipa Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ipa Sans";
+  src: url("fonts/typefaces/ipa-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ipa-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ipa Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Sitelen Hand";
+  src: url("fonts/typefaces/sitelen-hand.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:is(.profile-typeface,.catalog-glyph)[data-typeface="sitelen-hand"] .profile-typeface-char {
+  font-family: "Decipher Typeface Sitelen Hand", serif;
   font-style: normal;
   font-weight: 400;
 }

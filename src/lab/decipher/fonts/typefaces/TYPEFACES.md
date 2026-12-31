@@ -40,3 +40,32 @@ Except for the unmodified Arian AMU TTF, the following local WOFF files are char
 | `japanese-sans.woff` | Noto Sans CJK JP | Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603 | © 2014-2021 Adobe (http://www.adobe.com/). |
 | `korean-serif.woff` | Noto Serif CJK KR | Version 2.003;hotconv 1.1.1;makeotfexe 2.6.0 | © 2017-2024 Adobe (http://www.adobe.com/). |
 | `korean-sans.woff` | Noto Sans CJK KR | Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603 | © 2014-2021 Adobe (http://www.adobe.com/). |
+
+
+## Additional typefaces (December 2026)
+
+All new WOFF files are renamed character subsets of openly licensed upstream fonts; the corresponding OFL files accompany them. Existing Japanese subsets now cover Man’yōgana as well. Serbian italic uses the original Noto Serif Italic subset with explicit Serbian language shaping. Round and angular Glagolitic share Shafarik; angular uses the OpenType feature `ss03`.
+
+| File | Upstream face | Version | Copyright |
+|---|---|---|---|
+| `latin-fraktur.woff` | [UnifrakturMaguntia](https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia) | Version 2010-11-24  | Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturMaguntia.
+Copyright (c) 2009 Peter Wiegel.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1. |
+| `latin-uncial.woff` | [Uncial Antiqua](https://github.com/google/fonts/tree/main/ofl/uncialantiqua) | Version 1.000 | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Uncial Antiqua" |
+| `cyrillic-bulgarian.woff` | [Sofia Sans Regular](https://github.com/google/fonts/tree/main/ofl/sofiasans) | Version 4.101 | Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans) |
+| `ocs-ustav.woff` | [Monomakh Regular](https://github.com/slavonic/Monomakh) | Version 1.200; ttfautohint (v1.8.4.7-5d5b) | Copyright 2025 The Monomakh Project Authors (https://github.com/slavonic/Monomakh/) |
+| `ocs-synodal.woff` | [Ponomar Regular](https://github.com/slavonic/Ponomar) | Version 1.302; ttfautohint (v1.8.4.7-5d5b) | Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar) |
+| `glagolitic-shafarik.woff` | [Shafarik Regular](https://github.com/slavonic/Shafarik) | Version 1.002; ttfautohint (v1.8.4.7-5d5b) | Copyright 2025 The Shafarik Project Authors (https://github.com/slavonic/Shafarik.git) |
+| `arabic-ruqah.woff` | [Aref Ruqaa Regular](https://github.com/google/fonts/tree/main/ofl/arefruqaa) | Version 1.003 | Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10. |
+| `arabic-nastaliq.woff` | [Noto Nastaliq Urdu Regular](https://github.com/google/fonts/tree/main/ofl/notonastaliqurdu) | Version 3.009 | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq) |
+| `syriac-estrangelo.woff` | [Noto Sans Syriac Regular](https://github.com/google/fonts/tree/main/ofl/notosanssyriac) | Version 3.000 | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac) |
+| `syriac-serto.woff` | [Noto Sans Syriac Western Regular](https://github.com/google/fonts/tree/main/ofl/notosanssyriacwestern) | Version 3.001 | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac) |
+| `syriac-madnhaya.woff` | [Noto Sans Syriac Eastern Regular](https://github.com/google/fonts/tree/main/ofl/notosanssyriaceastern) | Version 3.001 | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac) |
+| `khmer-moul.woff` | [Moul Regular](https://github.com/google/fonts/tree/main/ofl/moul) | Version 8.002; ttfautohint (v1.8.3) | Copyright 2020 The Moul Project Authors (https://github.com/danhhong/Moul) |
+| `japanese-hand.woff` | [Klee One Regular](https://github.com/google/fonts/tree/main/ofl/kleeone) | Version 1.100 | Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee) |
+| `korean-brush.woff` | [Nanum Brush Script](https://github.com/google/fonts/tree/main/ofl/nanumbrushscript) | Version 1.100;PS 1;hotconv 1.0.57;makeotf.lib2.0.21895 | Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc. |
+| `devanagari-hand.woff` | [Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) | Version 2.001;PS 1.0;hotconv 1.0.79;makeotf.lib2.5.61930; ttfautohint (v1.3) | Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) |
+| `ipa-serif.woff` | [Doulos SIL](https://software.sil.org/doulos/) | Version 6.200 | Copyright (c) 1994-2023 SIL International |
+| `ipa-sans.woff` | [Andika](https://software.sil.org/andika/) | Version 6.101 | Copyright (c) 2004-2022 SIL International |
+| `sitelen-hand.woff` | [sitelen seli kiwen juniko](https://www.kreativekorp.com/software/fonts/sitelenselikiwen/) | Version 2.3  | Copyright (c) 2022-2026 Rebecca Bettencourt under the Open Font License. |

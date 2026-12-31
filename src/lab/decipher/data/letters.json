@@ -165,19 +165,37 @@
     "id": 30,
     "glyph": "Ɑ, ɑ",
     "name": "Latin Alpha",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 31,
     "glyph": "Ʌ, ʌ",
     "name": "Turned V",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 32,
     "glyph": "Ꞵ, ꞵ",
     "name": "Latin Beta",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 33,
@@ -189,49 +207,98 @@
     "id": 34,
     "glyph": "Ɛ, ɛ",
     "name": "Latin Epsilon",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 35,
     "glyph": "Ə, ə",
     "name": "Schwa",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 36,
     "glyph": "Ǝ, ǝ",
     "name": "Turned E",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 37,
     "glyph": "Ɣ, ɣ",
     "name": "Latin Gamma",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 38,
     "glyph": "Ƣ, ƣ",
     "name": "Gha",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 39,
     "glyph": "Ɩ, ɩ",
     "name": "Latin Iota",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 40,
     "glyph": "Ɥ, ɥ",
     "name": "Turned H",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 41,
     "glyph": "Ŋ, ŋ",
     "name": "Eng",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "latin-uncial"
+    ]
   },
   {
     "id": 42,
@@ -243,79 +310,159 @@
     "id": 43,
     "glyph": "Ɔ, ɔ",
     "name": "Open o",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 44,
     "glyph": "ĸ",
     "name": "Kra",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "latin-uncial"
+    ]
   },
   {
     "id": 45,
     "glyph": "Ʀ, ʀ",
     "name": "Yr (Latin letter)",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 46,
     "glyph": "ẞ, ß",
     "name": "Eszett",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "latin-fraktur"
+    ]
   },
   {
     "id": 47,
     "glyph": "Ʃ, ʃ",
     "name": "Esh",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 48,
     "glyph": "Ɯ, ɯ",
     "name": "Turned M",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 49,
     "glyph": "Ʊ, ʊ",
     "name": "Latin Upsilon",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 50,
     "glyph": "Ꞷ, ꞷ",
     "name": "Latin Omega",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 51,
     "glyph": "Ʋ, ʋ",
     "name": "V With Hook",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 52,
     "glyph": "Ƿ, ƿ",
     "name": "Wynn",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 53,
     "glyph": "Ȝ, ȝ",
     "name": "Yogh",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 55,
     "glyph": "Ʒ, ʒ",
     "name": "Ezh",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 56,
     "glyph": "Ƹ, ƹ",
     "name": "Reversed Ezh",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 57,
@@ -327,7 +474,13 @@
     "id": 58,
     "glyph": "Ȣ, ȣ",
     "name": "Ou",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 59,
@@ -339,7 +492,15 @@
     "id": 60,
     "glyph": "Б, б",
     "name": "Be",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 61,
@@ -351,13 +512,29 @@
     "id": 62,
     "glyph": "Г, г",
     "name": "Ge",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 63,
     "glyph": "Д, д",
     "name": "De",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 64,
@@ -441,7 +618,15 @@
     "id": 77,
     "glyph": "П, п",
     "name": "Pe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 78,
@@ -459,7 +644,15 @@
     "id": 80,
     "glyph": "Т, т",
     "name": "Te",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 81,
@@ -567,7 +760,10 @@
     "id": 98,
     "glyph": "Ꙇ, ꙇ",
     "name": "Cyrillic Iota",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 99,
@@ -597,43 +793,82 @@
     "id": 103,
     "glyph": "Ꙏ, ꙏ",
     "name": "Neutral Yer",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 104,
     "glyph": "Ԝ, ԝ",
     "name": "We",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 105,
     "glyph": "Ӡ, ӡ",
     "name": "Abkhazian Dze",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 106,
     "glyph": "Ԛ, ԛ",
     "name": "Qa",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 107,
     "glyph": "Ө, ө",
     "name": "Oe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 108,
     "glyph": "Ү, ү",
     "name": "Ue",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 109,
     "glyph": "Һ, һ",
     "name": "Ha",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 110,
@@ -651,7 +886,10 @@
     "id": 112,
     "glyph": "Ꙉ, ꙉ",
     "name": "Djerv",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 113,
@@ -681,7 +919,10 @@
     "id": 117,
     "glyph": "Ꙡ, ꙡ",
     "name": "Reversed Tze",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 118,
@@ -789,139 +1030,277 @@
     "id": 135,
     "glyph": "Ԁ, ԁ",
     "name": "Komi De",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 136,
     "glyph": "Ԃ, ԃ",
     "name": "Komi Dje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 137,
     "glyph": "Ꚁ, ꚁ",
     "name": "Dwe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 138,
     "glyph": "Ꚅ, ꚅ",
     "name": "Zhwe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 139,
     "glyph": "Ԅ, ԅ",
     "name": "Komi Zje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 140,
     "glyph": "Ԇ, ԇ",
     "name": "Komi Dzje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 141,
     "glyph": "Ꚉ, ꚉ",
     "name": "Dzze",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 142,
     "glyph": "Ԫ, ԫ",
     "name": "Dzzhe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 143,
     "glyph": "Ꚃ, ꚃ",
     "name": "Dzwe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 144,
     "glyph": "Ꚕ, ꚕ",
     "name": "Hwe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 145,
     "glyph": "Ԉ, ԉ",
     "name": "Komi Lje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 146,
     "glyph": "Ԕ, ԕ",
     "name": "Lha",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 147,
     "glyph": "Ԋ, ԋ",
     "name": "Komi Nje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 148,
     "glyph": "Ԗ, ԗ",
     "name": "Rha",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 149,
     "glyph": "Ԍ, ԍ",
     "name": "Komi Sje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 150,
     "glyph": "Ԏ, ԏ",
     "name": "Komi Tje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 151,
     "glyph": "Ꚍ, ꚍ",
     "name": "Twe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 152,
     "glyph": "Ꚏ, ꚏ",
     "name": "Tswe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 153,
     "glyph": "Ԭ, ԭ",
     "name": "Dche",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 154,
     "glyph": "Ꚓ, ꚓ",
     "name": "Tche",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 155,
     "glyph": "Ꚗ, ꚗ",
     "name": "Schwe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 156,
     "glyph": "Ԙ, ԙ",
     "name": "Yae",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 157,
     "glyph": "Ꙟ, ꙟ",
     "name": "Yn",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 158,
@@ -5631,7 +6010,14 @@
     "id": 1003,
     "glyph": "ſ",
     "name": "Long S",
-    "alphabetId": 1
+    "alphabetId": 1,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold",
+      "latin-fraktur"
+    ]
   },
   {
     "id": 1004,
@@ -11184,7 +11570,10 @@
     "id": 1976,
     "glyph": "Ꙅ, ꙅ",
     "name": "Reversed Dze",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1977,
@@ -11196,37 +11585,55 @@
     "id": 1978,
     "glyph": "Ꙑ, ꙑ",
     "name": "Yeru With Back Yer",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1979,
     "glyph": "Ꙓ, ꙓ",
     "name": "Iotified Yat",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1980,
     "glyph": "Ꙕ, ꙕ",
     "name": "Reversed Yu",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1981,
     "glyph": "Ꙙ, ꙙ",
     "name": "Closed Little Yus",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1982,
     "glyph": "Ꙛ, ꙛ",
     "name": "Blended Yus",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1983,
     "glyph": "Ꙝ, ꙝ",
     "name": "Iotified Closed Little Yus",
-    "alphabetId": 3
+    "alphabetId": 3,
+    "typefaces": [
+      "ocs-ustav"
+    ]
   },
   {
     "id": 1984,
@@ -12225,7 +12632,13 @@
     "id": 2145,
     "glyph": "Ӕ, ӕ",
     "name": "Ae",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 2146,
@@ -13125,19 +13538,37 @@
     "id": 2294,
     "glyph": "Ә, ә",
     "name": "Schwa",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 2295,
     "glyph": "Ҥ, ҥ",
     "name": "En Ghe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 2296,
     "glyph": "Ҵ, ҵ",
     "name": "Te Tse",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 2297,
