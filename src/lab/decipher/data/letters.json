@@ -1332,151 +1332,463 @@
     "id": 158,
     "glyph": "Α, α",
     "name": "Alpha",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Α",
+          "α"
+        ],
+        "value": 1
+      }
+    ]
   },
   {
     "id": 159,
     "glyph": "Β, β",
     "name": "Beta",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Β",
+          "β"
+        ],
+        "value": 2
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϐ"
+        ]
+      }
+    ]
   },
   {
     "id": 160,
     "glyph": "Γ, γ",
     "name": "Gamma",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Γ",
+          "γ"
+        ],
+        "value": 3
+      }
+    ]
   },
   {
     "id": 161,
     "glyph": "Δ, δ",
     "name": "Delta",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Δ",
+          "δ"
+        ],
+        "value": 4
+      }
+    ]
   },
   {
     "id": 162,
     "glyph": "Ε, ε",
     "name": "Epsilon",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ε",
+          "ε"
+        ],
+        "value": 5
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϵ"
+        ]
+      }
+    ]
   },
   {
     "id": 163,
     "glyph": "Ζ, ζ",
     "name": "Zeta",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ζ",
+          "ζ"
+        ],
+        "value": 7
+      }
+    ]
   },
   {
     "id": 164,
     "glyph": "Η, η",
     "name": "Eta",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Η",
+          "η"
+        ],
+        "value": 8
+      }
+    ]
   },
   {
     "id": 165,
     "glyph": "Θ, θ",
     "name": "Theta",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Θ",
+          "θ"
+        ],
+        "value": 9
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϴ",
+          "ϑ"
+        ]
+      }
+    ]
   },
   {
     "id": 166,
     "glyph": "Ι, ι",
     "name": "Iota",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ι",
+          "ι"
+        ],
+        "value": 10
+      }
+    ]
   },
   {
     "id": 167,
     "glyph": "Κ, κ",
     "name": "Kappa",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Κ",
+          "κ"
+        ],
+        "value": 20
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϰ"
+        ]
+      }
+    ]
   },
   {
     "id": 168,
     "glyph": "Λ, λ",
     "name": "Lambda",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Λ",
+          "λ"
+        ],
+        "value": 30
+      }
+    ]
   },
   {
     "id": 169,
     "glyph": "Μ, μ",
     "name": "Mu",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Μ",
+          "μ"
+        ],
+        "value": 40
+      }
+    ]
   },
   {
     "id": 170,
     "glyph": "Ν, ν",
     "name": "Nu",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ν",
+          "ν"
+        ],
+        "value": 50
+      }
+    ]
   },
   {
     "id": 171,
     "glyph": "Ξ, ξ",
     "name": "Xi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ξ",
+          "ξ"
+        ],
+        "value": 60
+      }
+    ]
   },
   {
     "id": 172,
     "glyph": "Ο, ο",
     "name": "Omicron",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ο",
+          "ο"
+        ],
+        "value": 70
+      }
+    ]
   },
   {
     "id": 173,
     "glyph": "Π, π",
     "name": "Pi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Π",
+          "π"
+        ],
+        "value": 80
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϖ"
+        ]
+      }
+    ]
   },
   {
     "id": 174,
     "glyph": "Ρ, ρ",
     "name": "Rho",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ρ",
+          "ρ"
+        ],
+        "value": 100
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϱ"
+        ]
+      }
+    ]
   },
   {
     "id": 175,
     "glyph": "Σ, σ, ς",
     "name": "Sigma",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Σ",
+          "σ"
+        ],
+        "value": 200
+      },
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "σ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ς"
+        ]
+      }
+    ]
   },
   {
     "id": 176,
     "glyph": "Τ, τ",
     "name": "Tau",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Τ",
+          "τ"
+        ],
+        "value": 300
+      }
+    ]
   },
   {
     "id": 177,
     "glyph": "Υ, υ",
     "name": "Upsilon",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Υ",
+          "υ"
+        ],
+        "value": 400
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϒ"
+        ]
+      }
+    ]
   },
   {
     "id": 178,
     "glyph": "Φ, φ",
     "name": "Phi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Φ",
+          "φ"
+        ],
+        "value": 500
+      },
+      {
+        "id": "symbol",
+        "glyphs": [
+          "ϕ"
+        ]
+      }
+    ]
   },
   {
     "id": 179,
     "glyph": "Χ, χ",
     "name": "Chi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Χ",
+          "χ"
+        ],
+        "value": 600
+      }
+    ]
   },
   {
     "id": 180,
     "glyph": "Ψ, ψ",
     "name": "Psi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ψ",
+          "ψ"
+        ],
+        "value": 700
+      }
+    ]
   },
   {
     "id": 181,
     "glyph": "Ω, ω",
     "name": "Omega",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ω",
+          "ω"
+        ],
+        "value": 800
+      }
+    ]
   },
   {
     "id": 182,
     "glyph": "Ϝ, ϝ",
     "name": "Digamma",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ϛ",
+          "ϛ"
+        ],
+        "value": 6,
+        "name": "Stigma"
+      }
+    ]
   },
   {
     "id": 183,
@@ -1500,13 +1812,33 @@
     "id": 186,
     "glyph": "Ϙ, ϙ",
     "name": "Koppa",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ϟ",
+          "ϟ"
+        ],
+        "value": 90
+      }
+    ]
   },
   {
     "id": 187,
     "glyph": "Ͳ, ͳ",
     "name": "Sampi",
-    "alphabetId": 4
+    "alphabetId": 4,
+    "forms": [
+      {
+        "id": "numeric",
+        "glyphs": [
+          "Ϡ",
+          "ϡ"
+        ],
+        "value": 900
+      }
+    ]
   },
   {
     "id": 188,
@@ -1578,7 +1910,21 @@
     "id": 199,
     "glyph": "ך ,כ",
     "name": "Kaf",
-    "alphabetId": 5
+    "alphabetId": 5,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "כ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ך"
+        ]
+      }
+    ]
   },
   {
     "id": 200,
@@ -1590,13 +1936,41 @@
     "id": 201,
     "glyph": "ם ,מ",
     "name": "Mem",
-    "alphabetId": 5
+    "alphabetId": 5,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "מ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ם"
+        ]
+      }
+    ]
   },
   {
     "id": 202,
     "glyph": "ן ,נ",
     "name": "Nun",
-    "alphabetId": 5
+    "alphabetId": 5,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "נ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ן"
+        ]
+      }
+    ]
   },
   {
     "id": 203,
@@ -1614,13 +1988,41 @@
     "id": 205,
     "glyph": "ף ,פ",
     "name": "Pe",
-    "alphabetId": 5
+    "alphabetId": 5,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "פ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ף"
+        ]
+      }
+    ]
   },
   {
     "id": 206,
     "glyph": "ץ ,צ",
     "name": "Tsadi",
-    "alphabetId": 5
+    "alphabetId": 5,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "צ"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "ץ"
+        ]
+      }
+    ]
   },
   {
     "id": 207,
@@ -2298,169 +2700,197 @@
     "id": 344,
     "glyph": "ا",
     "name": "Alif",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 345,
     "glyph": "ب",
     "name": "Bā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 346,
     "glyph": "ت",
     "name": "Tā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 347,
     "glyph": "ث",
     "name": "Ṯā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 348,
     "glyph": "ج",
     "name": "Jīm",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 349,
     "glyph": "ح",
     "name": "Ḥā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 350,
     "glyph": "خ",
     "name": "Ḫā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 351,
     "glyph": "د",
     "name": "Dāl",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 352,
     "glyph": "ذ",
     "name": "Ḏāl",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 353,
     "glyph": "ر",
     "name": "Rā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 354,
     "glyph": "ز",
     "name": "Zāy",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 355,
     "glyph": "س",
     "name": "Sīn",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 356,
     "glyph": "ش",
     "name": "Šīn",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 357,
     "glyph": "ص",
     "name": "Ṣād",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 358,
     "glyph": "ض",
     "name": "Ḍād",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 359,
     "glyph": "ط",
     "name": "Ṭā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 360,
     "glyph": "ظ",
     "name": "Ẓā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 361,
     "glyph": "ع",
     "name": "Ayn",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 362,
     "glyph": "غ",
     "name": "Ġayn",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 363,
     "glyph": "ف",
     "name": "Fā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 364,
     "glyph": "ق",
     "name": "Qāf",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 365,
     "glyph": "ك",
     "name": "Kāf",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 366,
     "glyph": "ل",
     "name": "Lām",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 367,
     "glyph": "م",
     "name": "Mīm",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 368,
     "glyph": "ن",
     "name": "Nūn",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 369,
     "glyph": "ه",
     "name": "Hā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 370,
     "glyph": "و",
     "name": "Wāw",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "R"
   },
   {
     "id": 371,
     "glyph": "ي",
     "name": "Yā",
-    "alphabetId": 10
+    "alphabetId": 10,
+    "joiningType": "D"
   },
   {
     "id": 372,
@@ -6347,133 +6777,155 @@
     "id": 1077,
     "glyph": "ܐ",
     "name": "Alaph",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1078,
     "glyph": "ܒ",
     "name": "Beth",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1079,
     "glyph": "ܓ",
     "name": "Gamal",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1080,
     "glyph": "ܕ",
     "name": "Dalath",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1081,
     "glyph": "ܗ",
     "name": "He",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1082,
     "glyph": "ܘ",
     "name": "Waw",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1083,
     "glyph": "ܙ",
     "name": "Zain",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1084,
     "glyph": "ܚ",
     "name": "Heth",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1085,
     "glyph": "ܛ",
     "name": "Teth",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1086,
     "glyph": "ܝ",
     "name": "Yudh",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1087,
     "glyph": "ܟ",
     "name": "Kaph",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1088,
     "glyph": "ܠ",
     "name": "Lamadh",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1089,
     "glyph": "ܡ",
     "name": "Mim",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1090,
     "glyph": "ܢ",
     "name": "Nun",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1091,
     "glyph": "ܣ",
     "name": "Semkath",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1092,
     "glyph": "ܥ",
     "name": "E / Ayin",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1093,
     "glyph": "ܦ",
     "name": "Pe",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1094,
     "glyph": "ܨ",
     "name": "Sadhe",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1095,
     "glyph": "ܩ",
     "name": "Qaph",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1096,
     "glyph": "ܪ",
     "name": "Rish",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1097,
     "glyph": "ܫ",
     "name": "Shin",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "D"
   },
   {
     "id": 1098,
     "glyph": "ܬ",
     "name": "Taw",
-    "alphabetId": 25
+    "alphabetId": 25,
+    "joiningType": "R"
   },
   {
     "id": 1099,
@@ -9525,13 +9977,41 @@
     "id": 1584,
     "glyph": "𐢁, 𐢀",
     "name": "Aleph",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢁"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢀"
+        ]
+      }
+    ]
   },
   {
     "id": 1585,
     "glyph": "𐢃, 𐢂",
     "name": "Beth",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢃"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢂"
+        ]
+      }
+    ]
   },
   {
     "id": 1586,
@@ -9549,7 +10029,21 @@
     "id": 1588,
     "glyph": "𐢇, 𐢆",
     "name": "He",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢇"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢆"
+        ]
+      }
+    ]
   },
   {
     "id": 1589,
@@ -9579,31 +10073,101 @@
     "id": 1593,
     "glyph": "𐢍, 𐢌",
     "name": "Yodh",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢍"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢌"
+        ]
+      }
+    ]
   },
   {
     "id": 1594,
     "glyph": "𐢏, 𐢎",
     "name": "Kaph",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢏"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢎"
+        ]
+      }
+    ]
   },
   {
     "id": 1595,
     "glyph": "𐢑, 𐢐",
     "name": "Lamedh",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢑"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢐"
+        ]
+      }
+    ]
   },
   {
     "id": 1596,
     "glyph": "𐢓, 𐢒",
     "name": "Mem",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢓"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢒"
+        ]
+      }
+    ]
   },
   {
     "id": 1597,
     "glyph": "𐢕, 𐢔",
     "name": "Nun",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢕"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢔"
+        ]
+      }
+    ]
   },
   {
     "id": 1598,
@@ -9645,7 +10209,21 @@
     "id": 1604,
     "glyph": "𐢝, 𐢜",
     "name": "Shin",
-    "alphabetId": 35
+    "alphabetId": 35,
+    "forms": [
+      {
+        "id": "nonfinal",
+        "glyphs": [
+          "𐢝"
+        ]
+      },
+      {
+        "id": "final",
+        "glyphs": [
+          "𐢜"
+        ]
+      }
+    ]
   },
   {
     "id": 1605,

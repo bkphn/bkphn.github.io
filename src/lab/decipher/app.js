@@ -54,6 +54,15 @@
     'ipa-sans': 'Sans-serif',
     'sitelen-hand': '@@typeface_handwritten@@',
   });
+  const PROFILE_FORM_LABELS = Object.freeze({
+    'numeric': '@@form_numeric@@',
+    'symbol': '@@form_symbol@@',
+    'isolated': '@@form_isolated@@',
+    'initial': '@@form_initial@@',
+    'medial': '@@form_medial@@',
+    'final': '@@form_final@@',
+    'nonfinal': '@@form_nonfinal@@',
+  });
   const ALPHABET_CATEGORIES = [
     ['european', '@@alphabet_category_european@@'],
     ['caucasian', '@@alphabet_category_caucasian@@'],
@@ -77,7 +86,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), selectedCategories: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '1', catalogTypeface: null, catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
+    catalogAlphabet: '1', catalogTypeface: null, catalogForm: null, catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
   function loadCatalogAlphabet() {
@@ -173,10 +182,17 @@
     if (catalogObserver) catalogObserver.disconnect();
     catalogObserver = null;
   }
+  function clearCatalogPreview() {
+    state.catalogTypeface = null;
+    state.catalogForm = null;
+  }
+  function catalogPreviewActive() {
+    return state.catalogTypeface !== null || state.catalogForm !== null;
+  }
   function screen(name, html) {
     stopCatalogObserver();
     state.screen = name;
-    if (name !== 'catalog') state.catalogTypeface = null;
+    if (name !== 'catalog') clearCatalogPreview();
     clearNotice();
     view.innerHTML = html;
     nav.hidden = name === 'error';
@@ -439,7 +455,8 @@
   }
   function catalogAlphabetLabel(alphabet) {
     const name = alphabet?.name || '@@all_scripts@@';
-    return state.catalogTypeface ? `${name} – ${PROFILE_TYPEFACE_LABELS[state.catalogTypeface]}` : name;
+    const previewLabel = state.catalogForm ? PROFILE_FORM_LABELS[state.catalogForm] : PROFILE_TYPEFACE_LABELS[state.catalogTypeface];
+    return previewLabel ? `${name} – ${previewLabel}` : name;
   }
   function renderCatalog(restore = false) {
     cancelPending();
@@ -451,7 +468,7 @@
       )
     ) {
       saveCatalogAlphabet('1');
-      state.catalogTypeface = null;
+      clearCatalogPreview();
     }
     state.profileTrail = [];
     const current = state.data.alphabets.find(a => String(a.id) === state.catalogAlphabet);
@@ -582,7 +599,7 @@
     const alphabet = state.data.alphabets.find(a => String(a.id) === id);
     if (id !== '' && !alphabet) return;
     saveCatalogAlphabet(id);
-    state.catalogTypeface = null;
+    clearCatalogPreview();
     byId('catalog-alphabet-label').textContent = catalogAlphabetLabel(alphabet);
     const picker = byId('catalog-picker');
     picker.querySelectorAll('[data-action="catalog-pick"]').forEach(button => {
@@ -626,11 +643,24 @@
       .map(a => [a.id, {alphabet:a, letters:[]}]));
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
-      if (!group || (query && ![letter.name, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
+      if (!group) continue;
+      const forms = characterForms(letter);
+      const searchableForms = forms.filter(form => form.id === 'numeric');
+      const encoded = profileUnicodeVariants(letter);
+      const searchFields = [letter.name, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration,
+        ...encoded, ...encoded.flatMap(v => [...v].map(unicodeCode)),
+        ...searchableForms.flatMap(form => [form.name, form.value])];
+      if (query && !searchFields.some(value => normalize(value).includes(query))) {
+        if (!letter.joiningType || !glyphVariants(letter).some(g => normalize(g) === query.replace(/\u200d/g, ''))) continue;
+      }
       if (state.catalogTypeface && !letterTypefaces(letter, group.alphabet).includes(state.catalogTypeface)) continue;
+      if (state.catalogForm && !forms.some(form => form.id === state.catalogForm)) continue;
       group.letters.push(letter);
     }
     catalogGroups = [...groups.values()].filter(group => group.letters.length);
+    if (state.catalogForm === 'numeric') {
+      for (const group of catalogGroups) group.letters.sort((a, b) => characterForms(a).find(f => f.id === 'numeric').value - characterForms(b).find(f => f.id === 'numeric').value);
+    }
     catalogTotal = catalogGroups.reduce((sum, group) => sum + group.letters.length, 0);
     catalogGroupIndex = 0;
     catalogGroupOffset = 0;
@@ -654,8 +684,10 @@
       grid.insertAdjacentHTML('beforeend', batch.map(letter => {
         const name = catalogCardName(letter);
         const typeface = state.catalogTypeface;
-        const sample = typeface ? typefaceGlyphSample(letter, typeface) : esc(letter.glyph);
-        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
+        const form = state.catalogForm ? characterForms(letter).find(f => f.id === state.catalogForm) : null;
+        const sample = form ? formGlyphSample(letter, form) : typeface ? typefaceGlyphSample(letter, typeface) : esc(letter.glyph);
+        const formCaption = form?.id === 'numeric' ? `<span class="catalog-reading">${esc(numericFormDetails(form))}</span>` : '';
+        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${formCaption}${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
       }).join(''));
       remaining -= batch.length;
       state.catalogLoaded += batch.length;
@@ -682,6 +714,31 @@
     observer.observe(sentinel);
   }
   const glyphVariants = letter => letter.glyph.split(',').map(v => v.trim()).filter(Boolean);
+  function characterForms(letter) {
+    const forms = Array.isArray(letter.forms) ? letter.forms : [];
+    if (!['D','R','L'].includes(letter.joiningType)) return forms;
+    const glyph = glyphVariants(letter)[0];
+    const joiner = '\u200d';
+    const result = [{id:'isolated', glyphs:[glyph]}];
+    if (letter.joiningType === 'D' || letter.joiningType === 'L') result.push({id:'initial', glyphs:[glyph + joiner]});
+    if (letter.joiningType === 'D') result.push({id:'medial', glyphs:[joiner + glyph + joiner]});
+    if (letter.joiningType === 'D' || letter.joiningType === 'R') result.push({id:'final', glyphs:[joiner + glyph]});
+    return [...result, ...forms];
+  }
+  function profileUnicodeVariants(letter) {
+    const explicit = Array.isArray(letter.forms) ? letter.forms.flatMap(form => form.glyphs) : [];
+    return [...new Set([...glyphVariants(letter), ...explicit])];
+  }
+  function numericFormDetails(form) {
+    return [form.name, form.value].filter(value => value != null).join(' · ');
+  }
+  function formTitle(form) {
+    return form.id === 'numeric' ? `${PROFILE_FORM_LABELS[form.id]} · ${numericFormDetails(form)}` : PROFILE_FORM_LABELS[form.id];
+  }
+  function formGlyphSample(letter, form) {
+    const dir = [5,10,25,35].includes(letter.alphabetId) ? 'rtl' : 'ltr';
+    return form.glyphs.map(glyph => `<span class="profile-form-char" data-form-script="${esc(letter.alphabetId)}" dir="${dir}">${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
+  }
   const glyphKey = (letter, glyph) => {
     const normalized = glyph.normalize('NFC');
     return state.data.alphabetById.get(letter.alphabetId)?.fontMapping
@@ -797,13 +854,19 @@
     const lang = locales[typeface] ? ` lang="${locales[typeface]}"` : '';
     return glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto"${lang}>${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
   }
-  function profileTypefaces(letter, writingSystem) {
+  function profileVariants(letter, writingSystem) {
+    const forms = characterForms(letter);
     const types = letterTypefaces(letter, writingSystem);
-    if (!types.length) return '';
+    if (!forms.length && !types.length) return '';
     return `
-      <section class="profile-section profile-typeface-section" aria-labelledby="profile-typefaces-heading">
-        <h3 id="profile-typefaces-heading">@@profile_typefaces@@</h3>
-        <div class="profile-typefaces" tabindex="0" role="region" aria-labelledby="profile-typefaces-heading">
+      <section class="profile-section profile-typeface-section" aria-labelledby="profile-variants-heading">
+        <h3 id="profile-variants-heading">@@profile_variants@@</h3>
+        <div class="profile-typefaces" tabindex="0" role="region" aria-labelledby="profile-variants-heading">
+          ${forms.map(form => `
+            <button type="button" class="profile-typeface" data-action="catalog-form" data-form="${esc(form.id)}" aria-label="@@browse_form@@: ${esc(formTitle(form))}">
+              <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${formGlyphSample(letter, form)}</span></span>
+              <span class="profile-typeface-caption">${esc(formTitle(form))}</span>
+            </button>`).join('')}
           ${types.map(key => `
             <button type="button" class="profile-typeface" data-action="catalog-typeface" data-typeface="${esc(key)}" aria-label="@@browse_typeface@@: ${esc(PROFILE_TYPEFACE_LABELS[key])}">
               <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${typefaceGlyphSample(letter, key)}</span></span>
@@ -846,7 +909,7 @@
     if (!letter) return;
     cancelPending();
     const alphabet = alphabetMap().get(letter.alphabetId) || '';
-    const variants = glyphVariants(letter);
+    const variants = profileUnicodeVariants(letter);
     const writingSystem = state.data.alphabetById.get(letter.alphabetId);
     screen('profile', `
       <div class="profile-nav">
@@ -856,13 +919,13 @@
       <div class="profile-hero">
         <div class="profile-glyph catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</div>
         <div class="profile-info"><p class="profile-eyebrow">@@character_profile@@</p><h2 id="profile-heading" tabindex="-1" dir="auto">${esc(letter.name)}</h2>
-          <dl><dt>@@writing_notation@@</dt><dd><button type="button" class="profile-alphabet-link" data-action="catalog-alphabet" data-alpha-id="${esc(letter.alphabetId)}">${esc(alphabet)}</button></dd><dt>${writingSystem?.fontMapping ? `@@catalog_code@@ (${esc(writingSystem.fontMapping)})` : 'Unicode'}</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
+          <dl><dt>@@writing_notation@@</dt><dd><button type="button" class="profile-alphabet-link" data-action="catalog-alphabet" data-alpha-id="${esc(letter.alphabetId)}">${esc(alphabet)}</button></dd><dt>${writingSystem?.fontMapping ? `@@catalog_code@@ (${esc(writingSystem.fontMapping)})` : 'Unicode'}</dt><dd class="profile-unicode">${variants.map(v => `<div><span class="catalog-glyph${letter.forms ? ' profile-form-char' : ''}"${letter.forms ? ` data-form-script="${esc(letter.alphabetId)}"` : ''} data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(v)}</span><code>${[...v].map(unicodeCode).join(' ')}</code></div>`).join('')}</dd>
           ${letter.catalogCode && !writingSystem?.fontMapping ? `<dt>@@catalog_code@@</dt><dd>${esc(letter.catalogCode)}</dd>` : ''}${letter.transliteration ? `<dt>@@transliteration@@</dt><dd dir="auto">${esc(letter.transliteration)}</dd>` : ''}</dl>
           ${letter.alphabetId === 24 ? '<p class="decipher-footnote">@@morse_note@@</p>' : ''}
           ${writingSystem?.fontCredit ? `<p class="decipher-footnote"><a href="${esc(writingSystem.fontSource)}" target="_blank" rel="noopener noreferrer">${esc(writingSystem.fontCredit)}</a></p>` : ''}
         </div>
       </div>
-      ${profileTypefaces(letter, writingSystem)}
+      ${profileVariants(letter, writingSystem)}
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>@@genealogy@@</h3>${content}</section>` : ''; })()}
       ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>@@confusable@@</h3><p class="decipher-footnote">@@confusables_note@@</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">@@back_catalog@@</button></div>
@@ -881,8 +944,8 @@
     const letter = profileLetter(id);
     if (!letter) return;
     if (state.screen === 'catalog') {
-      state.catalogScroll = state.catalogTypeface ? null : window.scrollY;
-      if (state.catalogTypeface) {
+      state.catalogScroll = catalogPreviewActive() ? null : window.scrollY;
+      if (catalogPreviewActive()) {
         const index = alphabetLetters(letter.alphabetId).findIndex(item => item.id === id);
         state.catalogLoaded = Math.max(state.catalogLoaded, index + 1);
       }
@@ -906,11 +969,12 @@
       observeCatalogEnd();
     });
   }
-  function openAlphabetCatalog(id, typeface = null) {
+  function openAlphabetCatalog(id, typeface = null, form = null) {
     const alphabet = state.data.alphabetById.get(Number(id));
     if (!alphabet) return;
     saveCatalogAlphabet(String(alphabet.id));
     state.catalogTypeface = typeface;
+    state.catalogForm = form;
     state.catalogQuery = '';
     state.catalogScroll = 0;
     state.catalogLetter = null;
@@ -925,6 +989,12 @@
     const alphabet = state.data.alphabetById.get(letter.alphabetId);
     if (!letterTypefaces(letter, alphabet).includes(key)) return;
     openAlphabetCatalog(letter.alphabetId, key);
+  }
+  function openFormCatalog(key) {
+    if (state.screen !== 'profile') return;
+    const letter = profileLetter(state.currentProfile);
+    if (!letter || !characterForms(letter).some(form => form.id === key)) return;
+    openAlphabetCatalog(letter.alphabetId, null, key);
   }
   view.addEventListener('input', e => {
     if (e.target.id === 'catalog-search') {
@@ -997,6 +1067,7 @@
     else if (action==='catalog-pick') selectCatalogAlphabet(target.dataset.alphaId);
     else if (action==='catalog-alphabet') openAlphabetCatalog(target.dataset.alphaId);
     else if (action==='catalog-typeface') openTypefaceCatalog(target.dataset.typeface);
+    else if (action==='catalog-form') openFormCatalog(target.dataset.form);
     else if (action==='profile-previous-letter') stepProfile('previous');
     else if (action==='profile-next-letter') stepProfile('next');
     else if (action==='back-catalog') backToCatalog();
@@ -1032,7 +1103,7 @@
   byId('nav-stats').addEventListener('click',renderStats);
   byId('nav-catalog').addEventListener('click', () => {
     if (state.screen === 'catalog') {
-      if (state.catalogTypeface) selectCatalogAlphabet(state.catalogAlphabet);
+      if (catalogPreviewActive()) selectCatalogAlphabet(state.catalogAlphabet);
       return;
     }
     state.catalogQuery = '';

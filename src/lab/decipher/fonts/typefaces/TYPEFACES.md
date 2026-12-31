@@ -68,3 +68,15 @@ Font Name "Uncial Antiqua" |
 | `ipa-serif.woff` | [Doulos SIL](https://software.sil.org/doulos/) | Version 6.200 | Copyright (c) 1994-2023 SIL International |
 | `ipa-sans.woff` | [Andika](https://software.sil.org/andika/) | Version 6.101 | Copyright (c) 2004-2022 SIL International |
 | `sitelen-hand.woff` | [sitelen seli kiwen juniko](https://www.kreativekorp.com/software/fonts/sitelenselikiwen/) | Version 2.3  | Copyright (c) 2022-2026 Rebecca Bettencourt under the Open Font License. |
+
+
+## Character forms (not additional typefaces)
+
+Arabic positional forms use the existing Noto Naskh Arabic subset; Syriac positional forms use the existing Noto Sans Syriac Estrangelo subset. Joining types are taken from the Unicode 15.1 ArabicShaping.txt data: https://www.unicode.org/Public/15.1.0/ucd/ArabicShaping.txt. ZWJ is used only for shaping previews, not stored as a distinct letter. Hebrew forms use the existing Noto Serif Hebrew subset. Greek and Nabataean forms use the local subsets below under the existing Noto license.
+
+| File | Upstream face | Version | Copyright |
+|---|---|---|---|
+| `greek-forms.woff` | Noto Serif Regular | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
+| `nabataean-forms.woff` | Noto Sans Nabataean Regular | Version 2.000 | Copyright 2018 Google LLC. All Rights Reserved. |
+
+The Greek form subset also contains the separately encoded mathematical variants ϐ, ϵ, ϴ, ϑ, ϰ, ϖ, ϱ, ϒ and ϕ. These are associated with their base Greek letters; they do not add independent quiz entries. References: Unicode 17.0, [§7.2 Greek, Variant Letterforms](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/) and [§22.2 Mathematical Symbols](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/).

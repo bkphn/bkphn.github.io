@@ -948,3 +948,32 @@
   font-style: normal;
   font-weight: 400;
 }
+
+@font-face {
+  font-family: "Decipher Greek Forms";
+  src: url("fonts/typefaces/greek-forms.woff?v=2") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Decipher Nabataean Forms";
+  src: url("fonts/typefaces/nabataean-forms.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+.profile-form-char {
+  display:inline-block;
+  font-style:normal;
+  font-weight:400;
+  font-synthesis:none;
+  unicode-bidi:isolate;
+}
+.profile-form-char[data-form-script="4"] { font-family:"Decipher Greek Forms",serif; }
+.profile-form-char[data-form-script="5"] { font-family:"Decipher Typeface Hebrew Serif",serif; }
+.profile-form-char[data-form-script="10"] { font-family:"Decipher Typeface Arabic Naskh",serif; }
+.profile-form-char[data-form-script="25"] { font-family:"Decipher Typeface Syriac Estrangelo",serif; }
+.profile-form-char[data-form-script="35"] { font-family:"Decipher Nabataean Forms",serif; }
