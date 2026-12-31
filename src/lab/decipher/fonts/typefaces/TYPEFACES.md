@@ -14,7 +14,6 @@ Except for the unmodified Arian AMU TTF, the following local WOFF files are char
 |---|---|---|---|
 | `western-italic.woff` | Noto Serif Italic | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `western-sans.woff` | Noto Sans Regular | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
-| `western-mono.woff` | Noto Sans Mono Regular | Version 2.006; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `western-bold.woff` | Noto Serif Bold | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `armenian-serif.woff` | Noto Serif Armenian Regular | Version 2.005; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D armn -f none -a qsq -X "" | Copyright 2015-2019 Google LLC. All Rights Reserved. |
 | `ArianAMU-Regular.ttf` | Arian AMU Regular | Version 4.003 | Copyright (c) 2011 by Ruben Hakobyan (Tarumian). All rights reserved. |
@@ -52,7 +51,8 @@ All new WOFF files are renamed character subsets of openly licensed upstream fon
 Copyright (c) 2009 Peter Wiegel.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1. |
-| `latin-uncial.woff` | [Uncial Antiqua](https://github.com/google/fonts/tree/main/ofl/uncialantiqua) | Version 1.000 | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Uncial Antiqua" |
+| `latin-uncial.woff` | [Uncial Antiqua](https://github.com/google/fonts/tree/main/ofl/uncialantiqua) | Version 1.000 | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved
+Font Name "Uncial Antiqua" |
 | `cyrillic-bulgarian.woff` | [Sofia Sans Regular](https://github.com/google/fonts/tree/main/ofl/sofiasans) | Version 4.101 | Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans) |
 | `ocs-ustav.woff` | [Monomakh Regular](https://github.com/slavonic/Monomakh) | Version 1.200; ttfautohint (v1.8.4.7-5d5b) | Copyright 2025 The Monomakh Project Authors (https://github.com/slavonic/Monomakh/) |
 | `ocs-synodal.woff` | [Ponomar Regular](https://github.com/slavonic/Ponomar) | Version 1.302; ttfautohint (v1.8.4.7-5d5b) | Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar) |

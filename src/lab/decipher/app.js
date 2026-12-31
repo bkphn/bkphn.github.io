@@ -9,7 +9,6 @@
   const PROFILE_TYPEFACE_LABELS = Object.freeze({
     'western-italic': '@@typeface_italic@@',
     'western-sans': 'Sans-serif',
-    'western-mono': 'Monospace',
     'western-bold': '@@typeface_bold@@',
     'armenian-serif': 'Serif',
     'armenian-sans': 'Sans-serif',

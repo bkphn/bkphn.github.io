@@ -60,7 +60,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-mono",
       "western-bold",
       "cyrillic-bulgarian"
     ]
@@ -142,7 +141,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-mono",
       "western-bold"
     ]
   },
@@ -228,7 +226,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-mono",
       "western-bold",
       "latin-fraktur",
       "latin-uncial"
