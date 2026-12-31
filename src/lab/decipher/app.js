@@ -444,11 +444,32 @@
   }
   function positionCatalogSubmenu() {
     const popup = byId('catalog-picker-popup');
-    if (!popup || popup.hidden || !popup.dataset.activeGroup) return;
+    if (!popup || popup.hidden) return;
+    const viewport = window.visualViewport;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const viewportBottom = viewportTop + (viewport?.height ?? document.documentElement.clientHeight);
+    const edgeMargin = 8;
+    const gap = 4;
+    const minimumHeight = 96;
+    const top = viewportTop + edgeMargin;
+    const bottom = viewportBottom - edgeMargin;
+    const anchor = byId('catalog-picker').getBoundingClientRect();
+    if (anchor.bottom <= viewportTop || anchor.top >= viewportBottom) {
+      closeCatalogPicker();
+      return;
+    }
+    const below = Math.max(0, bottom - anchor.bottom - gap);
+    const above = Math.max(0, anchor.top - gap - top);
+    const opensAbove = below < minimumHeight && above > below;
+    popup.dataset.placement = opensAbove ? 'above' : 'below';
+    popup.style.setProperty('--catalog-picker-height', `${opensAbove ? above : below}px`);
+
+    if (!popup.dataset.activeGroup) return;
     const panel = popup.querySelector('[data-catalog-panel]:not([hidden])');
     if (!panel) return;
     if (!window.matchMedia('(min-width:641px)').matches) {
       panel.style.removeProperty('top');
+      panel.style.removeProperty('--catalog-picker-height');
       return;
     }
     const group = popup.querySelector('[data-catalog-group][aria-expanded="true"]');
@@ -456,18 +477,22 @@
     if (!group || !groups) return;
     const row = group.getBoundingClientRect();
     const list = groups.getBoundingClientRect();
-    const visibleTop = list.top + groups.clientTop;
-    const visibleBottom = visibleTop + groups.clientHeight;
+    const visibleTop = Math.max(top, list.top + groups.clientTop);
+    const visibleBottom = Math.min(bottom, list.top + groups.clientTop + groups.clientHeight);
     if (row.bottom <= visibleTop || row.top >= visibleBottom) {
       showCatalogCategory(null);
       return;
     }
-    panel.style.top = `${Math.max(row.top, visibleTop) - popup.getBoundingClientRect().top}px`;
+    const preferredTop = Math.max(row.top, visibleTop);
+    const usableHeight = Math.min(minimumHeight, panel.scrollHeight + 2, Math.max(0, bottom - top));
+    const panelTop = Math.max(top, Math.min(preferredTop, bottom - usableHeight));
+    panel.style.top = `${panelTop - popup.getBoundingClientRect().top}px`;
+    panel.style.setProperty('--catalog-picker-height', `${Math.max(0, bottom - panelTop)}px`);
   }
 
   function showCatalogCategory(id, focusOptions = false) {
     const popup = byId('catalog-picker-popup');
-    if (!popup || popup.hidden) return;
+    if (!popup) return;
     if (id) popup.dataset.activeGroup = id;
     else delete popup.dataset.activeGroup;
     popup.querySelectorAll('[data-catalog-group]').forEach(button => {
@@ -493,8 +518,8 @@
   function closeCatalogPicker(restoreFocus = false) {
     const popup = byId('catalog-picker-popup');
     if (!popup || popup.hidden) return;
-    showCatalogCategory(null);
     popup.hidden = true;
+    showCatalogCategory(null);
     const trigger = byId('catalog-alphabet');
     trigger.setAttribute('aria-expanded', 'false');
     if (restoreFocus) trigger.focus({preventScroll:true});
@@ -777,6 +802,9 @@
     if (e.target.matches('.catalog-picker-groups')) positionCatalogSubmenu();
   }, true);
   window.addEventListener('resize', positionCatalogSubmenu);
+  window.addEventListener('scroll', positionCatalogSubmenu, {passive:true});
+  window.visualViewport?.addEventListener('resize', positionCatalogSubmenu);
+  window.visualViewport?.addEventListener('scroll', positionCatalogSubmenu);
 
   view.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse' || !window.matchMedia('(min-width:641px) and (hover:hover)').matches) return;
