@@ -743,7 +743,7 @@
     return [form.name, form.value].filter(value => value != null).join(' · ');
   }
   function formTitle(form) {
-    return form.id === 'numeric' ? `${PROFILE_FORM_LABELS[form.id]} · ${numericFormDetails(form)}` : PROFILE_FORM_LABELS[form.id];
+    return form.id === 'numeric' && form.name ? `${PROFILE_FORM_LABELS[form.id]} · ${form.name}` : PROFILE_FORM_LABELS[form.id];
   }
   function formGlyphSample(letter, form) {
     const dir = [5,10,25,35].includes(letter.alphabetId) ? 'rtl' : 'ltr';
