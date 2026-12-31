@@ -6,6 +6,36 @@
   const dataUrl = name => '/lab/decipher/data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
   const CATALOG_BATCH_SIZE = 120;
   const CATALOG_HIDDEN_CODE_ALPHABETS = new Set([52, 55, 58, 59, 60, 61]);
+  const PROFILE_TYPEFACE_LABELS = Object.freeze({
+    'western-italic': '@@typeface_italic@@',
+    'western-sans': 'Sans-serif',
+    'western-mono': 'Monospace',
+    'western-bold': '@@typeface_bold@@',
+    'armenian-serif': 'Serif',
+    'armenian-sans': 'Sans-serif',
+    'hebrew-serif': 'Serif',
+    'hebrew-sans': 'Sans-serif',
+    'hebrew-hand': '@@typeface_handwritten@@',
+    'hebrew-rashi': 'Rashi',
+    'arabic-naskh': 'Naskh',
+    'arabic-kufi': 'Kufi',
+    'georgian-serif': 'Serif',
+    'georgian-sans': 'Sans-serif',
+    'devanagari-serif': 'Serif',
+    'devanagari-sans': 'Sans-serif',
+    'myanmar-serif': 'Serif',
+    'myanmar-sans': 'Sans-serif',
+    'ethiopic-serif': 'Serif',
+    'ethiopic-sans': 'Sans-serif',
+    'khmer-serif': 'Serif',
+    'khmer-sans': 'Sans-serif',
+    'thai-looped': '@@typeface_looped@@',
+    'thai-loopless': '@@typeface_loopless@@',
+    'japanese-serif': 'Serif',
+    'japanese-sans': 'Sans-serif',
+    'korean-serif': 'Serif',
+    'korean-sans': 'Sans-serif',
+  });
   const ALPHABET_CATEGORIES = [
     ['european', '@@alphabet_category_european@@'],
     ['caucasian', '@@alphabet_category_caucasian@@'],
@@ -724,6 +754,24 @@
     const matches = (state.relations.similar[String(letter.id)] || []).filter(id => profileLetter(id));
     return matches.length ? `<div class="profile-similar">${matches.map(id => profileNode(profileLetter(id),letter.id)).join('')}</div>` : '';
   }
+  function profileTypefaces(letter, writingSystem) {
+    const keys = letter.typefaces ?? writingSystem?.typefaces;
+    if (!Array.isArray(keys)) return '';
+    const types = [...new Set(keys)].filter(key => typeof key === 'string' && Object.hasOwn(PROFILE_TYPEFACE_LABELS, key));
+    if (!types.length) return '';
+    const sample = glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto">${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
+    return `
+      <section class="profile-section profile-typeface-section" aria-labelledby="profile-typefaces-heading">
+        <h3 id="profile-typefaces-heading">@@profile_typefaces@@</h3>
+        <div class="profile-typefaces" tabindex="0" role="region" aria-labelledby="profile-typefaces-heading">
+          ${types.map(key => `
+            <figure class="profile-typeface" data-typeface="${esc(key)}">
+              <div class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${sample}</span></div>
+              <figcaption>${esc(PROFILE_TYPEFACE_LABELS[key])}</figcaption>
+            </figure>`).join('')}
+        </div>
+      </section>`;
+  }
   function renderProfile(id) {
     const letter = profileLetter(id);
     if (!letter) return;
@@ -742,6 +790,7 @@
           ${writingSystem?.fontCredit ? `<p class="decipher-footnote"><a href="${esc(writingSystem.fontSource)}" target="_blank" rel="noopener noreferrer">${esc(writingSystem.fontCredit)}</a></p>` : ''}
         </div>
       </div>
+      ${profileTypefaces(letter, writingSystem)}
       ${(() => { const content = genealogy(letter); return content ? `<section class="profile-section"><h3>@@genealogy@@</h3>${content}</section>` : ''; })()}
       ${(() => { const content = similarSigns(letter); return content ? `<section class="profile-section"><h3>@@confusable@@</h3><p class="decipher-footnote">@@confusables_note@@</p>${content}</section>` : ''; })()}
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-catalog">@@back_catalog@@</button></div>

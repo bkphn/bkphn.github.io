@@ -2,12 +2,20 @@
   {
     "id": 10,
     "name": "Arabic",
-    "category": "middle_eastern"
+    "category": "middle_eastern",
+    "typefaces": [
+      "arabic-naskh",
+      "arabic-kufi"
+    ]
   },
   {
     "id": 12,
     "name": "Armenian",
-    "category": "caucasian"
+    "category": "caucasian",
+    "typefaces": [
+      "armenian-serif",
+      "armenian-sans"
+    ]
   },
   {
     "id": 37,
@@ -22,7 +30,11 @@
   {
     "id": 22,
     "name": "Burmese",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "myanmar-serif",
+      "myanmar-sans"
+    ]
   },
   {
     "id": 17,
@@ -42,12 +54,22 @@
   {
     "id": 2,
     "name": "Cyrillic",
-    "category": "european"
+    "category": "european",
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 11,
     "name": "Devanagari",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "devanagari-serif",
+      "devanagari-sans"
+    ]
   },
   {
     "id": 27,
@@ -62,22 +84,38 @@
   {
     "id": 18,
     "name": "Ge'ez",
-    "category": "african"
+    "category": "african",
+    "typefaces": [
+      "ethiopic-serif",
+      "ethiopic-sans"
+    ]
   },
   {
     "id": 40,
     "name": "Asomtavruli",
-    "category": "caucasian"
+    "category": "caucasian",
+    "typefaces": [
+      "georgian-serif",
+      "georgian-sans"
+    ]
   },
   {
     "id": 6,
     "name": "Mkhedruli",
-    "category": "caucasian"
+    "category": "caucasian",
+    "typefaces": [
+      "georgian-serif",
+      "georgian-sans"
+    ]
   },
   {
     "id": 41,
     "name": "Nuskhuri",
-    "category": "caucasian"
+    "category": "caucasian",
+    "typefaces": [
+      "georgian-serif",
+      "georgian-sans"
+    ]
   },
   {
     "id": 7,
@@ -92,22 +130,42 @@
   {
     "id": 4,
     "name": "Greek",
-    "category": "european"
+    "category": "european",
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 13,
     "name": "Hangul",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "korean-serif",
+      "korean-sans"
+    ]
   },
   {
     "id": 5,
     "name": "Hebrew",
-    "category": "middle_eastern"
+    "category": "middle_eastern",
+    "typefaces": [
+      "hebrew-serif",
+      "hebrew-sans",
+      "hebrew-hand",
+      "hebrew-rashi"
+    ]
   },
   {
     "id": 16,
     "name": "Hiragana",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "japanese-serif",
+      "japanese-sans"
+    ]
   },
   {
     "id": 34,
@@ -127,7 +185,11 @@
   {
     "id": 15,
     "name": "Katakana",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "japanese-serif",
+      "japanese-sans"
+    ]
   },
   {
     "id": 45,
@@ -137,12 +199,22 @@
   {
     "id": 42,
     "name": "Khmer",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "khmer-serif",
+      "khmer-sans"
+    ]
   },
   {
     "id": 1,
     "name": "Latin",
-    "category": "european"
+    "category": "european",
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "western-mono",
+      "western-bold"
+    ]
   },
   {
     "id": 39,
@@ -217,7 +289,11 @@
   {
     "id": 31,
     "name": "Thai",
-    "category": "asian"
+    "category": "asian",
+    "typefaces": [
+      "thai-looped",
+      "thai-loopless"
+    ]
   },
   {
     "id": 21,

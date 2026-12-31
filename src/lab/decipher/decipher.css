@@ -182,6 +182,40 @@
 .profile-unicode code { font-size:.9rem; overflow-wrap:anywhere; }
 .profile-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--d-line); }
 .profile-section h3 { margin:0 0 16px; font-size:1.35rem; color:var(--d-accent); }
+
+.profile-typeface-section { min-width:0; }
+.profile-typefaces {
+  display:flex;
+  align-items:stretch;
+  gap:14px;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  padding:0 0 10px;
+  scroll-snap-type:x proximity;
+  scrollbar-color:var(--d-line) transparent;
+}
+.profile-typefaces:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; border-radius:6px; }
+.profile-typeface { display:flex; flex-direction:column; flex:0 0 clamp(142px, 26%, 240px); min-width:0; margin:0; text-align:center; scroll-snap-align:start; }
+.profile-typeface-sample {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  min-height:clamp(112px, 13vw, 154px);
+  padding:14px 10px;
+  background:var(--d-soft);
+  border:1px solid var(--d-line);
+  border-radius:8px;
+  color:var(--d-accent);
+  font-size:clamp(2.1rem, 4vw, 3.6rem);
+  line-height:1.55;
+}
+.profile-typeface-text { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.profile-typeface-char { font-synthesis:none; }
+.profile-typeface-separator { font:inherit; }
+.profile-typeface figcaption { margin-top:8px; color:var(--d-ink); line-height:1.4; overflow-wrap:anywhere; }
+
 .profile-node { display:flex; flex-direction:column; gap:5px; align-items:center; text-align:center; justify-content:center; font:inherit; background:#f9fbfb; border:1px solid var(--d-line); border-radius:6px; color:var(--d-ink); padding:10px; min-width:0; overflow-wrap:anywhere; cursor:pointer; }
 .profile-node.current { border:2px solid var(--d-accent); background:#eaf2f4; }
 .profile-node strong { font-weight:400; }
@@ -299,3 +333,368 @@
 }
 
 :is(.quiz-glyph,.catalog-glyph,.stats-glyph)[data-alphabet-id="62"] { font-family: "Decipher Script 62", serif; font-weight: 400; font-style: normal; font-synthesis: none; }
+
+
+@font-face {
+  font-family: "Decipher Typeface Western Italic";
+  src: url("fonts/typefaces/western-italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="western-italic"] .profile-typeface-char {
+  font-family: "Decipher Typeface Western Italic", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Western Sans";
+  src: url("fonts/typefaces/western-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="western-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Western Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Western Mono";
+  src: url("fonts/typefaces/western-mono.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="western-mono"] .profile-typeface-char {
+  font-family: "Decipher Typeface Western Mono", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Western Bold";
+  src: url("fonts/typefaces/western-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
+.profile-typeface[data-typeface="western-bold"] .profile-typeface-char {
+  font-family: "Decipher Typeface Western Bold", serif;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Armenian Serif";
+  src: url("fonts/typefaces/armenian-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="armenian-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Armenian Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Armenian Sans";
+  src: url("fonts/typefaces/armenian-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="armenian-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Armenian Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Hebrew Serif";
+  src: url("fonts/typefaces/hebrew-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="hebrew-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Hebrew Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Hebrew Sans";
+  src: url("fonts/typefaces/hebrew-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="hebrew-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Hebrew Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Hebrew Hand";
+  src: url("fonts/typefaces/hebrew-hand.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="hebrew-hand"] .profile-typeface-char {
+  font-family: "Decipher Typeface Hebrew Hand", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Hebrew Rashi";
+  src: url("fonts/typefaces/hebrew-rashi.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="hebrew-rashi"] .profile-typeface-char {
+  font-family: "Decipher Typeface Hebrew Rashi", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Arabic Naskh";
+  src: url("fonts/typefaces/arabic-naskh.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="arabic-naskh"] .profile-typeface-char {
+  font-family: "Decipher Typeface Arabic Naskh", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Arabic Kufi";
+  src: url("fonts/typefaces/arabic-kufi.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="arabic-kufi"] .profile-typeface-char {
+  font-family: "Decipher Typeface Arabic Kufi", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Georgian Serif";
+  src: url("fonts/typefaces/georgian-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="georgian-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Georgian Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Georgian Sans";
+  src: url("fonts/typefaces/georgian-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="georgian-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Georgian Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Devanagari Serif";
+  src: url("fonts/typefaces/devanagari-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="devanagari-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Devanagari Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Devanagari Sans";
+  src: url("fonts/typefaces/devanagari-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="devanagari-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Devanagari Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Myanmar Serif";
+  src: url("fonts/typefaces/myanmar-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="myanmar-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Myanmar Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Myanmar Sans";
+  src: url("fonts/typefaces/myanmar-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="myanmar-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Myanmar Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ethiopic Serif";
+  src: url("fonts/typefaces/ethiopic-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="ethiopic-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ethiopic Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Ethiopic Sans";
+  src: url("fonts/typefaces/ethiopic-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="ethiopic-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Ethiopic Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Khmer Serif";
+  src: url("fonts/typefaces/khmer-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="khmer-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Khmer Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Khmer Sans";
+  src: url("fonts/typefaces/khmer-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="khmer-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Khmer Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Thai Looped";
+  src: url("fonts/typefaces/thai-looped.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="thai-looped"] .profile-typeface-char {
+  font-family: "Decipher Typeface Thai Looped", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Thai Loopless";
+  src: url("fonts/typefaces/thai-loopless.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="thai-loopless"] .profile-typeface-char {
+  font-family: "Decipher Typeface Thai Loopless", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Japanese Serif";
+  src: url("fonts/typefaces/japanese-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="japanese-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Japanese Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Japanese Sans";
+  src: url("fonts/typefaces/japanese-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="japanese-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Japanese Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Korean Serif";
+  src: url("fonts/typefaces/korean-serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="korean-serif"] .profile-typeface-char {
+  font-family: "Decipher Typeface Korean Serif", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Decipher Typeface Korean Sans";
+  src: url("fonts/typefaces/korean-sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.profile-typeface[data-typeface="korean-sans"] .profile-typeface-char {
+  font-family: "Decipher Typeface Korean Sans", serif;
+  font-style: normal;
+  font-weight: 400;
+}

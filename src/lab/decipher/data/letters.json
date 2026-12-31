@@ -12883,13 +12883,15 @@
     "id": 2254,
     "glyph": "𛀀",
     "name": "Archaic E",
-    "alphabetId": 15
+    "alphabetId": 15,
+    "typefaces": []
   },
   {
     "id": 2255,
     "glyph": "𛀁",
     "name": "Archaic Ye",
-    "alphabetId": 16
+    "alphabetId": 16,
+    "typefaces": []
   },
   {
     "id": 2256,
