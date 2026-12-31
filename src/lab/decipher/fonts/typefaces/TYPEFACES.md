@@ -1,13 +1,14 @@
 # Decipher profile typefaces
 
-The following local WOFF files are character subsets of the indicated upstream fonts (not modified glyph drawings). They retain the original copyright/license metadata and are renamed to distinguish the subsets. Noto and Gveret Levin are SIL OFL 1.1; DejaVu uses the Bitstream Vera/DejaVu license. The accompanying license notices apply.
+Except for the unmodified Arian AMU TTF, the following local WOFF files are character subsets of the indicated upstream fonts (not modified glyph drawings). They retain the original copyright/license metadata and are renamed to distinguish the subsets. Noto and Gveret Levin are SIL OFL 1.1; DejaVu uses the Bitstream Vera/DejaVu license. The accompanying license notices apply.
 
 - Noto: https://github.com/notofonts/noto-fonts
 - Noto CJK: https://github.com/notofonts/noto-cjk
 - DejaVu: https://dejavu-fonts.github.io/License.html
+- Arian AMU: Ruben Hakobyan (Tarumian), [font and permission notice in the Armenian font collection](https://github.com/lecramyajiv/fonts-armenian-extra/tree/main). Original font version 4.003, included unmodified; see `Arian-AMU-LICENSE.txt` and `Arian-AMU-OFL.txt` (the embedded license).
 - Gveret Levin: https://github.com/AlefAlefAlef/gveret-levin (font from https://github.com/google/fonts/tree/main/ofl/gveretlevin)
 
-`data/alphabets.json` contains optional `typefaces` arrays. A `typefaces` array in a letter record overrides the alphabet default; an empty array hides the section. Values are registered in `PROFILE_TYPEFACE_LABELS` in app.js and match CSS selectors. The WOFF files cover the current catalogue only. When adding characters to these alphabets, regenerate the applicable subsets or add letter-specific overrides for unsupported faces. No artificial italic/bold synthesis is used.
+`data/alphabets.json` contains optional `typefaces` arrays. A `typefaces` array in a letter record overrides the alphabet default; an empty array hides the section. Values are registered in `PROFILE_TYPEFACE_LABELS` in app.js and match CSS selectors. The WOFF subsets cover the current catalogue only. When adding characters to these alphabets, regenerate the applicable subsets or add letter-specific overrides for unsupported faces. No artificial italic/bold synthesis is used.
 
 | File | Upstream face | Version | Copyright |
 |---|---|---|---|
@@ -16,10 +17,7 @@ The following local WOFF files are character subsets of the indicated upstream f
 | `western-mono.woff` | Noto Sans Mono Regular | Version 2.006; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `western-bold.woff` | Noto Serif Bold | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `armenian-serif.woff` | Noto Serif Armenian Regular | Version 2.005; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D armn -f none -a qsq -X "" | Copyright 2015-2019 Google LLC. All Rights Reserved. |
-| `armenian-sans.woff` | DejaVu Sans | Version 2.37 | Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
-Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
-DejaVu changes are in public domain
- |
+| `ArianAMU-Regular.ttf` | Arian AMU Regular | Version 4.003 | Copyright (c) 2011 by Ruben Hakobyan (Tarumian). All rights reserved. |
 | `hebrew-serif.woff` | Noto Serif Hebrew Regular | Version 2.000; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D hebr -f none -a qsq -X "" | Copyright 2016 Google Inc. All Rights Reserved. |
 | `hebrew-sans.woff` | Noto Sans Hebrew Regular | Version 3.000; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D hebr -f none -a qsq -X "" | Copyright 2019 Google Inc. All Rights Reserved. |
 | `hebrew-hand.woff` | Gveret Levin Regular | Version 2.000; ttfautohint (v1.8.4.7-5d5b) | Copyright 2024 The Gveret Levin Project Authors (https://github.com/AlefAlefAlef/gveret-levin) |

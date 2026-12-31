@@ -200,19 +200,22 @@
   scrollbar-color:var(--d-line) transparent;
 }
 .profile-typefaces:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; border-radius:6px; }
-.profile-typeface { display:flex; flex-direction:column; align-items:stretch; flex:0 0 clamp(142px, 26%, 240px); min-width:0; margin:0; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:center; cursor:pointer; scroll-snap-align:start; }
+.profile-typeface { display:flex; flex-direction:column; align-items:stretch; flex:0 0 min(220px, calc((100% - 42px) / 4)); min-width:0; margin:0; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:center; cursor:pointer; scroll-snap-align:start; }
+@media (max-width:760px) {
+  .profile-typeface { flex-basis:min(220px, calc((100% - 14px) / 2)); }
+}
 .profile-typeface-sample {
   display:flex;
   align-items:center;
   justify-content:center;
   flex:1;
-  min-height:clamp(112px, 13vw, 154px);
-  padding:14px 10px;
+  min-height:clamp(108px, 12vw, 144px);
+  padding:12px 8px;
   background:var(--d-soft);
   border:1px solid var(--d-line);
   border-radius:8px;
   color:var(--d-accent);
-  font-size:clamp(2.1rem, 4vw, 3.6rem);
+  font-size:clamp(2rem, 3.5vw, 3.2rem);
   line-height:1.55;
 }
 .profile-typeface-text { min-width:0; max-width:100%; overflow-wrap:anywhere; }
@@ -409,13 +412,13 @@
 
 @font-face {
   font-family: "Decipher Typeface Armenian Sans";
-  src: url("fonts/typefaces/armenian-sans.woff") format("woff");
+  src: url("fonts/typefaces/ArianAMU-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: block;
 }
 :is(.profile-typeface,.catalog-glyph)[data-typeface="armenian-sans"] .profile-typeface-char {
-  font-family: "Decipher Typeface Armenian Sans", serif;
+  font-family: "Decipher Typeface Armenian Sans", sans-serif;
   font-style: normal;
   font-weight: 400;
 }
