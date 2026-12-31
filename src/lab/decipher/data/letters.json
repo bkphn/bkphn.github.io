@@ -436,7 +436,13 @@
     "id": 59,
     "glyph": "А, а",
     "name": "A",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 60,
@@ -454,7 +460,13 @@
     "id": 61,
     "glyph": "В, в",
     "name": "Ve",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 62,
@@ -484,7 +496,13 @@
     "id": 64,
     "glyph": "Е, е",
     "name": "Ye",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 65,
@@ -496,19 +514,37 @@
     "id": 66,
     "glyph": "Ж, ж",
     "name": "Zhe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 67,
     "glyph": "З, з",
     "name": "Ze",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 68,
     "glyph": "И, и",
     "name": "I",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 69,
@@ -532,31 +568,61 @@
     "id": 72,
     "glyph": "К, к",
     "name": "Ka",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 73,
     "glyph": "Л, л",
     "name": "Le",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 74,
     "glyph": "М, м",
     "name": "Me",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 75,
     "glyph": "Н, н",
     "name": "En",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 76,
     "glyph": "О, о",
     "name": "O",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 77,
@@ -574,13 +640,25 @@
     "id": 78,
     "glyph": "Р, р",
     "name": "Er",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 79,
     "glyph": "С, с",
     "name": "Es",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 80,
@@ -598,37 +676,73 @@
     "id": 81,
     "glyph": "У, у",
     "name": "U",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 82,
     "glyph": "Ф, ф",
     "name": "Ef",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 83,
     "glyph": "Х, х",
     "name": "Kha",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 84,
     "glyph": "Ц, ц",
     "name": "Tse",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 85,
     "glyph": "Ч, ч",
     "name": "Che",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 86,
     "glyph": "Ш, ш",
     "name": "Sha",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 87,
@@ -682,7 +796,13 @@
     "id": 95,
     "glyph": "Ђ, ђ",
     "name": "Dje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 96,
@@ -709,25 +829,49 @@
     "id": 99,
     "glyph": "Ј, ј",
     "name": "Je",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 100,
     "glyph": "Љ, љ",
     "name": "Lje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 101,
     "glyph": "Њ, њ",
     "name": "Nje",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 102,
     "glyph": "Џ, џ",
     "name": "Dzhe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 103,
@@ -13410,7 +13554,13 @@
     "id": 2293,
     "glyph": "Ћ, ћ",
     "name": "Tshe",
-    "alphabetId": 2
+    "alphabetId": 2,
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "cyrillic-bulgarian",
+      "cyrillic-serbian-italic"
+    ]
   },
   {
     "id": 2294,
