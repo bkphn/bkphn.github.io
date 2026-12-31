@@ -59,7 +59,7 @@
   const state = {
     screen: 'menu', data: null, quiz: null,
     selectedIds: new Set(), selectedCategories: new Set(), pendingTimer: null, storageOk: true,
-    catalogAlphabet: '1', catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
+    catalogAlphabet: '1', catalogTypeface: null, catalogQuery: '', catalogLoaded: 0, catalogScroll: 0, catalogLetter: null, profileTrail: [], relations: null, relationsError: ''
   };
 
   function loadCatalogAlphabet() {
@@ -158,6 +158,7 @@
   function screen(name, html) {
     stopCatalogObserver();
     state.screen = name;
+    if (name !== 'catalog') state.catalogTypeface = null;
     clearNotice();
     view.innerHTML = html;
     nav.hidden = name === 'error';
@@ -418,6 +419,10 @@
       <div class="decipher-toolbar"><button type="button" class="decipher-btn secondary" data-action="back-menu">@@back_menu@@</button></div>
     `);
   }
+  function catalogAlphabetLabel(alphabet) {
+    const name = alphabet?.name || '@@all_scripts@@';
+    return state.catalogTypeface ? `${name} – ${PROFILE_TYPEFACE_LABELS[state.catalogTypeface]}` : name;
+  }
   function renderCatalog(restore = false) {
     cancelPending();
 
@@ -428,6 +433,7 @@
       )
     ) {
       saveCatalogAlphabet('1');
+      state.catalogTypeface = null;
     }
     state.profileTrail = [];
     const current = state.data.alphabets.find(a => String(a.id) === state.catalogAlphabet);
@@ -449,7 +455,7 @@
           <span id="catalog-alphabet-title">@@writing_system@@</span>
           <div class="catalog-picker" id="catalog-picker">
             <button type="button" class="catalog-picker-trigger" id="catalog-alphabet" data-action="toggle-catalog-picker" aria-expanded="false" aria-controls="catalog-picker-popup" aria-labelledby="catalog-alphabet-title catalog-alphabet-label">
-              <span id="catalog-alphabet-label">${esc(current?.name || '@@all_scripts@@')}</span>
+              <span id="catalog-alphabet-label">${esc(catalogAlphabetLabel(current))}</span>
               <span class="catalog-picker-chevron" aria-hidden="true"></span>
             </button>
             <div class="catalog-picker-popup" id="catalog-picker-popup" hidden>
@@ -558,7 +564,8 @@
     const alphabet = state.data.alphabets.find(a => String(a.id) === id);
     if (id !== '' && !alphabet) return;
     saveCatalogAlphabet(id);
-    byId('catalog-alphabet-label').textContent = alphabet?.name || '@@all_scripts@@';
+    state.catalogTypeface = null;
+    byId('catalog-alphabet-label').textContent = catalogAlphabetLabel(alphabet);
     const picker = byId('catalog-picker');
     picker.querySelectorAll('[data-action="catalog-pick"]').forEach(button => {
       if (button.dataset.alphaId === id) button.setAttribute('aria-current', 'true');
@@ -602,6 +609,7 @@
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
       if (!group || (query && ![letter.name, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
+      if (state.catalogTypeface && !letterTypefaces(letter, group.alphabet).includes(state.catalogTypeface)) continue;
       group.letters.push(letter);
     }
     catalogGroups = [...groups.values()].filter(group => group.letters.length);
@@ -627,7 +635,9 @@
       }
       grid.insertAdjacentHTML('beforeend', batch.map(letter => {
         const name = catalogCardName(letter);
-        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
+        const typeface = state.catalogTypeface;
+        const sample = typeface ? typefaceGlyphSample(letter) : esc(letter.glyph);
+        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
       }).join(''));
       remaining -= batch.length;
       state.catalogLoaded += batch.length;
@@ -754,23 +764,58 @@
     const matches = (state.relations.similar[String(letter.id)] || []).filter(id => profileLetter(id));
     return matches.length ? `<div class="profile-similar">${matches.map(id => profileNode(profileLetter(id),letter.id)).join('')}</div>` : '';
   }
-  function profileTypefaces(letter, writingSystem) {
+  function letterTypefaces(letter, writingSystem) {
     const keys = letter.typefaces ?? writingSystem?.typefaces;
-    if (!Array.isArray(keys)) return '';
-    const types = [...new Set(keys)].filter(key => typeof key === 'string' && Object.hasOwn(PROFILE_TYPEFACE_LABELS, key));
+    if (!Array.isArray(keys)) return [];
+    return [...new Set(keys)].filter(key => typeof key === 'string' && Object.hasOwn(PROFILE_TYPEFACE_LABELS, key));
+  }
+  function typefaceGlyphSample(letter) {
+    return glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto">${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
+  }
+  function profileTypefaces(letter, writingSystem) {
+    const types = letterTypefaces(letter, writingSystem);
     if (!types.length) return '';
-    const sample = glyphVariants(letter).map(glyph => `<span class="profile-typeface-char" dir="auto">${esc(glyph)}</span>`).join('<span class="profile-typeface-separator">,</span> ');
+    const sample = typefaceGlyphSample(letter);
     return `
       <section class="profile-section profile-typeface-section" aria-labelledby="profile-typefaces-heading">
         <h3 id="profile-typefaces-heading">@@profile_typefaces@@</h3>
         <div class="profile-typefaces" tabindex="0" role="region" aria-labelledby="profile-typefaces-heading">
           ${types.map(key => `
-            <figure class="profile-typeface" data-typeface="${esc(key)}">
-              <div class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${sample}</span></div>
-              <figcaption>${esc(PROFILE_TYPEFACE_LABELS[key])}</figcaption>
-            </figure>`).join('')}
+            <button type="button" class="profile-typeface" data-action="catalog-typeface" data-typeface="${esc(key)}" aria-label="@@browse_typeface@@: ${esc(PROFILE_TYPEFACE_LABELS[key])}">
+              <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${sample}</span></span>
+              <span class="profile-typeface-caption">${esc(PROFILE_TYPEFACE_LABELS[key])}</span>
+            </button>`).join('')}
         </div>
       </section>`;
+  }
+  function alphabetLetters(alphabetId) {
+    return state.data.letters.filter(letter => letter.alphabetId === alphabetId);
+  }
+  function profileNeighbors(letter) {
+    const letters = alphabetLetters(letter.alphabetId);
+    const index = letters.findIndex(item => item.id === letter.id);
+    return {
+      previous: index > 0 ? letters[index - 1] : null,
+      next: index >= 0 && index < letters.length - 1 ? letters[index + 1] : null
+    };
+  }
+  function profileArrows(letter) {
+    const {previous, next} = profileNeighbors(letter);
+    return `
+      <div class="profile-nav-arrows">
+        <button type="button" id="profile-previous-letter" class="decipher-btn secondary profile-arrow" data-action="profile-previous-letter" aria-label="@@previous_alphabet_character@@" title="@@previous_alphabet_character@@"${previous ? '' : ' disabled'}>←</button>
+        <button type="button" id="profile-next-letter" class="decipher-btn secondary profile-arrow" data-action="profile-next-letter" aria-label="@@next_alphabet_character@@" title="@@next_alphabet_character@@"${next ? '' : ' disabled'}>→</button>
+      </div>`;
+  }
+  function stepProfile(direction) {
+    if (state.screen !== 'profile' || !['previous','next'].includes(direction)) return;
+    const letter = profileLetter(state.currentProfile);
+    if (!letter) return;
+    const neighbor = profileNeighbors(letter)[direction];
+    if (!neighbor) return;
+    renderProfile(neighbor.id);
+    const button = byId(`profile-${direction}-letter`);
+    if (button && !button.disabled) button.focus({preventScroll:true});
   }
   function renderProfile(id) {
     const letter = profileLetter(id);
@@ -780,7 +825,10 @@
     const variants = glyphVariants(letter);
     const writingSystem = state.data.alphabetById.get(letter.alphabetId);
     screen('profile', `
-      <div class="profile-nav"><button type="button" class="decipher-btn secondary" data-action="back-catalog">@@back_catalog_arrow@@</button>${state.profileTrail.length ? '<button type="button" class="decipher-btn tertiary" data-action="back-profile">@@previous_char@@</button>' : ''}</div>
+      <div class="profile-nav">
+        <div class="profile-nav-back"><button type="button" class="decipher-btn secondary" data-action="back-catalog">@@back_catalog_arrow@@</button>${state.profileTrail.length ? '<button type="button" class="decipher-btn tertiary" data-action="back-profile">@@previous_char@@</button>' : ''}</div>
+        ${profileArrows(letter)}
+      </div>
       <div class="profile-hero">
         <div class="profile-glyph catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</div>
         <div class="profile-info"><p class="profile-eyebrow">@@character_profile@@</p><h2 id="profile-heading" tabindex="-1" dir="auto">${esc(letter.name)}</h2>
@@ -806,9 +854,14 @@
     }
   }
   function openProfile(id) {
-    if (!profileLetter(id)) return;
+    const letter = profileLetter(id);
+    if (!letter) return;
     if (state.screen === 'catalog') {
-      state.catalogScroll = window.scrollY;
+      state.catalogScroll = state.catalogTypeface ? null : window.scrollY;
+      if (state.catalogTypeface) {
+        const index = alphabetLetters(letter.alphabetId).findIndex(item => item.id === id);
+        state.catalogLoaded = Math.max(state.catalogLoaded, index + 1);
+      }
       state.catalogLetter = id;
       state.profileTrail = [];
     } else if (state.screen === 'profile') {
@@ -824,9 +877,30 @@
       if (state.screen !== 'catalog') return;
       const button = view.querySelector(`.catalog-link[data-letter="${id}"]`);
       if (button) button.focus({preventScroll:true});
-      window.scrollTo(0,scroll);
+      if (scroll === null && button) button.scrollIntoView({block:'center', inline:'nearest'});
+      else window.scrollTo(0,scroll ?? 0);
       observeCatalogEnd();
     });
+  }
+  function openAlphabetCatalog(id, typeface = null) {
+    const alphabet = state.data.alphabetById.get(Number(id));
+    if (!alphabet) return;
+    saveCatalogAlphabet(String(alphabet.id));
+    state.catalogTypeface = typeface;
+    state.catalogQuery = '';
+    state.catalogScroll = 0;
+    state.catalogLetter = null;
+    renderCatalog();
+    byId('catalog-alphabet').focus({preventScroll:true});
+    window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
+  }
+  function openTypefaceCatalog(key) {
+    if (state.screen !== 'profile') return;
+    const letter = profileLetter(state.currentProfile);
+    if (!letter) return;
+    const alphabet = state.data.alphabetById.get(letter.alphabetId);
+    if (!letterTypefaces(letter, alphabet).includes(key)) return;
+    openAlphabetCatalog(letter.alphabetId, key);
   }
   view.addEventListener('input', e => {
     if (e.target.id === 'catalog-search') {
@@ -897,15 +971,10 @@
       popup.querySelector(`[data-catalog-group="${group}"]`)?.focus({preventScroll:true});
     }
     else if (action==='catalog-pick') selectCatalogAlphabet(target.dataset.alphaId);
-    else if (action==='catalog-alphabet') {
-      saveCatalogAlphabet(target.dataset.alphaId);
-      state.catalogQuery = '';
-      state.catalogScroll = 0;
-      state.catalogLetter = null;
-      renderCatalog();
-      byId('catalog-alphabet').focus({preventScroll:true});
-      window.scrollTo(0, view.getBoundingClientRect().top + window.scrollY - 12);
-    }
+    else if (action==='catalog-alphabet') openAlphabetCatalog(target.dataset.alphaId);
+    else if (action==='catalog-typeface') openTypefaceCatalog(target.dataset.typeface);
+    else if (action==='profile-previous-letter') stepProfile('previous');
+    else if (action==='profile-next-letter') stepProfile('next');
     else if (action==='back-catalog') backToCatalog();
     else if (action==='back-profile') { if (state.profileTrail.length) renderProfile(state.profileTrail.pop()); }
     else if (action==='mode-script') renderScriptCategorySelection();
@@ -938,7 +1007,10 @@
   byId('nav-menu').addEventListener('click',renderMenu);
   byId('nav-stats').addEventListener('click',renderStats);
   byId('nav-catalog').addEventListener('click', () => {
-    if (state.screen === 'catalog') return;
+    if (state.screen === 'catalog') {
+      if (state.catalogTypeface) selectCatalogAlphabet(state.catalogAlphabet);
+      return;
+    }
     state.catalogQuery = '';
     state.catalogScroll = 0;
     state.catalogLetter = null;

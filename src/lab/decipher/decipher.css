@@ -168,7 +168,11 @@
 .catalog-link { width:100%; height:100%; font:inherit; cursor:pointer; transition:border-color .15s,background .15s; }
 .catalog-link:hover,.profile-node:hover { border-color:#7fa2ad; background:#edf3f4; }
 .catalog-link:focus-visible,.profile-node:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; }
-.profile-nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.profile-nav { display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; margin-bottom:22px; }
+.profile-nav-back { display:flex; flex-wrap:wrap; gap:10px; min-width:0; }
+.profile-nav-arrows { display:flex; flex:0 0 auto; gap:8px; margin-inline-start:auto; }
+.profile-nav-arrows .profile-arrow { min-width:47px; padding:10px; font-size:1.35rem; }
+.profile-nav-arrows .profile-arrow:disabled { background:var(--d-soft); border-color:var(--d-line); color:var(--d-muted); opacity:.5; cursor:default; transform:none; }
 .profile-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:28px; align-items:center; }
 .profile-glyph { display:flex; align-items:center; justify-content:center; text-align:center; background:var(--d-soft); border:1px solid var(--d-line); border-radius:8px; padding:24px 12px; min-height:200px; font-size:clamp(2.4rem,7vw,5rem); }
 .profile-info { min-width:0; }
@@ -196,7 +200,7 @@
   scrollbar-color:var(--d-line) transparent;
 }
 .profile-typefaces:focus-visible { outline:2px solid var(--d-accent); outline-offset:3px; border-radius:6px; }
-.profile-typeface { display:flex; flex-direction:column; flex:0 0 clamp(142px, 26%, 240px); min-width:0; margin:0; text-align:center; scroll-snap-align:start; }
+.profile-typeface { display:flex; flex-direction:column; align-items:stretch; flex:0 0 clamp(142px, 26%, 240px); min-width:0; margin:0; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:center; cursor:pointer; scroll-snap-align:start; }
 .profile-typeface-sample {
   display:flex;
   align-items:center;
@@ -214,7 +218,10 @@
 .profile-typeface-text { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 .profile-typeface-char { font-synthesis:none; }
 .profile-typeface-separator { font:inherit; }
-.profile-typeface figcaption { margin-top:8px; color:var(--d-ink); line-height:1.4; overflow-wrap:anywhere; }
+.profile-typeface:focus-visible { outline:none; }
+.profile-typeface:focus-visible .profile-typeface-sample { outline:2px solid var(--d-accent); outline-offset:-2px; }
+@media (hover:hover) { .profile-typeface:hover .profile-typeface-sample { border-color:#7fa2ad; background:#edf3f4; } }
+.profile-typeface-caption { display:block; margin-top:8px; color:var(--d-ink); line-height:1.4; overflow-wrap:anywhere; }
 
 .profile-node { display:flex; flex-direction:column; gap:5px; align-items:center; text-align:center; justify-content:center; font:inherit; background:#f9fbfb; border:1px solid var(--d-line); border-radius:6px; color:var(--d-ink); padding:10px; min-width:0; overflow-wrap:anywhere; cursor:pointer; }
 .profile-node.current { border:2px solid var(--d-accent); background:#eaf2f4; }
@@ -342,7 +349,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="western-italic"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="western-italic"] .profile-typeface-char {
   font-family: "Decipher Typeface Western Italic", serif;
   font-style: italic;
   font-weight: 400;
@@ -355,7 +362,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="western-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="western-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Western Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -368,7 +375,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="western-mono"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="western-mono"] .profile-typeface-char {
   font-family: "Decipher Typeface Western Mono", serif;
   font-style: normal;
   font-weight: 400;
@@ -381,7 +388,7 @@
   font-weight: 700;
   font-display: block;
 }
-.profile-typeface[data-typeface="western-bold"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="western-bold"] .profile-typeface-char {
   font-family: "Decipher Typeface Western Bold", serif;
   font-style: normal;
   font-weight: 700;
@@ -394,7 +401,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="armenian-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="armenian-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Armenian Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -407,7 +414,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="armenian-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="armenian-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Armenian Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -420,7 +427,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="hebrew-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="hebrew-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Hebrew Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -433,7 +440,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="hebrew-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="hebrew-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Hebrew Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -446,7 +453,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="hebrew-hand"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="hebrew-hand"] .profile-typeface-char {
   font-family: "Decipher Typeface Hebrew Hand", serif;
   font-style: normal;
   font-weight: 400;
@@ -459,7 +466,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="hebrew-rashi"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="hebrew-rashi"] .profile-typeface-char {
   font-family: "Decipher Typeface Hebrew Rashi", serif;
   font-style: normal;
   font-weight: 400;
@@ -472,7 +479,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="arabic-naskh"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="arabic-naskh"] .profile-typeface-char {
   font-family: "Decipher Typeface Arabic Naskh", serif;
   font-style: normal;
   font-weight: 400;
@@ -485,7 +492,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="arabic-kufi"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="arabic-kufi"] .profile-typeface-char {
   font-family: "Decipher Typeface Arabic Kufi", serif;
   font-style: normal;
   font-weight: 400;
@@ -498,7 +505,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="georgian-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="georgian-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Georgian Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -511,7 +518,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="georgian-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="georgian-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Georgian Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -524,7 +531,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="devanagari-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="devanagari-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Devanagari Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -537,7 +544,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="devanagari-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="devanagari-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Devanagari Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -550,7 +557,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="myanmar-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="myanmar-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Myanmar Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -563,7 +570,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="myanmar-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="myanmar-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Myanmar Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -576,7 +583,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="ethiopic-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ethiopic-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Ethiopic Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -589,7 +596,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="ethiopic-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="ethiopic-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Ethiopic Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -602,7 +609,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="khmer-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="khmer-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Khmer Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -615,7 +622,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="khmer-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="khmer-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Khmer Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -628,7 +635,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="thai-looped"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="thai-looped"] .profile-typeface-char {
   font-family: "Decipher Typeface Thai Looped", serif;
   font-style: normal;
   font-weight: 400;
@@ -641,7 +648,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="thai-loopless"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="thai-loopless"] .profile-typeface-char {
   font-family: "Decipher Typeface Thai Loopless", serif;
   font-style: normal;
   font-weight: 400;
@@ -654,7 +661,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="japanese-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="japanese-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Japanese Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -667,7 +674,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="japanese-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="japanese-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Japanese Sans", serif;
   font-style: normal;
   font-weight: 400;
@@ -680,7 +687,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="korean-serif"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="korean-serif"] .profile-typeface-char {
   font-family: "Decipher Typeface Korean Serif", serif;
   font-style: normal;
   font-weight: 400;
@@ -693,7 +700,7 @@
   font-weight: 400;
   font-display: block;
 }
-.profile-typeface[data-typeface="korean-sans"] .profile-typeface-char {
+:is(.profile-typeface,.catalog-glyph)[data-typeface="korean-sans"] .profile-typeface-char {
   font-family: "Decipher Typeface Korean Sans", serif;
   font-style: normal;
   font-weight: 400;
