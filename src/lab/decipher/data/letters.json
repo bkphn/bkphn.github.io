@@ -1357,13 +1357,12 @@
           "β"
         ],
         "value": 2
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϐ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1411,13 +1410,12 @@
           "ε"
         ],
         "value": 5
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϵ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1465,14 +1463,12 @@
           "θ"
         ],
         "value": 9
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϴ",
-          "ϑ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1504,13 +1500,12 @@
           "κ"
         ],
         "value": 20
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϰ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1606,13 +1601,12 @@
           "π"
         ],
         "value": 80
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϖ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1628,13 +1622,12 @@
           "ρ"
         ],
         "value": 100
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϱ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1654,12 +1647,14 @@
       {
         "id": "nonfinal",
         "glyphs": [
+          "Σ",
           "σ"
         ]
       },
       {
         "id": "final",
         "glyphs": [
+          "Σ",
           "ς"
         ]
       }
@@ -1694,13 +1689,12 @@
           "υ"
         ],
         "value": 400
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϒ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {
@@ -1716,13 +1710,12 @@
           "φ"
         ],
         "value": 500
-      },
-      {
-        "id": "symbol",
-        "glyphs": [
-          "ϕ"
-        ]
       }
+    ],
+    "typefaces": [
+      "western-italic",
+      "western-sans",
+      "greek-alternate"
     ]
   },
   {

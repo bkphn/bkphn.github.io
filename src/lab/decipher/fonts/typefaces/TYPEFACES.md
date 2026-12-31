@@ -79,4 +79,24 @@ Arabic positional forms use the existing Noto Naskh Arabic subset; Syriac positi
 | `greek-forms.woff` | Noto Serif Regular | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `nabataean-forms.woff` | Noto Sans Nabataean Regular | Version 2.000 | Copyright 2018 Google LLC. All Rights Reserved. |
 
-The Greek form subset also contains the separately encoded mathematical variants ϐ, ϵ, ϴ, ϑ, ϰ, ϖ, ϱ, ϒ and ϕ. These are associated with their base Greek letters; they do not add independent quiz entries. References: Unicode 17.0, [§7.2 Greek, Variant Letterforms](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/) and [§22.2 Mathematical Symbols](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/).
+## Alternate Greek letterforms
+
+`greek-alternate.woff` is a renamed subset of Noto Serif Regular (version and license as above), with ordinary Greek codepoints mapped to the alternate glyph outlines available in the original font. This is a collection of alternate letter shapes for the eight relevant character profiles, not a reconstruction of one historical typeface. Neither the catalogue identities nor their Unicode values are changed. All samples preserve uppercase and lowercase where present.
+
+| Letter | Alternate outline(s) | Typographic / palaeographic description |
+|---|---|---|
+| Beta | ϐ | Curled beta; used medially and finally in French editions of Greek. |
+| Epsilon | ϵ | Lunate (semicircular) epsilon. |
+| Theta | ϴ, ϑ | Barred capital theta and open lowercase/script theta. |
+| Kappa | ϰ | Script kappa, a variant used in handwriting and some typefaces. |
+| Pi | ϖ | Minuscule manuscript form, resembling omega with a bar above it. |
+| Rho | ϱ | Tailed rho. |
+| Upsilon | ϒ | Hooked capital upsilon. |
+| Phi | ϕ | Straight/stroked phi, an alternative form also used in Greek publishing. |
+
+References:
+- Gerry Leonidas, [Greek type design standards](https://leonidas.net/greek-type-design/typophile-greek-type-design-standards/) (discussion of alternate beta, theta, phi, pi and kappa in handwriting and typography).
+- Duke University Libraries, [Greek MS. 15](https://library.duke.edu/sites/default/files/rubenstein/pdf/codex/0015.pdf), p. 5 (omega-shaped minuscule pi).
+- Alexey Kryukov, [Old Standard documentation](https://cpan.mirror.uni-erlangen.de/ctan/fonts/oldstandard/doc/oldstand-manual.pdf), section 2.2.3 (alternate beta and theta in national publishing traditions).
+- [Unicode 17.0, §7.2 Greek](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/) (variation in upsilon and phi; glyph variation in text should be implemented through fonts).
+- [Greek and Coptic code chart](https://www.unicode.org/charts/PDF/U0370.pdf), Variant letterforms, descriptive names and representative glyphs.

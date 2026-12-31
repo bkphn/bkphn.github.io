@@ -9,6 +9,7 @@
   const PROFILE_TYPEFACE_LABELS = Object.freeze({
     'western-italic': '@@typeface_italic@@',
     'western-sans': 'Sans-serif',
+    'greek-alternate': '@@typeface_greek_alternate@@',
     'armenian-serif': 'Serif',
     'armenian-sans': 'Sans-serif',
     'hebrew-serif': 'Serif',
@@ -54,9 +55,18 @@
     'ipa-sans': 'Sans-serif',
     'sitelen-hand': '@@typeface_handwritten@@',
   });
+  const GREEK_ALTERNATE_LABELS = Object.freeze({
+    159: '@@greek_variant_beta@@',
+    162: '@@greek_variant_epsilon@@',
+    165: '@@greek_variant_theta@@',
+    167: '@@greek_variant_kappa@@',
+    173: '@@greek_variant_pi@@',
+    174: '@@greek_variant_rho@@',
+    177: '@@greek_variant_upsilon@@',
+    178: '@@greek_variant_phi@@',
+  });
   const PROFILE_FORM_LABELS = Object.freeze({
     'numeric': '@@form_numeric@@',
-    'symbol': '@@form_symbol@@',
     'isolated': '@@form_isolated@@',
     'initial': '@@form_initial@@',
     'medial': '@@form_medial@@',
@@ -844,6 +854,10 @@
     if (!Array.isArray(keys)) return [];
     return [...new Set(keys)].filter(key => typeof key === 'string' && Object.hasOwn(PROFILE_TYPEFACE_LABELS, key));
   }
+  function typefaceLabel(letter, typeface) {
+    if (typeface === 'greek-alternate') return GREEK_ALTERNATE_LABELS[letter.id] ?? PROFILE_TYPEFACE_LABELS[typeface];
+    return PROFILE_TYPEFACE_LABELS[typeface];
+  }
   function typefaceGlyphSample(letter, typeface) {
     const locales = {
       'cyrillic-bulgarian': 'bg',
@@ -868,9 +882,9 @@
               <span class="profile-typeface-caption">${esc(formTitle(form))}</span>
             </button>`).join('')}
           ${types.map(key => `
-            <button type="button" class="profile-typeface" data-action="catalog-typeface" data-typeface="${esc(key)}" aria-label="@@browse_typeface@@: ${esc(PROFILE_TYPEFACE_LABELS[key])}">
+            <button type="button" class="profile-typeface" data-action="catalog-typeface" data-typeface="${esc(key)}" aria-label="@@browse_typeface@@: ${esc(typefaceLabel(letter, key))}">
               <span class="profile-typeface-sample"><span class="profile-typeface-text" dir="auto">${typefaceGlyphSample(letter, key)}</span></span>
-              <span class="profile-typeface-caption">${esc(PROFILE_TYPEFACE_LABELS[key])}</span>
+              <span class="profile-typeface-caption">${esc(typefaceLabel(letter, key))}</span>
             </button>`).join('')}
         </div>
       </section>`;

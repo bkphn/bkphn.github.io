@@ -977,3 +977,17 @@
 .profile-form-char[data-form-script="10"] { font-family:"Decipher Typeface Arabic Naskh",serif; }
 .profile-form-char[data-form-script="25"] { font-family:"Decipher Typeface Syriac Estrangelo",serif; }
 .profile-form-char[data-form-script="35"] { font-family:"Decipher Nabataean Forms",serif; }
+
+@font-face {
+  font-family: "Decipher Greek Alternate";
+  src: url("fonts/typefaces/greek-alternate.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+:is(.profile-typeface,.catalog-glyph)[data-typeface="greek-alternate"] .profile-typeface-char {
+  font-family: "Decipher Greek Alternate", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+}
