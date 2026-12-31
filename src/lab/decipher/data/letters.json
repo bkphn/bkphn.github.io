@@ -168,8 +168,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -179,8 +178,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -190,8 +188,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -207,8 +204,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -218,8 +214,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -229,8 +224,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -240,8 +234,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -251,8 +244,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -262,8 +254,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -273,8 +264,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -285,7 +275,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "latin-uncial"
     ]
   },
@@ -302,8 +291,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -314,7 +302,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "latin-uncial"
     ]
   },
@@ -325,8 +312,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -337,7 +323,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "latin-fraktur"
     ]
   },
@@ -348,8 +333,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -359,8 +343,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -370,8 +353,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -381,8 +363,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -392,8 +373,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -403,8 +383,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -414,8 +393,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -425,8 +403,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -436,8 +413,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -453,8 +429,7 @@
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -471,7 +446,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian",
       "cyrillic-serbian-italic"
     ]
@@ -490,7 +464,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian",
       "cyrillic-serbian-italic"
     ]
@@ -503,7 +476,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian",
       "cyrillic-serbian-italic"
     ]
@@ -594,7 +566,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian",
       "cyrillic-serbian-italic"
     ]
@@ -619,7 +590,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian",
       "cyrillic-serbian-italic"
     ]
@@ -775,8 +745,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -786,8 +755,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -797,8 +765,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -808,8 +775,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -819,8 +785,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -830,8 +795,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -997,8 +961,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1008,8 +971,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1019,8 +981,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1030,8 +991,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1041,8 +1001,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1052,8 +1011,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1063,8 +1021,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1074,8 +1031,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1085,8 +1041,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1096,8 +1051,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1107,8 +1061,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1118,8 +1071,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1129,8 +1081,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1140,8 +1091,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1151,8 +1101,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1162,8 +1111,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1173,8 +1121,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1184,8 +1131,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1195,8 +1141,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1206,8 +1151,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1217,8 +1161,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1228,8 +1171,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -1239,8 +1181,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -5955,7 +5896,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "latin-fraktur"
     ]
   },
@@ -12575,8 +12515,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -13480,8 +13419,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -13491,8 +13429,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -13502,8 +13439,7 @@
     "alphabetId": 2,
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {

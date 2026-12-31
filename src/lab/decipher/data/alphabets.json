@@ -60,7 +60,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "cyrillic-bulgarian"
     ]
   },
@@ -140,8 +139,7 @@
     "category": "european",
     "typefaces": [
       "western-italic",
-      "western-sans",
-      "western-bold"
+      "western-sans"
     ]
   },
   {
@@ -226,7 +224,6 @@
     "typefaces": [
       "western-italic",
       "western-sans",
-      "western-bold",
       "latin-fraktur",
       "latin-uncial"
     ]

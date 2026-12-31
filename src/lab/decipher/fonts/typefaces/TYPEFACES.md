@@ -14,7 +14,6 @@ Except for the unmodified Arian AMU TTF, the following local WOFF files are char
 |---|---|---|---|
 | `western-italic.woff` | Noto Serif Italic | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `western-sans.woff` | Noto Sans Regular | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
-| `western-bold.woff` | Noto Serif Bold | Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X "" | Copyright 2015 Google LLC. All Rights Reserved. |
 | `armenian-serif.woff` | Noto Serif Armenian Regular | Version 2.005; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D armn -f none -a qsq -X "" | Copyright 2015-2019 Google LLC. All Rights Reserved. |
 | `ArianAMU-Regular.ttf` | Arian AMU Regular | Version 4.003 | Copyright (c) 2011 by Ruben Hakobyan (Tarumian). All rights reserved. |
 | `hebrew-serif.woff` | Noto Serif Hebrew Regular | Version 2.000; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D hebr -f none -a qsq -X "" | Copyright 2016 Google Inc. All Rights Reserved. |

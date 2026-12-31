@@ -372,19 +372,6 @@
 }
 
 @font-face {
-  font-family: "Decipher Typeface Western Bold";
-  src: url("fonts/typefaces/western-bold.woff") format("woff");
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-}
-:is(.profile-typeface,.catalog-glyph)[data-typeface="western-bold"] .profile-typeface-char {
-  font-family: "Decipher Typeface Western Bold", serif;
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
   font-family: "Decipher Typeface Armenian Serif";
   src: url("fonts/typefaces/armenian-serif.woff") format("woff");
   font-style: normal;
