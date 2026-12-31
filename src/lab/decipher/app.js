@@ -5,6 +5,7 @@
   const assetVersion = document.currentScript?.dataset.version || '';
   const dataUrl = name => '/lab/decipher/data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
   const CATALOG_BATCH_SIZE = 120;
+  const CATALOG_HIDDEN_CODE_ALPHABETS = new Set([52, 55, 58, 59, 60, 61]);
   const ALPHABET_CATEGORIES = [
     ['european', '@@alphabet_category_european@@'],
     ['caucasian', '@@alphabet_category_caucasian@@'],
@@ -514,6 +515,28 @@
     closeCatalogPicker(true);
     updateCatalog();
   }
+  function catalogCardName(letter) {
+    if (letter.alphabetId === 59) {
+      if (letter.name === 'Ára (Long Carrier Alt)') return 'Ára Alt';
+      return letter.name.replace(/\s*\([^()]*\)$/, '');
+    }
+    if (letter.alphabetId === 60) {
+      return letter.name
+        .replace(/\s*\(E[0-9A-F]{3}\)$/, '')
+        .split(' ')
+        .map((word, i) => {
+          if (/^(KHUZDUL|DORIATHRIN|NOLDORIN|ENGLISH)$/.test(word)) {
+            return word[0] + word.slice(1).toLowerCase();
+          }
+          if (/^(VARIANT|SHORT|REVERSED|SCHWA|GLOTTAL|STOP)$/.test(word)) {
+            return i === 0 ? word[0] + word.slice(1).toLowerCase() : word.toLowerCase();
+          }
+          return word;
+        })
+        .join(' ');
+    }
+    return letter.name;
+  }
   function updateCatalog(limit = CATALOG_BATCH_SIZE, observe = true) {
     stopCatalogObserver();
     const normalize = value => String(value ?? '').normalize('NFC').toLowerCase();
@@ -523,7 +546,7 @@
       .map(a => [a.id, {alphabet:a, letters:[]}]));
     for (const letter of state.data.letters) {
       const group = groups.get(letter.alphabetId);
-      if (!group || (query && ![letter.name, letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
+      if (!group || (query && ![letter.name, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration, ...glyphVariants(letter).flatMap(v => [...v].map(unicodeCode))].some(value => normalize(value).includes(query)))) continue;
       group.letters.push(letter);
     }
     catalogGroups = [...groups.values()].filter(group => group.letters.length);
@@ -547,7 +570,10 @@
         results.insertAdjacentHTML('beforeend', `<section class="catalog-section" aria-labelledby="catalog-heading-${esc(alphabet.id)}"><h3 id="catalog-heading-${esc(alphabet.id)}">${esc(alphabet.name)} <span>${letters.length}</span></h3><ul class="catalog-grid" id="catalog-grid-${esc(alphabet.id)}"></ul></section>`);
         grid = byId(`catalog-grid-${alphabet.id}`);
       }
-      grid.insertAdjacentHTML('beforeend', batch.map(letter => `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(letter.name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(letter.name)}</span>${letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`).join(''));
+      grid.insertAdjacentHTML('beforeend', batch.map(letter => {
+        const name = catalogCardName(letter);
+        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}" dir="auto">${esc(letter.glyph)}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
+      }).join(''));
       remaining -= batch.length;
       state.catalogLoaded += batch.length;
       catalogGroupOffset = end;
