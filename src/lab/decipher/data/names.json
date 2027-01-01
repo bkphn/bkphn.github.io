@@ -210,7 +210,7 @@
     },
     "58": {
       "pl": "Standardowy alfabet galaktyczny",
-      "szl": "Standardowy alfabet galaktyczny"
+      "szl": "Standardowy galaktyczny alfabyt"
     },
     "59": {
       "pl": "Tengwar",
@@ -312,13 +312,16 @@
       "pl": "Asz"
     },
     "30": {
-      "pl": "Łacińska alfa"
+      "pl": "Łacińska alfa",
+      "szl": "Łacińskŏ alfa"
     },
     "31": {
-      "pl": "Odwrócone V"
+      "pl": "Odwrócone V",
+      "szl": "Ôbrōcōne V"
     },
     "32": {
-      "pl": "Łacińska beta"
+      "pl": "Łacińska beta",
+      "szl": "Łacińskŏ beta"
     },
     "33": {
       "pl": "Eth"
@@ -330,19 +333,23 @@
       "pl": "Schwa"
     },
     "36": {
-      "pl": "Odwrócone E"
+      "pl": "Odwrócone E",
+      "szl": "Ôbrōcōne E"
     },
     "37": {
-      "pl": "Łacińska gamma"
+      "pl": "Łacińska gamma",
+      "szl": "Łacińskŏ gamma"
     },
     "38": {
       "pl": "Gha"
     },
     "39": {
-      "pl": "Łacińska jota"
+      "pl": "Łacińska jota",
+      "szl": "Łacińskŏ jota"
     },
     "40": {
-      "pl": "Odwrócone H"
+      "pl": "Odwrócone H",
+      "szl": "Ôbrōcōne H"
     },
     "41": {
       "pl": "Eng"
@@ -351,7 +358,8 @@
       "pl": "Ethel"
     },
     "43": {
-      "pl": "Otwarte O"
+      "pl": "Otwarte O",
+      "szl": "Ôtwarte O"
     },
     "44": {
       "pl": "Kra"
@@ -366,16 +374,19 @@
       "pl": "Esz"
     },
     "48": {
-      "pl": "Odwrócone M"
+      "pl": "Odwrócone M",
+      "szl": "Ôbrōcōne M"
     },
     "49": {
       "pl": "Łaciński ypsilon"
     },
     "50": {
-      "pl": "Łacińska omega"
+      "pl": "Łacińska omega",
+      "szl": "Łacińskŏ omega"
     },
     "51": {
-      "pl": "V z haczykiem"
+      "pl": "V z haczykiem",
+      "szl": "V z hoczykym"
     },
     "52": {
       "pl": "Wynn"
@@ -387,7 +398,8 @@
       "pl": "Eż"
     },
     "56": {
-      "pl": "Odwrócone Eż"
+      "pl": "Odwrócone Eż",
+      "szl": "Ôbrōcōne Eż"
     },
     "57": {
       "pl": "Thorn"
@@ -396,7 +408,8 @@
       "pl": "Ou"
     },
     "1003": {
-      "pl": "Długie S"
+      "pl": "Długie S",
+      "szl": "Dugie S"
     },
     "59": {
       "pl": "A"
@@ -429,10 +442,12 @@
       "pl": "I"
     },
     "69": {
-      "pl": "Krótkie I"
+      "pl": "Krótkie I",
+      "szl": "Krōtkie I"
     },
     "70": {
-      "pl": "I z kropką"
+      "pl": "I z kropką",
+      "szl": "I z pōnktym"
     },
     "71": {
       "pl": "Ji"
@@ -504,7 +519,7 @@
       "pl": "Ja"
     },
     "94": {
-      "pl": "Gie z wygięciem w górę"
+      "pl": "Ge"
     },
     "95": {
       "pl": "Dźe"
@@ -528,7 +543,7 @@
       "pl": "Dże"
     },
     "104": {
-      "pl": "Podwójne W"
+      "pl": "Łe"
     },
     "105": {
       "pl": "Abchaskie Dze"
@@ -729,7 +744,8 @@
       "pl": "Jot"
     },
     "1128": {
-      "pl": "Sigma półksiężycowa"
+      "pl": "Sigma półksiężycowa",
+      "szl": "Sigma pōłksiynżycowŏ"
     },
     "189": {
       "pl": "Alef"
