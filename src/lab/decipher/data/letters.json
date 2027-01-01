@@ -308,7 +308,7 @@
   {
     "id": 45,
     "glyph": "Ʀ, ʀ",
-    "name": "Yr (Latin letter)",
+    "name": "Yr",
     "alphabetId": 1,
     "typefaces": [
       "western-italic",
@@ -7201,7 +7201,7 @@
   {
     "id": 1142,
     "glyph": "𓐍",
-    "name": "Sieve-like sign (uncertain identification)",
+    "name": "Sieve-like sign",
     "alphabetId": 27,
     "catalogCode": "AA001",
     "transliteration": "ḫ"
@@ -7365,7 +7365,7 @@
   {
     "id": 1163,
     "glyph": "𓆗",
-    "name": "Rearing cobra (uraeus)",
+    "name": "Uraeus",
     "alphabetId": 27,
     "catalogCode": "I012"
   },
@@ -8597,7 +8597,7 @@
   {
     "id": 1352,
     "glyph": "ə",
-    "name": "Mid central vowel (schwa)",
+    "name": "Mid central vowel",
     "alphabetId": 29
   },
   {
@@ -9107,7 +9107,7 @@
   {
     "id": 1455,
     "glyph": "𐌶",
-    "name": "Iuja / Ezec (Z)",
+    "name": "Iuja",
     "alphabetId": 32
   },
   {
@@ -13494,7 +13494,7 @@
   {
     "id": 2189,
     "glyph": "𓐠",
-    "name": "Unclassified sign (sa)",
+    "name": "Square lid",
     "alphabetId": 27,
     "catalogCode": "AA018"
   },
@@ -13508,7 +13508,7 @@
   {
     "id": 2191,
     "glyph": "𓂓",
-    "name": "Raised arms (ka)",
+    "name": "Ka",
     "alphabetId": 27,
     "catalogCode": "D028"
   },
@@ -16046,7 +16046,7 @@
   {
     "id": 2629,
     "glyph": "",
-    "name": "Thúlë (Súlë)",
+    "name": "Thúlë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E008"
   },
@@ -16060,7 +16060,7 @@
   {
     "id": 2631,
     "glyph": "",
-    "name": "Harma (Aha)",
+    "name": "Harma",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E00A"
   },
@@ -16116,14 +16116,14 @@
   {
     "id": 2639,
     "glyph": "",
-    "name": "Noldo (Ngoldo)",
+    "name": "Noldo",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E012"
   },
   {
     "id": 2640,
     "glyph": "",
-    "name": "Nwalmë (Ngwalmë)",
+    "name": "Nwalmë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E013"
   },
@@ -16151,7 +16151,7 @@
   {
     "id": 2644,
     "glyph": "",
-    "name": "Vilya (Wilya)",
+    "name": "Vilya",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E017"
   },
@@ -16256,14 +16256,14 @@
   {
     "id": 2659,
     "glyph": "",
-    "name": "Árë (Ázë, Essë)",
+    "name": "Árë",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E026"
   },
   {
     "id": 2660,
     "glyph": "",
-    "name": "Árë Nuquerna (Ázë Nuquerna, Essë Nuquerna)",
+    "name": "Árë Nuquerna",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E027"
   },
@@ -16298,7 +16298,7 @@
   {
     "id": 2665,
     "glyph": "",
-    "name": "Ára (Long Carrier)",
+    "name": "Ára",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E02C"
   },
@@ -16312,7 +16312,7 @@
   {
     "id": 2667,
     "glyph": "",
-    "name": "Telco (Short Carrier)",
+    "name": "Telco",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E02E"
   },
@@ -16410,7 +16410,7 @@
   {
     "id": 2681,
     "glyph": "",
-    "name": "Ára (Long Carrier Alt)",
+    "name": "Ára",
     "alphabetId": 59,
     "catalogCode": "Alcarin PUA E084"
   },
@@ -17085,7 +17085,7 @@
   {
     "id": 2775,
     "glyph": "",
-    "name": "NOLDORIN OE (E0DC)",
+    "name": "NOLDORIN OE",
     "alphabetId": 60,
     "catalogCode": "UCSUR E0DC",
     "transliteration": "oe"
@@ -17121,7 +17121,7 @@
   {
     "id": 2780,
     "glyph": "",
-    "name": "NOLDORIN OE (E0E5)",
+    "name": "NOLDORIN OE",
     "alphabetId": 60,
     "catalogCode": "UCSUR E0E5",
     "transliteration": "oe"
