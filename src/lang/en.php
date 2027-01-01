@@ -289,6 +289,8 @@ return [
     'genealogy_scroll' => 'Scrollable genealogy graph',
     'back_catalog_arrow' => '← Encyclopedia',
     'previous_char' => 'Previous character',
+    'character_profile_label' => 'character profile',
+    'names_error' => 'Name translations:',
     'character_profile' => 'CHARACTER PROFILE',
     'writing_notation' => 'Writing / notation system',
     'catalog_code' => 'Catalog code',

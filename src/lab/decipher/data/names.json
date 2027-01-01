@@ -1,0 +1,801 @@
+{
+  "alphabetNames": {
+    "1": {
+      "pl": "Łacina",
+      "szl": "Łacina"
+    },
+    "2": {
+      "pl": "Cyrylica",
+      "szl": "Cyrylica"
+    },
+    "3": {
+      "pl": "Cyrylica staro-cerkiewno-słowiańska",
+      "szl": "Cyrylica starocerkiewnosłowiańskŏ"
+    },
+    "4": {
+      "pl": "Greka",
+      "szl": "Greka"
+    },
+    "5": {
+      "pl": "Hebrajski",
+      "szl": "Hebrajski"
+    },
+    "6": {
+      "pl": "Mchedruli",
+      "szl": "Mchedruli"
+    },
+    "7": {
+      "pl": "Głagolica",
+      "szl": "Głagolica"
+    },
+    "9": {
+      "pl": "Runy",
+      "szl": "Runy"
+    },
+    "10": {
+      "pl": "Arabski",
+      "szl": "Arabski"
+    },
+    "11": {
+      "pl": "Dewanagari",
+      "szl": "Dewanagari"
+    },
+    "12": {
+      "pl": "Ormiański",
+      "szl": "Ôrmiański"
+    },
+    "13": {
+      "pl": "Hangul",
+      "szl": "Hangyl"
+    },
+    "15": {
+      "pl": "Katakana",
+      "szl": "Katakana"
+    },
+    "16": {
+      "pl": "Hiragana",
+      "szl": "Hiragana"
+    },
+    "17": {
+      "pl": "Sylabariusz czirokeski",
+      "szl": "Sylabariusz czirokeski"
+    },
+    "18": {
+      "pl": "Ge’ez",
+      "szl": "Ge’ez"
+    },
+    "19": {
+      "pl": "Sylabariusz inuktitut",
+      "szl": "Sylabariusz inuktitut"
+    },
+    "20": {
+      "pl": "Ogam",
+      "szl": "Ogam"
+    },
+    "21": {
+      "pl": "Tifinagh",
+      "szl": "Tifinagh"
+    },
+    "22": {
+      "pl": "Birmański",
+      "szl": "Birmański"
+    },
+    "23": {
+      "pl": "Alfabet Braille’a",
+      "szl": "Alfabet Braille’a"
+    },
+    "24": {
+      "pl": "Kod Morse’a",
+      "szl": "Kod Morse’a"
+    },
+    "25": {
+      "pl": "Syryjski",
+      "szl": "Syryjski"
+    },
+    "26": {
+      "pl": "Etruski",
+      "szl": "Etruski"
+    },
+    "27": {
+      "pl": "Hieroglify egipskie",
+      "szl": "Hieroglify egipske"
+    },
+    "28": {
+      "pl": "Pismo klinowe",
+      "szl": "Pismo klinowe"
+    },
+    "29": {
+      "pl": "IPA",
+      "szl": "IPA"
+    },
+    "30": {
+      "pl": "Fenicki",
+      "szl": "Fynicki"
+    },
+    "31": {
+      "pl": "Tajski",
+      "szl": "Tajski"
+    },
+    "32": {
+      "pl": "Gotycki",
+      "szl": "Gotycki"
+    },
+    "33": {
+      "pl": "Pismo linearne B",
+      "szl": "Pismo linearne B"
+    },
+    "34": {
+      "pl": "Aramejski imperialny",
+      "szl": "Aramejski imperialny"
+    },
+    "35": {
+      "pl": "Nabatejski",
+      "szl": "Nabatejski"
+    },
+    "36": {
+      "pl": "Staroarabski południowy",
+      "szl": "Staroarabski połedniowy"
+    },
+    "37": {
+      "pl": "Brahmi",
+      "szl": "Brahmi"
+    },
+    "39": {
+      "pl": "Pismo linearne A",
+      "szl": "Pismo linearne A"
+    },
+    "40": {
+      "pl": "Asomtawruli",
+      "szl": "Asomtawruli"
+    },
+    "41": {
+      "pl": "Nuschuri",
+      "szl": "Nuschuri"
+    },
+    "42": {
+      "pl": "Khmerski",
+      "szl": "Khmerski"
+    },
+    "43": {
+      "pl": "Samarytański",
+      "szl": "Samarytański"
+    },
+    "44": {
+      "pl": "Koptyjski",
+      "szl": "Koptyjski"
+    },
+    "45": {
+      "pl": "Charosti",
+      "szl": "Charosti"
+    },
+    "46": {
+      "pl": "Hieroglify meroickie",
+      "szl": "Hieroglify meroickie"
+    },
+    "47": {
+      "pl": "Kursywa meroicka",
+      "szl": "Kursywa meroickŏ"
+    },
+    "48": {
+      "pl": "Staroarabski północny",
+      "szl": "Staroarabski pōłnocny"
+    },
+    "49": {
+      "pl": "Man’yōgana",
+      "szl": "Man’yōgana"
+    },
+    "50": {
+      "pl": "Sylabariusz Kri Moose",
+      "szl": "Sylabariusz Kri Moose"
+    },
+    "51": {
+      "pl": "Amerykański kod Morse’a",
+      "szl": "Amerykański kod Morse’a"
+    },
+    "52": {
+      "pl": "Sitelen Pona",
+      "szl": "Sitelen Pona"
+    },
+    "53": {
+      "pl": "Ithkuil",
+      "szl": "Ithkuil"
+    },
+    "54": {
+      "pl": "Medefaidrin",
+      "szl": "Medefaidrin"
+    },
+    "55": {
+      "pl": "Aurebesh",
+      "szl": "Aurebesh"
+    },
+    "58": {
+      "pl": "Standardowy alfabet galaktyczny",
+      "szl": "Standardowy alfabet galaktyczny"
+    },
+    "59": {
+      "pl": "Tengwar",
+      "szl": "Tengwar"
+    },
+    "60": {
+      "pl": "Cirth",
+      "szl": "Cirth"
+    },
+    "61": {
+      "pl": "pIqaD",
+      "szl": "pIqaD"
+    },
+    "62": {
+      "pl": "Hyliański",
+      "szl": "Hylijański"
+    }
+  },
+  "letterNames": {
+    "3": {
+      "pl": "A"
+    },
+    "4": {
+      "pl": "Be"
+    },
+    "5": {
+      "pl": "Ce"
+    },
+    "6": {
+      "pl": "De"
+    },
+    "7": {
+      "pl": "E"
+    },
+    "8": {
+      "pl": "Ef"
+    },
+    "9": {
+      "pl": "Gie"
+    },
+    "10": {
+      "pl": "Ha"
+    },
+    "11": {
+      "pl": "I"
+    },
+    "12": {
+      "pl": "Jot"
+    },
+    "13": {
+      "pl": "Ka"
+    },
+    "14": {
+      "pl": "El"
+    },
+    "15": {
+      "pl": "Em"
+    },
+    "16": {
+      "pl": "En"
+    },
+    "17": {
+      "pl": "O"
+    },
+    "18": {
+      "pl": "Pe"
+    },
+    "19": {
+      "pl": "Ku"
+    },
+    "20": {
+      "pl": "Er"
+    },
+    "21": {
+      "pl": "Es"
+    },
+    "22": {
+      "pl": "Te"
+    },
+    "23": {
+      "pl": "U"
+    },
+    "24": {
+      "pl": "Fał"
+    },
+    "25": {
+      "pl": "Wu"
+    },
+    "26": {
+      "pl": "Iks"
+    },
+    "27": {
+      "pl": "Igrek"
+    },
+    "28": {
+      "pl": "Zet"
+    },
+    "29": {
+      "pl": "Asz"
+    },
+    "30": {
+      "pl": "Łacińska alfa"
+    },
+    "31": {
+      "pl": "Odwrócone V"
+    },
+    "32": {
+      "pl": "Łacińska beta"
+    },
+    "33": {
+      "pl": "Eth"
+    },
+    "34": {
+      "pl": "Łaciński epsilon"
+    },
+    "35": {
+      "pl": "Schwa"
+    },
+    "36": {
+      "pl": "Odwrócone E"
+    },
+    "37": {
+      "pl": "Łacińska gamma"
+    },
+    "38": {
+      "pl": "Gha"
+    },
+    "39": {
+      "pl": "Łacińska jota"
+    },
+    "40": {
+      "pl": "Odwrócone H"
+    },
+    "41": {
+      "pl": "Eng"
+    },
+    "42": {
+      "pl": "Ethel"
+    },
+    "43": {
+      "pl": "Otwarte O"
+    },
+    "44": {
+      "pl": "Kra"
+    },
+    "45": {
+      "pl": "Yr"
+    },
+    "46": {
+      "pl": "Eszett"
+    },
+    "47": {
+      "pl": "Esz"
+    },
+    "48": {
+      "pl": "Odwrócone M"
+    },
+    "49": {
+      "pl": "Łaciński ypsilon"
+    },
+    "50": {
+      "pl": "Łacińska omega"
+    },
+    "51": {
+      "pl": "V z haczykiem"
+    },
+    "52": {
+      "pl": "Wynn"
+    },
+    "53": {
+      "pl": "Yogh"
+    },
+    "55": {
+      "pl": "Eż"
+    },
+    "56": {
+      "pl": "Odwrócone Eż"
+    },
+    "57": {
+      "pl": "Thorn"
+    },
+    "58": {
+      "pl": "Ou"
+    },
+    "1003": {
+      "pl": "Długie S"
+    },
+    "59": {
+      "pl": "A"
+    },
+    "60": {
+      "pl": "Be"
+    },
+    "61": {
+      "pl": "We"
+    },
+    "62": {
+      "pl": "Gie"
+    },
+    "63": {
+      "pl": "De"
+    },
+    "64": {
+      "pl": "Je"
+    },
+    "65": {
+      "pl": "Jo"
+    },
+    "66": {
+      "pl": "Że"
+    },
+    "67": {
+      "pl": "Ze"
+    },
+    "68": {
+      "pl": "I"
+    },
+    "69": {
+      "pl": "Krótkie I"
+    },
+    "70": {
+      "pl": "I z kropką"
+    },
+    "71": {
+      "pl": "Ji"
+    },
+    "72": {
+      "pl": "Ka"
+    },
+    "73": {
+      "pl": "Eł"
+    },
+    "74": {
+      "pl": "Em"
+    },
+    "75": {
+      "pl": "En"
+    },
+    "76": {
+      "pl": "O"
+    },
+    "77": {
+      "pl": "Pe"
+    },
+    "78": {
+      "pl": "Er"
+    },
+    "79": {
+      "pl": "Es"
+    },
+    "80": {
+      "pl": "Te"
+    },
+    "81": {
+      "pl": "U"
+    },
+    "82": {
+      "pl": "Ef"
+    },
+    "83": {
+      "pl": "Cha"
+    },
+    "84": {
+      "pl": "Ce"
+    },
+    "85": {
+      "pl": "Cze"
+    },
+    "86": {
+      "pl": "Sza"
+    },
+    "87": {
+      "pl": "Szcza"
+    },
+    "88": {
+      "pl": "Znak twardy"
+    },
+    "89": {
+      "pl": "Jery"
+    },
+    "90": {
+      "pl": "Znak miękki"
+    },
+    "91": {
+      "pl": "E"
+    },
+    "92": {
+      "pl": "Ju"
+    },
+    "93": {
+      "pl": "Ja"
+    },
+    "94": {
+      "pl": "Gie z wygięciem w górę"
+    },
+    "95": {
+      "pl": "Dźe"
+    },
+    "96": {
+      "pl": "Ukraińskie Je"
+    },
+    "97": {
+      "pl": "Dze"
+    },
+    "99": {
+      "pl": "Jot"
+    },
+    "100": {
+      "pl": "Lje"
+    },
+    "101": {
+      "pl": "Nje"
+    },
+    "102": {
+      "pl": "Dże"
+    },
+    "104": {
+      "pl": "Podwójne W"
+    },
+    "105": {
+      "pl": "Abchaskie Dze"
+    },
+    "106": {
+      "pl": "Qa"
+    },
+    "107": {
+      "pl": "Oe"
+    },
+    "108": {
+      "pl": "Ue"
+    },
+    "109": {
+      "pl": "Ha"
+    },
+    "110": {
+      "pl": "Pałoczka"
+    },
+    "135": {
+      "pl": "Komi De"
+    },
+    "136": {
+      "pl": "Komi Dźe"
+    },
+    "137": {
+      "pl": "Dwe"
+    },
+    "138": {
+      "pl": "Żwe"
+    },
+    "139": {
+      "pl": "Komi Zje"
+    },
+    "140": {
+      "pl": "Komi Dzje"
+    },
+    "141": {
+      "pl": "Dzze"
+    },
+    "142": {
+      "pl": "Dzże"
+    },
+    "143": {
+      "pl": "Dzwe"
+    },
+    "144": {
+      "pl": "Hwe"
+    },
+    "145": {
+      "pl": "Komi Lje"
+    },
+    "146": {
+      "pl": "Lha"
+    },
+    "147": {
+      "pl": "Komi Nje"
+    },
+    "148": {
+      "pl": "Rha"
+    },
+    "149": {
+      "pl": "Komi Sje"
+    },
+    "150": {
+      "pl": "Komi Tje"
+    },
+    "151": {
+      "pl": "Twe"
+    },
+    "152": {
+      "pl": "Cwe"
+    },
+    "153": {
+      "pl": "Dcze"
+    },
+    "154": {
+      "pl": "Tcze"
+    },
+    "155": {
+      "pl": "Szwe"
+    },
+    "156": {
+      "pl": "Jae"
+    },
+    "157": {
+      "pl": "Yn"
+    },
+    "2145": {
+      "pl": "Ae"
+    },
+    "2293": {
+      "pl": "Će"
+    },
+    "2294": {
+      "pl": "Schwa"
+    },
+    "2295": {
+      "pl": "En Gie"
+    },
+    "2296": {
+      "pl": "Te Ce"
+    },
+    "158": {
+      "pl": "Alfa"
+    },
+    "159": {
+      "pl": "Beta"
+    },
+    "160": {
+      "pl": "Gamma"
+    },
+    "161": {
+      "pl": "Delta"
+    },
+    "162": {
+      "pl": "Epsilon"
+    },
+    "163": {
+      "pl": "Zeta"
+    },
+    "164": {
+      "pl": "Eta"
+    },
+    "165": {
+      "pl": "Teta"
+    },
+    "166": {
+      "pl": "Jota"
+    },
+    "167": {
+      "pl": "Kappa"
+    },
+    "168": {
+      "pl": "Lambda"
+    },
+    "169": {
+      "pl": "Mi"
+    },
+    "170": {
+      "pl": "Ni"
+    },
+    "171": {
+      "pl": "Ksi"
+    },
+    "172": {
+      "pl": "Omikron"
+    },
+    "173": {
+      "pl": "Pi"
+    },
+    "174": {
+      "pl": "Ro"
+    },
+    "175": {
+      "pl": "Sigma"
+    },
+    "176": {
+      "pl": "Tau"
+    },
+    "177": {
+      "pl": "Ypsilon"
+    },
+    "178": {
+      "pl": "Fi"
+    },
+    "179": {
+      "pl": "Chi"
+    },
+    "180": {
+      "pl": "Psi"
+    },
+    "181": {
+      "pl": "Omega"
+    },
+    "182": {
+      "pl": "Digamma"
+    },
+    "183": {
+      "pl": "San"
+    },
+    "184": {
+      "pl": "Tsan"
+    },
+    "185": {
+      "pl": "Heta"
+    },
+    "186": {
+      "pl": "Koppa"
+    },
+    "187": {
+      "pl": "Sampi"
+    },
+    "188": {
+      "pl": "Szo"
+    },
+    "1126": {
+      "pl": "Jot"
+    },
+    "1128": {
+      "pl": "Sigma półksiężycowa"
+    },
+    "189": {
+      "pl": "Alef"
+    },
+    "190": {
+      "pl": "Bet"
+    },
+    "191": {
+      "pl": "Gimel"
+    },
+    "192": {
+      "pl": "Dalet"
+    },
+    "193": {
+      "pl": "He"
+    },
+    "194": {
+      "pl": "Waw"
+    },
+    "195": {
+      "pl": "Zajin"
+    },
+    "196": {
+      "pl": "Chet"
+    },
+    "197": {
+      "pl": "Tet"
+    },
+    "198": {
+      "pl": "Jod"
+    },
+    "199": {
+      "pl": "Kaf"
+    },
+    "200": {
+      "pl": "Lamed"
+    },
+    "201": {
+      "pl": "Mem"
+    },
+    "202": {
+      "pl": "Nun"
+    },
+    "203": {
+      "pl": "Samech"
+    },
+    "204": {
+      "pl": "Ajin"
+    },
+    "205": {
+      "pl": "Pe"
+    },
+    "206": {
+      "pl": "Cadi"
+    },
+    "207": {
+      "pl": "Kof"
+    },
+    "208": {
+      "pl": "Resz"
+    },
+    "209": {
+      "pl": "Szin"
+    },
+    "210": {
+      "pl": "Taw"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 <?php
   $siteRoot = dirname(__DIR__, 2);
   $embedded = is_file($siteRoot . '/header.php') && is_file($siteRoot . '/style.css');
-  $decipherFiles = ['app.js', 'decipher.css', 'data/alphabets.json', 'data/letters.json', 'data/letter-relations.json'];
+  $decipherFiles = ['app.js', 'decipher.css', 'data/alphabets.json', 'data/letters.json', 'data/names.json', 'data/letter-relations.json'];
   $decipherVersion = hash('sha256', site_language() . hash_file('sha256', $siteRoot . '/lang/' . site_language() . '.php') . implode('', array_map(static fn($file) => hash_file('sha256', __DIR__ . '/' . $file), $decipherFiles)));
 ?>
 <!doctype html>

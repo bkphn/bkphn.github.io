@@ -4,6 +4,22 @@
 
   const assetVersion = document.currentScript?.dataset.version || '';
   const dataUrl = name => '/lab/decipher/data/' + name + (assetVersion ? '?v=' + encodeURIComponent(assetVersion) : '');
+  const siteLanguage = ['pl', 'en', 'szl'].includes(document.documentElement.lang)
+    ? document.documentElement.lang : 'pl';
+  const sortLocale = siteLanguage === 'szl' ? 'pl' : siteLanguage;
+  const nameCollator = new Intl.Collator(sortLocale);
+  // Canonical data stays in English. Use a localized view model for every screen,
+  // falling back to Polish for Silesian letter names and then to the original.
+  function localizeNames(records, names = {}) {
+    return records.map(record => {
+      const translations = names[record.id] || {};
+      const name = translations[siteLanguage]
+        || (siteLanguage === 'szl' ? translations.pl : undefined)
+        || record.name;
+      return {...record, name, originalName: record.name,
+        nameAliases: [...new Set([record.name, ...Object.values(translations)])]};
+    });
+  }
   const CATALOG_BATCH_SIZE = 120;
   const CATALOG_HIDDEN_CODE_ALPHABETS = new Set([52, 55, 58, 59, 60, 61]);
   const PROFILE_TYPEFACE_LABELS = Object.freeze({
@@ -163,13 +179,13 @@
   const alphabetMap = () => state.data.alphabetNames;
   const quizAlphabets = () => state.data.alphabets.filter(a => state.data.quizAlphabetIds.has(a.id));
 
-  const scriptAlphabets = () => quizAlphabets().filter(a => a.name !== 'IPA');
+  const scriptAlphabets = () => quizAlphabets().filter(a => a.id !== 29);
   const categoryId = alphabet => ALPHABET_CATEGORIES.some(([id]) => id === alphabet.category) ? alphabet.category : 'other';
   function groupAlphabets(alphabets) {
     const groups = new Map(ALPHABET_CATEGORIES.map(([id]) => [id, []]));
     for (const alphabet of alphabets) groups.get(categoryId(alphabet)).push(alphabet);
     return ALPHABET_CATEGORIES.map(([id, title]) => ({
-      id, title, alphabets: groups.get(id).sort((a,b) => a.name.localeCompare(b.name, 'en'))
+      id, title, alphabets: groups.get(id).sort((a,b) => nameCollator.compare(a.name, b.name))
     })).filter(group => group.alphabets.length);
   }
   const selectedScriptIds = () => scriptAlphabets().filter(a => state.selectedCategories.has(categoryId(a))).map(a => a.id);
@@ -400,7 +416,7 @@
     const keyIds = q.mode === 'Script' ? [-1] : q.selectedIds;
     const game = {score:q.score, alphabetIds:keyIds, playedAt:new Date().toISOString()};
     const map = alphabetMap();
-    const nameFromIds = ids => ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>a.localeCompare(b)).join(' + ');
+    const nameFromIds = ids => ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>nameCollator.compare(a, b)).join(' + ');
     let key, matches;
     if (q.mode === 'Script') {
       const groups = groupAlphabets(scriptAlphabets());
@@ -414,7 +430,9 @@
         : all);
     } else {
       key = nameFromIds(keyIds);
-      matches = g => !g.alphabetIds?.includes(-1) && nameFromIds(g.alphabetIds || []) === key;
+      const idKey = ids => JSON.stringify([...new Set(ids)].sort((a,b) => a-b));
+      matches = g => Array.isArray(g.alphabetIds) && !g.alphabetIds.includes(-1)
+        && idKey(g.alphabetIds) === idKey(keyIds);
     }
     store.games.push(game);
     persist();
@@ -436,13 +454,13 @@
   function renderStats() {
     cancelPending();
     const map = alphabetMap();
-    const bestByName = new Map();
+    const bestById = new Map();
     for (const g of store.games) {
       if (!Array.isArray(g.alphabetIds) || g.alphabetIds.length!==1 || g.alphabetIds[0]===-1) continue;
-      const name = map.get(g.alphabetIds[0]);
-      if (name) bestByName.set(name,Math.max(bestByName.get(name) ?? -Infinity, Number(g.score)||0));
+      const id = g.alphabetIds[0];
+      if (map.has(id)) bestById.set(id,Math.max(bestById.get(id) ?? -Infinity, Number(g.score)||0));
     }
-    const best = [...bestByName].sort((a,b)=>b[1]-a[1]).slice(0,13);
+    const best = [...bestById].sort((a,b)=>b[1]-a[1]).slice(0,13);
     const errors = store.errors;
     const lettersById = new Map(state.data.letters.map(l=>[l.id,l]));
     const weak = Object.entries(errors).map(([id,count])=>({letter:lettersById.get(Number(id)),count:Number(count)}))
@@ -453,7 +471,7 @@
       <div class="stats-grid">
         <section aria-label="@@best_scores@@">
           <h3>@@best_alphabets@@</h3>
-          ${best.length?`<table class="stats-table"><thead><tr><th>@@alphabet@@</th><th>@@points@@</th></tr></thead><tbody>${best.map(([name,score])=>`<tr><td>${esc(name)}</td><td><strong>${score}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">@@no_quizzes@@</p>'}
+          ${best.length?`<table class="stats-table"><thead><tr><th>@@alphabet@@</th><th>@@points@@</th></tr></thead><tbody>${best.map(([id,score])=>`<tr><td>${esc(map.get(id))}</td><td><strong>${score}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="decipher-empty">@@no_quizzes@@</p>'}
         </section>
         <section aria-label="@@most_errors@@">
           <h3>@@hardest_characters@@</h3>
@@ -657,7 +675,7 @@
       const forms = characterForms(letter);
       const searchableForms = forms.filter(form => form.id === 'numeric');
       const encoded = profileUnicodeVariants(letter);
-      const searchFields = [letter.name, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration,
+      const searchFields = [letter.name, ...letter.nameAliases, catalogCardName(letter), letter.glyph, letter.catalogCode, letter.transliteration,
         ...encoded, ...encoded.flatMap(v => [...v].map(unicodeCode)),
         ...searchableForms.flatMap(form => [form.name, form.value])];
       if (query && !searchFields.some(value => normalize(value).includes(query))) {
@@ -697,7 +715,7 @@
         const form = state.catalogForm ? characterForms(letter).find(f => f.id === state.catalogForm) : null;
         const sample = form ? formGlyphSample(letter, form) : typeface ? typefaceGlyphSample(letter, typeface) : esc(letter.glyph);
         const formCaption = form?.id === 'numeric' ? `<span class="catalog-reading">${esc(numericFormDetails(form))}</span>` : '';
-        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – profil znaku"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${formCaption}${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.name ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
+        return `<li><button type="button" class="catalog-card catalog-link" data-action="open-profile" data-letter="${esc(letter.id)}" aria-label="${esc(name)} – @@character_profile_label@@"><span class="catalog-glyph" data-alphabet-id="${esc(letter.alphabetId)}"${typeface ? ` data-typeface="${esc(typeface)}"` : ''} dir="auto">${sample}</span><span class="catalog-name" dir="auto">${esc(name)}</span>${formCaption}${letter.alphabetId !== 60 && letter.transliteration ? `<span class="catalog-reading" dir="auto">${esc(letter.transliteration)}</span>` : ''}${!CATALOG_HIDDEN_CODE_ALPHABETS.has(letter.alphabetId) && letter.catalogCode && letter.catalogCode !== letter.originalName ? `<span class="catalog-code">${esc(letter.catalogCode)}</span>` : ''}</button></li>`;
       }).join(''));
       remaining -= batch.length;
       state.catalogLoaded += batch.length;
@@ -1133,15 +1151,19 @@
   Promise.all([
     fetch(dataUrl('alphabets.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('@@alphabet_error@@ '+r.status);return r.json();}),
     fetch(dataUrl('letters.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('@@character_error@@ '+r.status);return r.json();}),
+    fetch(dataUrl('names.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('@@names_error@@ '+r.status);return r.json();}),
     fetch(dataUrl('letter-relations.json'), {cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error('@@relation_fetch@@ '+r.status);return r.json();}).catch(error=>{state.relationsError = '@@relation_error@@ ' + error.message; console.warn(state.relationsError); return null;})
-  ]).then(([alphabets,letters,relations])=>{
-    if (!Array.isArray(alphabets)||!Array.isArray(letters)||!letters.length) throw new Error('@@incomplete_data@@');
+  ]).then(([rawAlphabets,rawLetters,names,relations])=>{
+    if (!Array.isArray(rawAlphabets)||!Array.isArray(rawLetters)||!rawLetters.length) throw new Error('@@incomplete_data@@');
+    if (!names || !names.alphabetNames || !names.letterNames) throw new Error('@@names_error@@');
+    const alphabets = localizeNames(rawAlphabets, names.alphabetNames);
+    const letters = localizeNames(rawLetters, names.letterNames);
     state.data={alphabets,letters,alphabetById:new Map(alphabets.map(a=>[a.id,a])),alphabetNames:new Map(alphabets.map(a=>[a.id,a.name])),letterById:new Map(letters.map(l=>[l.id,l])),quizAlphabetIds:new Set(letters.filter(l=>l.quizEligible!==false).map(l=>l.alphabetId))};
     try { state.relations=initializeRelations(relations); } catch(error) { state.relations=null; state.relationsError=state.relationsError || error.message; }
     if (!state.relations && !state.relationsError) state.relationsError = '@@invalid_relations@@';
     renderMenu();
     if (!state.storageOk) showNotice('@@private_mode@@');
   }).catch(error=>{
-    screen('error',`<h2>@@data_error@@</h2><p class="decipher-lead">@@data_check1@@ <code>data/</code> @@data_check2@@ <code>alphabets.json</code> @@data_check3@@ <code>letters.json</code> @@data_check4@@</p><p class="decipher-empty">${esc(error.message)}</p>`);
+    screen('error',`<h2>@@data_error@@</h2><p class="decipher-lead">@@data_check1@@ <code>data/</code> @@data_check2@@ <code>alphabets.json</code>, <code>letters.json</code> @@data_check3@@ <code>names.json</code> @@data_check4@@</p><p class="decipher-empty">${esc(error.message)}</p>`);
   });
 })();
